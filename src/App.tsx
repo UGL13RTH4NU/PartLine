@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { ComposerPane } from './components/ComposerPane';
 import { Header } from './components/Header';
 import { OutOfOrderGuide } from './components/OutOfOrderGuide';
@@ -268,9 +269,15 @@ export default function App() {
   };
 
   const safeLimit = Math.max(80, Math.min(20000, Math.floor(config.maxChars || 2000)));
+  const allPartsSent =
+    result.parts.length > 0 && copiedIndices.length >= result.parts.length;
+  const remainingUnsentCount = Math.max(
+    0,
+    result.parts.length - copiedIndices.length
+  );
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div id="top" className="min-h-screen flex flex-col bg-[#F1F5F9]/75 text-[#0F172A]">
       <Header
         hasParts={result.parts.length > 0}
         nextUnsentIndex={nextUnsentPart?.index ?? (result.parts[0]?.index ?? null)}
@@ -279,55 +286,105 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {/* Compact Hero & Metrics Strip */}
-        <div className="border-b border-slate-200 bg-white">
+        {/* Compact Hero & Summary Metrics Strip */}
+        <div className="border-b border-slate-200 bg-white shadow-2xs">
           <div className="mx-auto max-w-[1360px] px-6 py-8">
             <div className="max-w-2xl">
               <h1
-                className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+                className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl"
                 style={{ textWrap: 'balance' }}
               >
                 Split long messages into ordered parts under 2,000 characters
               </h1>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Paste one long draft or combine multiple items into cleanly labeled sections so your friend can read everything in sequence, even if texts arrive out of order.
+                Paste one long draft or combine multiple items into cleanly labeled sections so your recipient can read everything in sequence, even if texts arrive out of order.
               </p>
             </div>
 
-            {/* 4-Column Hairline KPI Strip */}
-            <dl className="mt-6 grid grid-cols-2 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-slate-50/60 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-              <div className="px-4 py-3.5">
-                <dt className="text-xs font-medium text-slate-500">
+            {/* 4-Column Structured Summary Metrics */}
+            <dl className="mt-6 grid grid-cols-2 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+              <div className="bg-[#EFF6FF]/45 px-5 py-4">
+                <dt className="text-xs font-semibold text-slate-600">
                   Input Length
                 </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
-                  {result.totalInputChars.toLocaleString()} chars
+                <dd className="mt-1 font-mono text-xl font-bold text-[#0F172A] tabular-nums">
+                  {result.totalInputChars.toLocaleString()}{' '}
+                  <span className="text-xs font-medium text-slate-500">chars</span>
                 </dd>
+                <p className="mt-1 text-xs text-slate-600 tabular-nums">
+                  {result.totalWords.toLocaleString()}{' '}
+                  {result.totalWords === 1 ? 'word' : 'words'} total
+                </p>
               </div>
-              <div className="px-4 py-3.5">
-                <dt className="text-xs font-medium text-slate-500">
+
+              <div className="bg-[#F0FDFA]/55 px-5 py-4">
+                <dt className="text-xs font-semibold text-slate-600">
                   Generated Parts
                 </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
+                <dd className="mt-1 font-mono text-xl font-bold text-[#0F766E] tabular-nums">
                   {result.parts.length}{' '}
-                  {result.parts.length === 1 ? 'part' : 'parts'}
+                  <span className="text-xs font-medium text-teal-800/80">
+                    {result.parts.length === 1 ? 'part' : 'parts'}
+                  </span>
                 </dd>
+                <p className="mt-1 text-xs text-slate-600">
+                  {result.parts.length === 0
+                    ? 'Waiting for text'
+                    : result.parts.length === 1
+                    ? 'Fits in a single message'
+                    : 'Labeled in sequence'}
+                </p>
               </div>
-              <div className="px-4 py-3.5">
-                <dt className="text-xs font-medium text-slate-500">
+
+              <div className="bg-[#F1F5F9]/75 px-5 py-4">
+                <dt className="text-xs font-semibold text-slate-600">
                   Limit Per Part
                 </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
-                  {safeLimit.toLocaleString()} chars
+                <dd className="mt-1 font-mono text-xl font-bold text-[#0F172A] tabular-nums">
+                  {safeLimit.toLocaleString()}{' '}
+                  <span className="text-xs font-medium text-slate-500">chars</span>
                 </dd>
+                <p className="mt-1 text-xs text-slate-600">
+                  Includes labels &amp; footers
+                </p>
               </div>
-              <div className="px-4 py-3.5">
-                <dt className="text-xs font-medium text-slate-500">
+
+              <div
+                className={`px-5 py-4 transition-colors ${
+                  allPartsSent ? 'bg-green-50/75' : 'bg-white'
+                }`}
+              >
+                <dt className="text-xs font-semibold text-slate-600">
                   Sent Progress
                 </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
-                  {copiedIndices.length} / {result.parts.length} copied
+                <dd
+                  className={`mt-1 flex items-baseline gap-1.5 font-mono text-xl font-bold tabular-nums ${
+                    allPartsSent ? 'text-[#15803D]' : 'text-[#0F172A]'
+                  }`}
+                >
+                  <span>
+                    {copiedIndices.length} / {result.parts.length}
+                  </span>
+                  <span className="text-xs font-medium text-slate-500">sent</span>
                 </dd>
+                <p
+                  className={`mt-1 flex items-center gap-1 text-xs font-medium tabular-nums ${
+                    allPartsSent ? 'text-[#15803D]' : 'text-slate-600'
+                  }`}
+                >
+                  {allPartsSent ? (
+                    <>
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      All parts copied
+                    </>
+                  ) : result.parts.length === 0 ? (
+                    'No parts generated'
+                  ) : (
+                    `${remainingUnsentCount} ${
+                      remainingUnsentCount === 1 ? 'part' : 'parts'
+                    } remaining`
+                  )}
+                </p>
               </div>
             </dl>
           </div>
@@ -377,8 +434,8 @@ export default function App() {
         <OutOfOrderGuide />
       </main>
 
-      <footer className="border-t border-slate-200 bg-slate-50 py-6">
-        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-6 text-xs text-slate-500">
+      <footer className="border-t border-slate-200 bg-[#F1F5F9] py-6">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-6 text-xs text-slate-600">
           <span>PartLine · All splitting runs locally in your browser.</span>
           <span>Drafts &amp; settings saved automatically on this device.</span>
         </div>

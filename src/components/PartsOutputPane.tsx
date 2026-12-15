@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   Check,
+  CheckCircle2,
+  CircleDashed,
   Copy,
   Download,
   RotateCcw,
   Shuffle,
-  AlertTriangle,
 } from 'lucide-react';
 import { SplitResult, TextPart } from '../lib/splitter';
 
@@ -90,24 +92,27 @@ export function PartsOutputPane({
   return (
     <section
       id="output"
-      aria-label="Ready-to-send message parts"
+      aria-labelledby="output-section-heading"
       className="flex flex-col space-y-4"
     >
-      {/* Output Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4">
+      {/* Output Section Header & Toolbar (Pale Teal #F0FDFA + Deep Teal #0F766E) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teal-200 bg-[#F0FDFA] px-5 py-4 shadow-sm">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2
+            id="output-section-heading"
+            className="text-base font-bold tracking-tight text-[#0F172A]"
+          >
             Ready-to-Send Parts
           </h2>
           {result.parts.length > 0 ? (
-            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+            <p className="mt-0.5 text-xs font-medium text-teal-900/80 tabular-nums">
               {result.parts.length}{' '}
               {result.parts.length === 1 ? 'part' : 'parts'} ·{' '}
-              {copiedIndices.length} of {result.parts.length} copied · Max{' '}
+              {copiedIndices.length} of {result.parts.length} sent · Max{' '}
               {maxChars.toLocaleString()} chars/part
             </p>
           ) : (
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-slate-600">
               Parts appear automatically as you type or add items
             </p>
           )}
@@ -120,10 +125,10 @@ export function PartsOutputPane({
                 type="button"
                 onClick={() => setScrambledPreview((prev) => !prev)}
                 aria-pressed={scrambledPreview}
-                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] ${
                   scrambledPreview
-                    ? 'border-blue-600 bg-blue-50 text-blue-700'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    ? 'border-[#0F766E] bg-[#0F766E] text-white shadow-2xs'
+                    : 'border-teal-200 bg-white text-teal-900 hover:border-teal-300 hover:bg-teal-50/70'
                 }`}
               >
                 <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -134,16 +139,21 @@ export function PartsOutputPane({
             <button
               type="button"
               onClick={handleCopyAll}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-teal-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-teal-300 hover:bg-teal-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] whitespace-nowrap shrink-0 cursor-pointer"
             >
               {copiedAllNotice ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                  Copied All
+                  <Check
+                    className="h-3.5 w-3.5 text-[#15803D]"
+                    aria-hidden="true"
+                  />
+                  <span className="font-semibold text-[#15803D]">
+                    Copied All
+                  </span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Copy className="h-3.5 w-3.5 text-[#0F766E]" aria-hidden="true" />
                   Copy All
                 </>
               )}
@@ -152,9 +162,9 @@ export function PartsOutputPane({
             <button
               type="button"
               onClick={handleDownloadTxt}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-teal-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-teal-300 hover:bg-teal-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 text-[#0F766E]" aria-hidden="true" />
               Export .txt
             </button>
 
@@ -162,7 +172,7 @@ export function PartsOutputPane({
               <button
                 type="button"
                 onClick={onResetSent}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:border-red-300 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset Sent
@@ -172,40 +182,51 @@ export function PartsOutputPane({
         )}
       </div>
 
-      {/* Warning banner if config limit is too small */}
+      {/* Warning banner (Amber #B45309 with explicit icon & label) */}
       {result.warning && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+          className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-5 py-3.5 text-sm text-amber-950 shadow-2xs"
         >
           <AlertTriangle
-            className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]"
             aria-hidden="true"
           />
-          <p>{result.warning}</p>
+          <div>
+            <span className="font-semibold text-[#B45309]">
+              Character limit warning:{' '}
+            </span>
+            <span>{result.warning}</span>
+          </div>
         </div>
       )}
 
-      {/* Next-Part Quick Banner when partially sent */}
+      {/* Next-Part Quick Banner when multi-part */}
       {result.parts.length > 1 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3">
+        <div
+          className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-5 py-3 shadow-2xs transition-colors ${
+            allCopied
+              ? 'border-green-300 bg-green-50'
+              : 'border-teal-200 bg-white'
+          }`}
+        >
           {allCopied ? (
-            <div className="flex items-center gap-2 text-sm font-medium text-emerald-700">
-              <Check className="h-4 w-4" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#15803D]">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
-                All {result.parts.length} parts copied and ready to send.
+                All {result.parts.length} parts copied and marked sent.
               </span>
             </div>
           ) : (
             <div className="text-sm text-slate-700">
               {scrambledPreview ? (
                 <span>
-                  Previewing out-of-order arrival — check how headers &amp; footers keep sequence clear.
+                  Previewing out-of-order arrival — verify how headers &amp; footers keep the sequence clear.
                 </span>
               ) : (
                 <span>
                   Next to send:{' '}
-                  <strong className="font-semibold text-slate-900">
+                  <strong className="font-semibold text-[#0F172A] tabular-nums">
                     Part {nextUnsent?.index} of {result.parts.length}
                   </strong>
                 </span>
@@ -217,7 +238,7 @@ export function PartsOutputPane({
             <button
               type="button"
               onClick={onCopyNext}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#0F766E] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               Copy Part {nextUnsent.index}
@@ -228,13 +249,13 @@ export function PartsOutputPane({
 
       {/* Empty State */}
       {result.parts.length === 0 && !result.warning && (
-        <div className="rounded-xl border border-slate-200 bg-white px-6 py-14 text-center">
-          <h3 className="text-base font-semibold text-slate-900">
+        <div className="rounded-xl border border-teal-200/80 bg-white px-6 py-14 text-center shadow-sm">
+          <h3 className="text-base font-bold text-[#0F172A]">
             Nothing to split yet
           </h3>
-          <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
+          <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-600">
             Paste a long message or add multiple items on the left. Each section stays strictly under{' '}
-            <span className="font-mono font-medium text-slate-700 tabular-nums">
+            <span className="font-mono font-semibold text-[#0F766E] tabular-nums">
               {maxChars.toLocaleString()}
             </span>{' '}
             characters with clear part labels.
@@ -243,14 +264,14 @@ export function PartsOutputPane({
             <button
               type="button"
               onClick={onLoadSingleSample}
-              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 cursor-pointer"
             >
               Load Long Text Example
             </button>
             <button
               type="button"
               onClick={onLoadItemsSample}
-              className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-teal-200 bg-[#F0FDFA] px-4 py-2 text-sm font-semibold text-[#0F766E] transition-colors hover:bg-teal-100/70 whitespace-nowrap shrink-0 cursor-pointer"
             >
               Load Multi-Item Example
             </button>
@@ -258,42 +279,89 @@ export function PartsOutputPane({
         </div>
       )}
 
-      {/* Part Cards */}
+      {/* Generated Message Part Cards */}
       <div className="space-y-4">
         {displayedParts.map((part) => {
           const isSent = copiedSet.has(part.index);
           const isJustCopied = recentlyCopiedIndex === part.index;
-          const pct = Math.min(100, Math.round((part.charCount / maxChars) * 100));
-          const isNearLimit = pct >= 98;
+          const pct = Math.min(
+            100,
+            Math.round((part.charCount / maxChars) * 100)
+          );
+          const isNearLimit = pct >= 95 || part.remainingChars <= 50;
 
           return (
             <article
               key={`${part.index}-${part.total}`}
               className={`overflow-hidden rounded-xl border transition-colors ${
                 isSent
-                  ? 'border-emerald-300 bg-emerald-50/30'
-                  : 'border-slate-200 bg-white'
+                  ? 'border-green-300 bg-green-50/20 shadow-2xs'
+                  : isNearLimit
+                  ? 'border-amber-300 bg-white shadow-sm'
+                  : 'border-teal-200/90 bg-white shadow-sm'
               }`}
             >
-              {/* Card Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
+              {/* Prominent Card Header */}
+              <div
+                className={`flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5 ${
+                  isSent
+                    ? 'border-green-200 bg-green-50'
+                    : isNearLimit
+                    ? 'border-amber-200 bg-amber-50/60'
+                    : 'border-teal-200/75 bg-[#F0FDFA]'
+                }`}
+              >
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-baseline gap-2.5">
-                    <h3 className="text-sm font-bold text-slate-900 tabular-nums">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <h3 className="text-base font-bold text-[#0F172A] tabular-nums">
                       Part {part.index} of {part.total}
                     </h3>
-                    {isSent && (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+
+                    {/* Explicit Status Indicator (Icon + Text, never color alone) */}
+                    {isSent ? (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#15803D]">
+                        <CheckCircle2
+                          className="h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
                         Copied / Sent
+                      </span>
+                    ) : isNearLimit ? (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#B45309]">
+                        <AlertTriangle
+                          className="h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        Near limit
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0F766E]">
+                        <CircleDashed
+                          className="h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        Ready to send
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 font-mono text-xs text-slate-500 tabular-nums">
-                    {part.charCount.toLocaleString()} /{' '}
-                    {maxChars.toLocaleString()} chars ·{' '}
-                    {part.remainingChars.toLocaleString()} left ·{' '}
-                    {part.wordCount.toLocaleString()} words
+
+                  {/* Clear Character Count & Usage Row */}
+                  <p className="mt-1 font-mono text-xs text-slate-600 tabular-nums">
+                    <span className="font-semibold text-[#0F172A]">
+                      {part.charCount.toLocaleString()} /{' '}
+                      {maxChars.toLocaleString()} chars
+                    </span>{' '}
+                    ·{' '}
+                    <span
+                      className={
+                        !isSent && isNearLimit
+                          ? 'font-semibold text-[#B45309]'
+                          : 'text-slate-600'
+                      }
+                    >
+                      {part.remainingChars.toLocaleString()} left ({pct}%)
+                    </span>{' '}
+                    · {part.wordCount.toLocaleString()} words
                   </p>
                 </div>
 
@@ -301,7 +369,11 @@ export function PartsOutputPane({
                   <button
                     type="button"
                     onClick={() => onToggleSent(part.index)}
-                    className="inline-flex min-h-[38px] items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+                    className={`inline-flex min-h-[40px] items-center rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                      isSent
+                        ? 'border-green-300 bg-white text-slate-700 hover:bg-green-50 focus-visible:outline-[#15803D]'
+                        : 'border-teal-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-teal-50/60 focus-visible:outline-[#0F766E]'
+                    }`}
                   >
                     {isSent ? 'Mark Unsent' : 'Mark Sent'}
                   </button>
@@ -309,12 +381,12 @@ export function PartsOutputPane({
                   <button
                     type="button"
                     onClick={() => onCopyPart(part)}
-                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 ${
                       isJustCopied
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-[#15803D] text-white focus-visible:outline-[#15803D]'
                         : isSent
-                        ? 'bg-slate-900 text-white hover:bg-slate-800'
-                        : 'bg-blue-600 text-white hover:bg-blue-700'
+                        ? 'bg-slate-700 text-white hover:bg-slate-800 focus-visible:outline-slate-700'
+                        : 'bg-[#0F766E] text-white hover:bg-teal-800 focus-visible:outline-[#0F766E]'
                     }`}
                   >
                     {isJustCopied ? (
@@ -325,34 +397,50 @@ export function PartsOutputPane({
                     ) : (
                       <>
                         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        Copy Part {part.index}
+                        {isSent ? `Copy Part ${part.index} Again` : `Copy Part ${part.index}`}
                       </>
                     )}
                   </button>
                 </div>
               </div>
 
-              {/* Character fill bar */}
+              {/* Character Fill Progress Bar */}
               <div
-                className="h-1 w-full bg-slate-100"
-                aria-hidden="true"
+                role="progressbar"
+                aria-valuenow={pct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={`Part ${part.index} character usage: ${pct}%`}
+                className="h-1.5 w-full bg-slate-100"
               >
                 <div
-                  className={`h-full transition-all duration-150 ${
+                  className={`h-full transition-colors duration-150 ${
                     isSent
-                      ? 'bg-emerald-600'
+                      ? 'bg-[#15803D]'
                       : isNearLimit
-                      ? 'bg-amber-600'
-                      : 'bg-blue-600'
+                      ? 'bg-[#B45309]'
+                      : 'bg-[#0F766E]'
                   }`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
 
-              {/* Exact message preview */}
-              <div className="px-5 py-4">
-                <pre className="whitespace-pre-wrap break-words font-sans text-[14.5px] leading-relaxed text-slate-900">
-                  <span className="font-semibold text-blue-700">
+              {/* High-Contrast Message Preview */}
+              <div
+                className={`px-5 py-4 ${
+                  isSent ? 'bg-white/80' : 'bg-white'
+                }`}
+              >
+                <pre
+                  className={`whitespace-pre-wrap break-words font-sans text-[14.5px] leading-relaxed ${
+                    isSent ? 'text-slate-700' : 'text-[#0F172A]'
+                  }`}
+                >
+                  <span
+                    className={`font-semibold ${
+                      isSent ? 'text-[#15803D]' : 'text-[#0F766E]'
+                    }`}
+                  >
                     {part.header}
                   </span>
                   <span>{part.body}</span>
