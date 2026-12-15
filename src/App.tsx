@@ -494,10 +494,98 @@ export default function App() {
         />
       </main>
 
-      <footer className="border-t border-slate-200 bg-[#F1F5F9] py-6">
-        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-6 text-xs text-slate-600">
-          <span>PartLine · All splitting runs locally in your browser.</span>
-          <span>Drafts &amp; settings saved automatically on this device.</span>
+      <footer className="border-t border-slate-300 bg-[#F1F5F9] py-8">
+        <div className="mx-auto max-w-[1360px] px-6">
+
+          <div className="flex items-center gap-3">
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-lg"
+            />
+            <div>
+              <h2 className="text-lg font-bold text-[#0F172A]">
+                PartLine
+              </h2>
+              <p className="text-sm text-slate-600">
+                Smart Message Splitter
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-3 text-xs font-medium text-[#0F766E]">
+            Free to use · Open source · Client-side processing
+          </p>
+
+          <div className="mt-5 border-t border-slate-300 pt-4">
+            <h3 className="text-sm font-semibold text-slate-800">
+              Privacy by design
+            </h3>
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600">
+              Message splitting runs locally in your browser.
+              Drafts and settings are saved in browser storage.
+              No account or API key is required.
+            </p>
+          </div>
+
+          <div className="mt-5 border-t border-slate-300 pt-4 text-xs text-slate-600">
+            <p>Copyright © 2026 Scott Boger.</p>
+            <p className="mt-1">
+              Developed and maintained by Scott Boger.
+            </p>
+
+            <nav
+              aria-label="Footer navigation"
+              className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-medium text-[#2563EB]"
+            >
+              <a
+                href="https://github.com/UGL13RTH4NU/PartLine"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                Source Code
+              </a>
+
+              <a
+                href="https://github.com/UGL13RTH4NU/PartLine/blob/main/LICENSE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                MIT License
+              </a>
+
+              <a
+                href="https://github.com/UGL13RTH4NU/PartLine/blob/main/PRIVACY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                Privacy Notice
+              </a>
+
+              <a
+                href="https://github.com/UGL13RTH4NU/PartLine/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                Feedback
+              </a>
+
+              <a
+                href="https://scottboger.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                Developer Website
+              </a>
+            </nav>
+          </div>
         </div>
       </footer>
     </div>
