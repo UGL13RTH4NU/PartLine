@@ -1,7 +1,17 @@
+import {
+  DEFAULT_LOCALE,
+  getGeneratedLabelTemplates,
+  interpolate,
+  isSupportedLocale,
+  LabelLanguageSetting,
+  LocaleCode,
+} from '../i18n';
+
 export type ComposerMode = 'single' | 'items';
 export type LabelFormat = 'part-of' | 'bracket-slash' | 'paren-slash' | 'custom';
 export type SplitBoundary = 'smart' | 'sentence' | 'word' | 'strict';
 export type ItemSeparatorStyle = 'blank-line' | 'divider' | 'numbered';
+export type SplitWarningCode = 'limit_too_small' | 'unable_to_split';
 
 export interface ComposerItem {
   id: string;
@@ -19,6 +29,7 @@ export interface SplitConfig {
   splitBoundary: SplitBoundary;
   keepItemsTogether: boolean;
   itemSeparator: ItemSeparatorStyle;
+  labelLanguage?: LabelLanguageSetting;
 }
 
 export interface TextPart {
@@ -41,6 +52,7 @@ export interface SplitResult {
   totalWords: number;
   overheadChars: number;
   warning: string | null;
+  warningCode: SplitWarningCode | null;
 }
 
 export const DEFAULT_CONFIG: SplitConfig = {
@@ -52,29 +64,67 @@ export const DEFAULT_CONFIG: SplitConfig = {
   splitBoundary: 'smart',
   keepItemsTogether: true,
   itemSeparator: 'numbered',
+  labelLanguage: 'match',
 };
+
+export function formatLabelPreview(
+  format: Exclude<LabelFormat, 'custom'>,
+  labelLocale: LocaleCode,
+  index = 1,
+  total = 4
+): string {
+  const templates = getGeneratedLabelTemplates(labelLocale);
+  switch (format) {
+    case 'part-of':
+      return interpolate(templates.partOf, { n: index, total });
+    case 'bracket-slash':
+      return interpolate(templates.bracketSlash, { n: index, total });
+    case 'paren-slash':
+      return interpolate(templates.parenSlash, { n: index, total });
+  }
+}
+
+export function formatFooterPreviews(
+  labelLocale: LocaleCode,
+  next = 2,
+  total = 4
+): { continued: string; end: string } {
+  const templates = getGeneratedLabelTemplates(labelLocale);
+  return {
+    continued: interpolate(templates.continuedFooter, { next }),
+    end: interpolate(templates.endFooter, { n: total, total }),
+  };
+}
 
 function formatHeader(
   index: number,
   total: number,
-  config: SplitConfig
+  config: SplitConfig,
+  labelLocale: LocaleCode
 ): string {
   const tag = config.threadLabel.trim();
-  const tagSuffix = tag ? ` — ${tag}` : '';
+  const templates = getGeneratedLabelTemplates(labelLocale);
 
   let base = '';
   switch (config.labelFormat) {
     case 'part-of':
-      base = `Part ${index} of ${total}${tagSuffix}`;
+      base = tag
+        ? interpolate(templates.partOfWithTag, { n: index, total, tag })
+        : interpolate(templates.partOf, { n: index, total });
       return `${base}\n\n`;
     case 'bracket-slash':
-      base = `[Part ${index}/${total}${tag ? ` · ${tag}` : ''}]`;
+      base = tag
+        ? interpolate(templates.bracketSlashWithTag, { n: index, total, tag })
+        : interpolate(templates.bracketSlash, { n: index, total });
       return `${base}\n\n`;
     case 'paren-slash':
-      base = `(${index}/${total}${tag ? ` · ${tag}` : ''})`;
+      base = tag
+        ? interpolate(templates.parenSlashWithTag, { n: index, total, tag })
+        : interpolate(templates.parenSlash, { n: index, total });
       return `${base}\n`;
     case 'custom': {
-      const tpl = config.customTemplate.trim() || 'Part {n} of {total}:';
+      // Never translate user-supplied custom templates; only use localized fallback when blank.
+      const tpl = config.customTemplate.trim() || templates.customFallback;
       base = tpl
         .replace(/\{n\}/gi, String(index))
         .replace(/\{total\}/gi, String(total));
@@ -90,15 +140,17 @@ function formatFooter(
   index: number,
   total: number,
   isLast: boolean,
-  config: SplitConfig
+  config: SplitConfig,
+  labelLocale: LocaleCode
 ): string {
   if (!config.includeFooter || total <= 1) {
     return '';
   }
+  const templates = getGeneratedLabelTemplates(labelLocale);
   if (isLast) {
-    return `\n\n— End (Part ${index} of ${total}) —`;
+    return `\n\n${interpolate(templates.endFooter, { n: index, total })}`;
   }
-  return `\n\n— Continued in Part ${index + 1} —`;
+  return `\n\n${interpolate(templates.continuedFooter, { next: index + 1 })}`;
 }
 
 function countWords(text: string): number {
@@ -111,6 +163,13 @@ const graphemeSegmenter =
   typeof Intl !== 'undefined' && 'Segmenter' in Intl
     ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
     : null;
+
+const wordSegmenter =
+  typeof Intl !== 'undefined' && 'Segmenter' in Intl
+    ? new Intl.Segmenter(undefined, { granularity: 'word' })
+    : null;
+
+const CJK_SCRIPT_REGEX = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
 
 /**
  * Clamps a split index <= maxLen so it never breaks inside a UTF-16 surrogate
@@ -148,8 +207,34 @@ function clampToSafeUnicodeBoundary(text: string, maxLen: number): number {
 }
 
 /**
+ * Finds a natural word boundary <= maxLen using Intl.Segmenter for scripts
+ * without inter-word spaces (e.g. Chinese and Japanese).
+ */
+function findSegmenterWordSplit(
+  text: string,
+  maxLen: number,
+  minAcceptable: number
+): number {
+  if (!wordSegmenter) return -1;
+  const sampleEnd = Math.min(text.length, maxLen + 32);
+  const sample = text.slice(0, sampleEnd);
+  let lastValidEnd = -1;
+
+  for (const seg of wordSegmenter.segment(sample)) {
+    const segEnd = seg.index + seg.segment.length;
+    if (segEnd <= maxLen) {
+      lastValidEnd = segEnd;
+    } else {
+      break;
+    }
+  }
+
+  return lastValidEnd >= minAcceptable ? lastValidEnd : -1;
+}
+
+/**
  * Finds the cleanest split index <= maxLen within `text`.
- * Always returns an index >= 1 (unless text is empty) and <= maxLen.
+ * Always returns an index >= 0 and <= maxLen.
  */
 function findSplitIndex(
   text: string,
@@ -185,8 +270,11 @@ function findSplitIndex(
   }
 
   if (boundary === 'smart' || boundary === 'sentence') {
-    // 3. Prefer sentence boundary (. ! ? followed by whitespace or quote+whitespace)
-    const sentenceRegex = /[.!?]["')\]]*\s+/g;
+    // 3. Prefer sentence boundary:
+    //    - Latin/Cyrillic/Arabic terminators (. ! ? ؟) followed by whitespace
+    //    - Full-width CJK terminators (。 ！ ？) with optional closing quotes/space
+    const sentenceRegex =
+      /(?:[.!?؟]["'”’)\]}»]*\s+|[。！？]["'”’」』）\]】]*\s*)/g;
     let lastSentenceEnd = -1;
     let match: RegExpExecArray | null;
     while ((match = sentenceRegex.exec(slice)) !== null) {
@@ -200,14 +288,23 @@ function findSplitIndex(
     }
   }
 
-  // 4. Prefer word boundary (space or tab)
+  // 4. Prefer word boundary (space, full-width ideographic space, tab, or newline)
   const lastSpace = Math.max(
     slice.lastIndexOf(' '),
+    slice.lastIndexOf('\u3000'),
     slice.lastIndexOf('\t'),
     slice.lastIndexOf('\n')
   );
   if (lastSpace >= Math.floor(maxLen * 0.2)) {
     return lastSpace + 1;
+  }
+
+  // 4b. For non-space-delimited CJK scripts, use Intl.Segmenter word boundaries
+  if (CJK_SCRIPT_REGEX.test(slice)) {
+    const segCut = findSegmenterWordSplit(text, maxLen, minAcceptable);
+    if (segCut > 0) {
+      return segCut;
+    }
   }
 
   // 5. Fallback: hard cut at maxLen (e.g., giant unbroken URL or emoji string)
@@ -221,9 +318,9 @@ export function compileItemsToBlocks(
   items: ComposerItem[],
   separator: ItemSeparatorStyle
 ): string[] {
-  const active = items.filter(
-    (item) => item.title.trim().length > 0 || item.body.trim().length > 0
-  ).filter((item) => item.enabled);
+  const active = items
+    .filter((item) => item.title.trim().length > 0 || item.body.trim().length > 0)
+    .filter((item) => item.enabled);
 
   return active.map((item, idx) => {
     const title = item.title.trim();
@@ -248,28 +345,122 @@ function joinBlocks(blocks: string[], separator: ItemSeparatorStyle): string {
   return blocks.join('\n\n');
 }
 
+interface ChunkPassOutput {
+  parts: TextPart[];
+  warning: string | null;
+  warningCode: SplitWarningCode | null;
+}
+
+const MIN_BODY_BUDGET = 20;
+
+function isValidPassResult(res: ChunkPassOutput, maxChars: number): boolean {
+  return (
+    !res.warning &&
+    res.parts.length > 0 &&
+    !res.parts.some((p) => p.charCount > maxChars)
+  );
+}
+
+/**
+ * Computes a split point for an intermediate chunk when `remaining` does not
+ * fit inside a final chunk (or continuation budget). Guarantees that when
+ * `requireRemainder` is true, a non-empty remainder is left for the next part
+ * so the current part never accidentally becomes the final chunk with a longer
+ * end footer.
+ */
+function computeChunkSplit(
+  remaining: string,
+  contBudget: number,
+  boundary: SplitBoundary,
+  requireRemainder: boolean
+): { piece: string; nextRemaining: string } | null {
+  const maxSplitLen = requireRemainder
+    ? Math.min(contBudget, remaining.length - 1)
+    : Math.min(contBudget, remaining.length);
+
+  if (maxSplitLen <= 0) {
+    return null;
+  }
+
+  let splitAt = findSplitIndex(remaining, maxSplitLen, boundary);
+  if (splitAt <= 0) {
+    return null;
+  }
+
+  let piece = remaining.slice(0, splitAt).trimEnd();
+  let nextRemaining = remaining.slice(splitAt).trimStart();
+
+  // If trimming swallowed everything after splitAt while we must leave a
+  // remainder, fall back to a strict safe-Unicode split before the trailing content.
+  if (requireRemainder && nextRemaining.length === 0) {
+    const trimmedLen = remaining.trimEnd().length;
+    if (trimmedLen <= 1) {
+      return null;
+    }
+    splitAt = clampToSafeUnicodeBoundary(
+      remaining,
+      Math.min(contBudget, trimmedLen - 1)
+    );
+    if (splitAt <= 0) {
+      return null;
+    }
+    piece = remaining.slice(0, splitAt).trimEnd();
+    nextRemaining = remaining.slice(splitAt).trimStart();
+    if (nextRemaining.length === 0) {
+      return null;
+    }
+  }
+
+  const finalPiece = piece || remaining.slice(0, splitAt);
+  if (
+    finalPiece.length === 0 ||
+    finalPiece.length > contBudget ||
+    nextRemaining.length >= remaining.length
+  ) {
+    return null;
+  }
+
+  return { piece: finalPiece, nextRemaining };
+}
+
 function runChunkPass(
   blocks: string[],
   config: SplitConfig,
-  assumedTotal: number
-): { parts: TextPart[]; warning: string | null } {
+  assumedTotal: number,
+  labelLocale: LocaleCode
+): ChunkPassOutput {
   const maxChars = Math.max(80, Math.min(20000, Math.floor(config.maxChars)));
   const separatorStr =
     config.itemSeparator === 'divider' ? '\n\n---\n\n' : '\n\n';
 
-  // If not keeping items together (or single block), concatenate all text cleanly first
-  const segments: string[] = config.keepItemsTogether && blocks.length > 1
-    ? [...blocks]
-    : [joinBlocks(blocks, config.itemSeparator)];
+  // Pre-filter non-empty segments so `s === nonEmptySegments.length - 1` is
+  // strictly accurate when determining whether a chunk can be the final part.
+  const rawSegments: string[] =
+    config.keepItemsTogether && blocks.length > 1
+      ? [...blocks]
+      : [joinBlocks(blocks, config.itemSeparator)];
+  const segments = rawSegments.map((s) => s.trim()).filter(Boolean);
 
   const rawBodies: string[] = [];
-  let warning: string | null = null;
 
   // Helper to get max allowed body length for chunk `index` (1-based)
+  // using the actual generated header and footer lengths in `labelLocale`.
   const getBudgets = (index: number) => {
-    const header = formatHeader(index, assumedTotal, config);
-    const contFooter = formatFooter(index, assumedTotal, false, config);
-    const endFooter = formatFooter(index, assumedTotal, true, config);
+    const header = formatHeader(index, assumedTotal, config, labelLocale);
+    const contFooter = formatFooter(
+      index,
+      assumedTotal,
+      false,
+      config,
+      labelLocale
+    );
+    const endFooter = formatFooter(
+      index,
+      assumedTotal,
+      true,
+      config,
+      labelLocale
+    );
     const contBudget = maxChars - header.length - contFooter.length;
     const endBudget = maxChars - header.length - endFooter.length;
     return { header, contBudget, endBudget };
@@ -288,64 +479,68 @@ function runChunkPass(
     };
 
     for (let s = 0; s < segments.length; s++) {
-      const seg = segments[s].trim();
-      if (!seg) continue;
-
-      const isPotentiallyLastSegment = s === segments.length - 1;
+      const seg = segments[s];
+      const isLastSegment = s === segments.length - 1;
       const { contBudget, endBudget } = getBudgets(partIdx);
-      const activeBudget = isPotentiallyLastSegment
-        ? Math.min(contBudget, endBudget)
-        : contBudget;
 
-      if (activeBudget < 20) {
-        warning =
-          'Character limit is too small for the selected label and footer.';
-        return { parts: [], warning };
+      if (contBudget < MIN_BODY_BUDGET || endBudget < MIN_BODY_BUDGET) {
+        return {
+          parts: [],
+          warning:
+            'Character limit is too small for the selected label and footer.',
+          warningCode: 'limit_too_small',
+        };
       }
 
       if (currentChunk.length === 0) {
-        if (seg.length <= activeBudget) {
+        const singleChunkBudget = isLastSegment ? endBudget : contBudget;
+        if (seg.length <= singleChunkBudget) {
           currentChunk = seg;
         } else {
-          // Single item exceeds one chunk — split this item cleanly across parts
+          // Single item exceeds its chunk budget — split cleanly across parts.
           let remaining = seg;
           while (remaining.length > 0) {
             const b = getBudgets(partIdx);
-            const budget =
-              s === segments.length - 1 && remaining.length <= b.endBudget
-                ? b.endBudget
-                : b.contBudget;
-
-            if (budget < 20) {
-              warning =
-                'Character limit is too small for the selected label and footer.';
-              return { parts: [], warning };
+            if (b.contBudget < MIN_BODY_BUDGET || b.endBudget < MIN_BODY_BUDGET) {
+              return {
+                parts: [],
+                warning:
+                  'Character limit is too small for the selected label and footer.',
+                warningCode: 'limit_too_small',
+              };
             }
 
-            if (remaining.length <= budget) {
+            const fitTarget = isLastSegment ? b.endBudget : b.contBudget;
+            if (remaining.length <= fitTarget) {
               currentChunk = remaining;
               remaining = '';
             } else {
-              const splitAt = findSplitIndex(
+              const split = computeChunkSplit(
                 remaining,
-                budget,
-                config.splitBoundary
+                b.contBudget,
+                config.splitBoundary,
+                isLastSegment
               );
-              const piece = remaining.slice(0, splitAt).trimEnd();
-              rawBodies.push(piece || remaining.slice(0, splitAt));
-              remaining = remaining.slice(splitAt).trimStart();
+              if (!split) {
+                return {
+                  parts: [],
+                  warning: 'Unable to split text within character limit.',
+                  warningCode: 'unable_to_split',
+                };
+              }
+              rawBodies.push(split.piece);
+              remaining = split.nextRemaining;
               partIdx += 1;
             }
           }
         }
       } else {
         const candidate = `${currentChunk}${separatorStr}${seg}`;
-        // Can it fit in currentChunk?
-        const fitBudget = isPotentiallyLastSegment ? endBudget : contBudget;
+        const fitBudget = isLastSegment ? endBudget : contBudget;
         if (candidate.length <= fitBudget) {
           currentChunk = candidate;
         } else {
-          // Flush current chunk and re-process this segment in a fresh chunk
+          // Flush current chunk as an intermediate part and re-process `seg`.
           flushCurrent();
           s -= 1;
         }
@@ -354,33 +549,42 @@ function runChunkPass(
 
     flushCurrent();
   } else {
-    let remaining = segments[0]?.trim() ?? '';
+    let remaining = segments[0] ?? '';
     let partIdx = 1;
 
     while (remaining.length > 0) {
       const { contBudget, endBudget } = getBudgets(partIdx);
-      if (contBudget < 20 || endBudget < 20) {
-        warning =
-          'Character limit is too small for the selected label and footer.';
-        return { parts: [], warning };
+      if (contBudget < MIN_BODY_BUDGET || endBudget < MIN_BODY_BUDGET) {
+        return {
+          parts: [],
+          warning:
+            'Character limit is too small for the selected label and footer.',
+          warningCode: 'limit_too_small',
+        };
       }
 
       if (remaining.length <= endBudget) {
         rawBodies.push(remaining.trimEnd());
         remaining = '';
       } else {
-        const splitAt = findSplitIndex(
+        // Because `remaining.length > endBudget`, this text cannot finish in a
+        // single final part; require a non-empty remainder so this chunk stays
+        // an intermediate part with `contFooter` and never overflows `endFooter`.
+        const split = computeChunkSplit(
           remaining,
           contBudget,
-          config.splitBoundary
+          config.splitBoundary,
+          true
         );
-        if (splitAt <= 0) {
-          warning = 'Unable to split text within character limit.';
-          return { parts: [], warning };
+        if (!split) {
+          return {
+            parts: [],
+            warning: 'Unable to split text within character limit.',
+            warningCode: 'unable_to_split',
+          };
         }
-        const piece = remaining.slice(0, splitAt).trimEnd();
-        rawBodies.push(piece || remaining.slice(0, splitAt));
-        remaining = remaining.slice(splitAt).trimStart();
+        rawBodies.push(split.piece);
+        remaining = split.nextRemaining;
         partIdx += 1;
       }
     }
@@ -390,8 +594,14 @@ function runChunkPass(
   const parts: TextPart[] = rawBodies.map((body, idx) => {
     const index = idx + 1;
     const isLast = index === actualTotal;
-    const header = formatHeader(index, actualTotal, config);
-    const footer = formatFooter(index, actualTotal, isLast, config);
+    const header = formatHeader(index, actualTotal, config, labelLocale);
+    const footer = formatFooter(
+      index,
+      actualTotal,
+      isLast,
+      config,
+      labelLocale
+    );
     const fullText = `${header}${body}${footer}`;
 
     return {
@@ -408,17 +618,23 @@ function runChunkPass(
     };
   });
 
-  return { parts, warning };
+  return { parts, warning: null, warningCode: null };
 }
 
 export function splitMessage(
   mode: ComposerMode,
   singleText: string,
   items: ComposerItem[],
-  config: SplitConfig
+  config: SplitConfig,
+  effectiveLabelLocale?: LocaleCode
 ): SplitResult {
   const maxChars = Math.max(80, Math.min(20000, Math.floor(config.maxChars)));
   const normalizedConfig = { ...config, maxChars };
+  const labelLocale: LocaleCode =
+    effectiveLabelLocale ??
+    (isSupportedLocale(config.labelLanguage)
+      ? config.labelLanguage
+      : DEFAULT_LOCALE);
 
   const blocks =
     mode === 'single'
@@ -439,13 +655,14 @@ export function splitMessage(
       totalWords: 0,
       overheadChars: 0,
       warning: null,
+      warningCode: null,
     };
   }
 
   // Fast path: if the full message + 1-of-1 label fits within maxChars, keep it as 1 part
   // without budgeting space for multi-part continuation/end footers.
-  const singleHeader = formatHeader(1, 1, normalizedConfig);
-  const singleFooter = formatFooter(1, 1, true, normalizedConfig);
+  const singleHeader = formatHeader(1, 1, normalizedConfig, labelLocale);
+  const singleFooter = formatFooter(1, 1, true, normalizedConfig, labelLocale);
   const singleFullText = `${singleHeader}${combinedInput}${singleFooter}`;
   if (singleFullText.length <= maxChars) {
     const singlePart: TextPart = {
@@ -471,25 +688,33 @@ export function splitMessage(
         singlePart.charCount - singlePart.bodyCharCount
       ),
       warning: null,
+      warningCode: null,
     };
   }
 
   // Multi-part fixed-point pass to guarantee header/footer digit counts match actual total
-  const approxBodyPerPart = Math.max(20, maxChars - 60);
+  const sampleHeaderLen = formatHeader(10, 10, normalizedConfig, labelLocale).length;
+  const sampleContFooterLen = formatFooter(10, 10, false, normalizedConfig, labelLocale).length;
+  const sampleEndFooterLen = formatFooter(10, 10, true, normalizedConfig, labelLocale).length;
+  const sampleFooterLen = Math.max(sampleContFooterLen, sampleEndFooterLen);
+  const approxBodyPerPart = Math.max(
+    MIN_BODY_BUDGET,
+    maxChars - sampleHeaderLen - sampleFooterLen - 4
+  );
   let assumedTotal = Math.max(2, Math.ceil(totalInputChars / approxBodyPerPart));
   const triedTotals = new Set<number>([assumedTotal]);
-  let result = runChunkPass(blocks, normalizedConfig, assumedTotal);
-  let bestValidResult =
-    !result.warning &&
-    result.parts.length > 0 &&
-    !result.parts.some((p) => p.charCount > maxChars)
-      ? result
-      : null;
+  let result = runChunkPass(blocks, normalizedConfig, assumedTotal, labelLocale);
+  let bestValidResult: ChunkPassOutput | null = isValidPassResult(
+    result,
+    maxChars
+  )
+    ? result
+    : null;
 
-  for (let iter = 0; iter < 6; iter++) {
+  for (let iter = 0; iter < 12; iter++) {
     if (result.warning || result.parts.length === 0) break;
-    const overLimit = result.parts.some((p) => p.charCount > maxChars);
-    if (!overLimit) {
+    const valid = isValidPassResult(result, maxChars);
+    if (valid) {
       if (
         !bestValidResult ||
         result.parts.length < bestValidResult.parts.length
@@ -501,33 +726,74 @@ export function splitMessage(
       }
     }
 
-    const nextAssumed =
-      !overLimit && result.parts.length < assumedTotal
-        ? Math.max(2, result.parts.length)
-        : Math.max(assumedTotal + 1, result.parts.length);
+    let nextAssumed: number;
+    if (valid && result.parts.length < assumedTotal) {
+      nextAssumed = Math.max(2, result.parts.length);
+    } else if (result.parts.length > assumedTotal) {
+      nextAssumed = result.parts.length;
+    } else {
+      // Jump to the next digit-width tier so budget reflects wider numbers
+      const nextTier = Math.pow(10, String(Math.max(1, assumedTotal)).length);
+      nextAssumed = Math.max(assumedTotal + 1, nextTier);
+    }
 
     if (triedTotals.has(nextAssumed)) {
-      break;
+      // If we haven't tried the next digit tier yet and current result is invalid, try it
+      const nextTier = Math.pow(10, String(Math.max(1, result.parts.length)).length);
+      if (!valid && !triedTotals.has(nextTier)) {
+        nextAssumed = nextTier;
+      } else {
+        break;
+      }
     }
 
     assumedTotal = nextAssumed;
     triedTotals.add(assumedTotal);
-    result = runChunkPass(blocks, normalizedConfig, assumedTotal);
+    result = runChunkPass(blocks, normalizedConfig, assumedTotal, labelLocale);
   }
 
-  // Final safety guard: ensure no part exceeds maxChars
-  if (!result.warning && result.parts.some((p) => p.charCount > maxChars)) {
+  // Final strict validation guard: guarantee no returned part ever exceeds maxChars
+  if (!isValidPassResult(result, maxChars)) {
     if (bestValidResult) {
       result = bestValidResult;
-    } else {
-      result = runChunkPass(blocks, normalizedConfig, result.parts.length + 1);
+    } else if (!result.warning && result.parts.length > 0) {
+      const candidateAssumed = Math.max(
+        result.parts.length + 1,
+        Math.pow(10, String(result.parts.length).length)
+      );
+      const retry = runChunkPass(
+        blocks,
+        normalizedConfig,
+        candidateAssumed,
+        labelLocale
+      );
+      if (isValidPassResult(retry, maxChars)) {
+        result = retry;
+      } else if (retry.warning) {
+        result = retry;
+      } else {
+        result = {
+          parts: [],
+          warning: 'Unable to split text within character limit.',
+          warningCode: 'unable_to_split',
+        };
+      }
     }
   } else if (
     bestValidResult &&
-    !result.warning &&
     bestValidResult.parts.length < result.parts.length
   ) {
     result = bestValidResult;
+  }
+
+  // Absolute final invariant check: never return any oversized part
+  if (result.parts.some((p) => p.charCount > maxChars)) {
+    result = {
+      parts: [],
+      warning:
+        result.warning ?? 'Unable to split text within character limit.',
+      warningCode: result.warningCode ?? 'unable_to_split',
+    };
   }
 
   const totalOutputChars = result.parts.reduce((sum, p) => sum + p.charCount, 0);
@@ -543,5 +809,6 @@ export function splitMessage(
     totalWords,
     overheadChars: Math.max(0, totalOutputChars - totalBodyChars),
     warning: result.warning,
+    warningCode: result.warningCode,
   };
 }

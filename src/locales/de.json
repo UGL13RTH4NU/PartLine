@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "title": "PartLine — Intelligenter Nachrichten-Splitter",
+    "subtitle": "Intelligenter Nachrichten-Splitter",
+    "description": "Teile lange Texte und mehrteilige Notizen in geordnete, beschriftete Nachrichten unter 2000 Zeichen auf, damit Empfänger sie selbst bei vertauschter Reihenfolge problemlos lesen können."
+  },
+  "language": {
+    "selectorLabel": "Sprache der Benutzeroberfläche",
+    "autoDetect": "Automatisch erkennen",
+    "autoDetectWithLang": "Automatisch ({language})",
+    "autoShort": "Auto",
+    "menuTitle": "Anzeigesprache"
+  },
+  "header": {
+    "primaryNavLabel": "Hauptnavigation",
+    "navWorkspace": "Arbeitsbereich",
+    "navParts": "Nachrichtenteile",
+    "navGuide": "Reihenfolge-Guide",
+    "navLimits": "Zeichenlimits",
+    "copyPart": "Teil {n} kopieren",
+    "loadSample": "Beispiel laden"
+  },
+  "hero": {
+    "heading": "Teile lange Nachrichten in geordnete Abschnitte unter {limit} Zeichen",
+    "description": "Füge einen langen Entwurf ein oder kombiniere mehrere Einträge zu klar beschrifteten Teilen, damit Empfänger alles in der richtigen Reihenfolge lesen können – auch wenn Nachrichten vertauscht ankommen."
+  },
+  "metrics": {
+    "inputLength": "Eingabelänge",
+    "charsUnit": "Zeichen",
+    "wordsTotal": {
+      "one": "{count} Wort insgesamt",
+      "other": "{count} Wörter insgesamt"
+    },
+    "generatedParts": "Erzeugte Teile",
+    "partUnit": {
+      "one": "Teil",
+      "other": "Teile"
+    },
+    "waitingForText": "Warte auf Text",
+    "fitsSingleMessage": "Passt in eine Nachricht",
+    "labeledInSequence": "Der Reihe nach beschriftet",
+    "limitPerPart": "Limit pro Teil",
+    "includesLabelsAndFooters": "Inkl. Kopf- & Fußzeilen",
+    "sentProgress": "Versandfortschritt",
+    "sentUnit": "gesendet",
+    "allPartsCopied": "Alle Teile kopiert",
+    "noPartsGenerated": "Keine Teile erzeugt",
+    "partsRemaining": {
+      "one": "{count} Teil übrig",
+      "other": "{count} Teile übrig"
+    }
+  },
+  "composer": {
+    "heading": "Nachrichten-Editor",
+    "subheading": "Verfasse eine einzelne Nachricht oder ordne mehrere Einträge für die Aufteilung",
+    "paste": "Einfügen",
+    "pastedNotice": "Aus Zwischenablage eingefügt",
+    "pasteFallbackNotice": "Drücke Strg+V / Cmd+V im Textfeld",
+    "sample": "Beispiel",
+    "clear": "Leeren",
+    "inputModeLabel": "Eingabemodus",
+    "singleTextTab": "Einzeltext",
+    "multipleItemsTab": "Mehrere Einträge ({count})",
+    "convertParagraphs": "Absätze in einzelne Einträge umwandeln",
+    "yourFullMessage": "Deine vollständige Nachricht",
+    "charWordCount": "{chars} Zeichen · {words}",
+    "wordsCount": {
+      "one": "{count} Wort",
+      "other": "{count} Wörter"
+    },
+    "singlePlaceholder": "Füge deinen langen Text hier ein oder tippe los. Er wird automatisch in beschriftete Teile unter {limit} Zeichen aufgeteilt...",
+    "autosaveNote": "Entwurf wird automatisch in diesem Browser gespeichert",
+    "cleanSplitNote": "Trennt sauber an Absätzen, Sätzen und Wörtern",
+    "itemsHeading": "Einträge zum Kombinieren & Aufteilen",
+    "mergeToSingle": "Zu einem Text zusammenführen",
+    "addItem": "Eintrag hinzufügen",
+    "noItemsTitle": "Noch keine Einträge",
+    "noItemsDescription": "Füge einzelne Punkte, Updates oder Checklisten hinzu, um sie sauber innerhalb deines Zeichenlimits zu verpacken.",
+    "addFirstItem": "Ersten Eintrag hinzufügen",
+    "itemTitlePlaceholder": "Überschrift für Eintrag {n} (optional)",
+    "itemTitleAria": "Überschrift für Eintrag {n}",
+    "excludeItemAria": "Eintrag {n} ausschließen",
+    "includeItemAria": "Eintrag {n} einschließen",
+    "includedTitle": "In Ausgabe enthalten (Klick zum Ausschließen)",
+    "excludedTitle": "Von Ausgabe ausgeschlossen (Klick zum Einschließen)",
+    "moveUpAria": "Eintrag {n} nach oben verschieben",
+    "moveDownAria": "Eintrag {n} nach unten verschieben",
+    "deleteItemAria": "Eintrag {n} löschen",
+    "itemBodyAria": "Inhalt von Eintrag {n}",
+    "itemBodyPlaceholder": "Inhalt für diesen Eintrag schreiben oder einfügen...",
+    "charsCount": "{count} Zeichen",
+    "excludedFromOutput": "Von Ausgabe ausgeschlossen",
+    "addAnotherItem": "Weiteren Eintrag hinzufügen"
+  },
+  "settings": {
+    "heading": "Aufteilungs- & Beschriftungseinstellungen",
+    "subheading": "Beschriftungen und Fortsetzungsmarker zählen zum Zeichenlimit, damit kein Teil das Maximum überschreitet.",
+    "limitUpdated": "Limit auf {limit} Zeichen aktualisiert ({source}).",
+    "maxCharsLabel": "Max. Zeichen pro Teil",
+    "viewLimitsLink": "Zeichenlimits für Messenger und soziale Medien ansehen",
+    "labelFormatLabel": "Format der Teil-Beschriftung",
+    "labelFormatPartOf": "{example} (klare Vollbeschriftung)",
+    "labelFormatBracket": "{example} (kompakte Klammern)",
+    "labelFormatParen": "{example} (minimaler Präfix)",
+    "labelFormatCustom": "Eigene Vorlage",
+    "customTemplateLabel": "Eigene Kopfzeilen-Vorlage (nutze {n} und {total})",
+    "customTemplatePlaceholder": "Nachricht {n} von {total}:",
+    "generatedLabelLanguageLabel": "Sprache der erzeugten Beschriftungen",
+    "generatedLabelLanguageDescription": "Sprache für automatisch erzeugte Teil-Überschriften und Fortsetzungszeilen. Dein Nachrichtentext wird niemals übersetzt.",
+    "matchInterfaceLanguage": "Wie Oberflächensprache ({language})",
+    "threadLabelLabel": "Themen- oder Serien-Tag (optional)",
+    "threadLabelPlaceholder": "z. B. Reisetipps oder Mietvertrag",
+    "splitBoundaryLabel": "Text trennen an",
+    "splitBoundarySmart": "Absätzen & Sätzen zuerst",
+    "splitBoundarySentence": "Satzenden",
+    "splitBoundaryWord": "Wortabständen (maximale Füllung)",
+    "splitBoundaryStrict": "Exakter Zeichenzahl",
+    "itemSeparatorLabel": "Eintragsformatierung",
+    "itemSeparatorNumbered": "Nummerierte Einträge (1. 2. 3.)",
+    "itemSeparatorDivider": "Getrennt mit --- Linie",
+    "itemSeparatorBlankLine": "Leerzeile zwischen Einträgen",
+    "keepItemsTogether": "Einträge möglichst zusammenhalten",
+    "includeFooterTitle": "Fortsetzungs-Fußzeile hinzufügen",
+    "includeFooterDescription": "Hängt „{continuedExample}“ an Zwischenteile und „{endExample}“ an die letzte Nachricht an."
+  },
+  "output": {
+    "heading": "Versandfertige Teile",
+    "summary": "{partsCount} · {sent} von {total} gesendet · Max. {maxChars} Zeichen/Teil",
+    "partsCount": {
+      "one": "{count} Teil",
+      "other": "{count} Teile"
+    },
+    "emptySubheading": "Teile erscheinen automatisch, sobald du tippst oder Einträge hinzufügst",
+    "showInOrder": "In Reihenfolge zeigen",
+    "testScrambled": "Vertauscht testen",
+    "copiedAll": "Alles kopiert",
+    "copyAll": "Alles kopieren",
+    "exportTxt": "Als .txt exportieren",
+    "resetSent": "Status zurücksetzen",
+    "warningPrefix": "Zeichenlimit-Warnung:",
+    "warningLimitTooSmall": "Das Zeichenlimit ist zu klein für die gewählte Beschriftung und Fußzeile.",
+    "warningUnableToSplit": "Text konnte innerhalb des Zeichenlimits nicht aufgeteilt werden.",
+    "allPartsSentBanner": "Alle {total} Teile wurden kopiert und als gesendet markiert.",
+    "scrambledBanner": "Vorschau in vertauschter Reihenfolge — prüfe, wie Kopf- und Fußzeilen die Abfolge klar halten.",
+    "nextToSendPrefix": "Als Nächstes senden:",
+    "partTitle": "Teil {n} von {total}",
+    "copyPart": "Teil {n} kopieren",
+    "copyPartAgain": "Teil {n} erneut kopieren",
+    "copied": "Kopiert",
+    "emptyTitle": "Noch nichts zum Aufteilen",
+    "emptyDescriptionBefore": "Füge eine lange Nachricht ein oder erstelle mehrere Einträge im Nachrichten-Editor. Jeder Abschnitt bleibt strikt unter",
+    "emptyDescriptionAfter": "Zeichen mit klaren Teil-Beschriftungen.",
+    "loadSingleSample": "Beispiel für Langtext laden",
+    "loadItemsSample": "Beispiel mit Einträgen laden",
+    "statusSent": "Kopiert / Gesendet",
+    "statusNearLimit": "Nahe am Limit",
+    "statusReady": "Versandbereit",
+    "partStatsChars": "{used} / {max} Zeichen",
+    "partStatsLeft": "{remaining} frei ({pct} %)",
+    "markUnsent": "Als ungesendet markieren",
+    "markSent": "Als gesendet markieren",
+    "progressAria": "Zeichenauslastung von Teil {n}: {pct} %"
+  },
+  "guide": {
+    "heading": "So funktioniert die Kennzeichnung bei vertauschter Zustellung",
+    "intro": "Messenger liefern lange Nachrichtenfolgen gelegentlich in falscher Reihenfolge aus. Jeder erzeugte Abschnitt enthält klare Markierungen innerhalb des Zeichenlimits, damit Empfänger den Text mühelos richtig zusammensetzen können.",
+    "step1Title": "01. Klare Teil- & Gesamtzahl im Kopf",
+    "step1Before": "Jede Nachricht beginnt mit",
+    "step1After": "sodass Empfänger sofort erkennen, ob vor ihrer Antwort noch ein früherer oder mittlerer Abschnitt fehlt.",
+    "step2Title": "02. Fortsetzungs- & Abschlusszeilen",
+    "step2Before": "Zwischenteile enden mit",
+    "step2Middle": "und der letzte Teil schließt mit",
+    "step2After": ".",
+    "step3Title": "03. Optionale Themen-Tags",
+    "step3Before": "Du sendest zwei mehrteilige Nachrichten direkt hintereinander? Füge ein kurzes Tag wie",
+    "step3Example": "Reisetipps",
+    "step3After": "hinzu, damit Abschnitte verschiedener Themen nicht durcheinandergeraten."
+  },
+  "reference": {
+    "heading": "Referenz für Nachrichten- & Zeichenlimits",
+    "description": "Klicke auf ein Zeichenlimit, um es direkt in die Aufteilungs- & Beschriftungseinstellungen zu übernehmen und deine Teile neu zu berechnen.",
+    "lastReviewed": "Zuletzt geprüft: {date}.",
+    "platformColumn": "Plattform",
+    "limitColumn": "Zeichenlimit",
+    "setLimitAria": "Maximale Zeichen pro Teil auf {limit} für {platform} ({type}) setzen",
+    "notesHeading": "Hinweise zu Genauigkeit & Zählweise",
+    "sourcesHeading": "Quellendokumentation",
+    "sourcesDescription": "Offizielle Dokumentationen und veröffentlichte Referenzen für die oben genannten Limits:",
+    "returnToSettings": "Zurück zu den Aufteilungs- & Beschriftungseinstellungen",
+    "categories": {
+      "messaging": {
+        "title": "Messenger und Live-Chat",
+        "typeColumn": "Nachrichtentyp"
+      },
+      "social": {
+        "title": "Social-Media-Beiträge",
+        "typeColumn": "Beitragstyp"
+      }
+    },
+    "types": {
+      "discordStandard": "Standard / Nitro Basic",
+      "discordNitro": "Nitro",
+      "telegramBotApi": "Textnachricht — Bot API",
+      "facebookMessenger": "Gemeldetes Nachrichtenlimit",
+      "instagramDm": "Gemeldetes Direktnachrichten-Limit",
+      "slackApi": "Empfohlene API-Nachrichtenlänge",
+      "twitchChat": "Chatnachricht",
+      "youtubeLiveChat": "Livechat",
+      "standardPost": "Standardbeitrag",
+      "defaultPostLimit": "Standard-Beitragslimit"
+    },
+    "sources": {
+      "messengerAndInstagram": "Messenger und Instagram"
+    },
+    "notes": {
+      "subjectToChange": "Plattformlimits können sich jederzeit ändern.",
+      "mayVary": "Limits können je nach Abo, Server, Kontotyp und Nachrichtentyp variieren.",
+      "reportedLimits": "Die Limits für Messenger und Instagram sind gemeldete Werte und keine unabhängig bestätigten offiziellen App-Spezifikationen.",
+      "slackTruncation": "Slack empfiehlt 4.000 Zeichen für API-Nachrichtentexte, schneidet Nachrichten aber erst ab 40.000 Zeichen ab.",
+      "countingDifferences": "Plattformen können Unicode-Zeichen, Emojis, URLs, Bytes und Formatierungen unterschiedlich zählen.",
+      "utf16Note": "PartLine zählt Zeichen anhand von JavaScript-UTF-16-Codeeinheiten; die Zahlenwerte garantieren daher nicht die Einhaltung spezieller Zählregeln jeder Plattform."
+    }
+  },
+  "footer": {
+    "tagline": "Kostenlos · Open Source · Lokale Verarbeitung",
+    "privacyHeading": "Datenschutz ab Werk",
+    "privacySummary": "Das Aufteilen der Nachrichten läuft lokal in deinem Browser. Entwürfe, Einstellungen und Sprachauswahl werden im lokalen Browserspeicher gesichert. Kein Konto und kein API-Schlüssel erforderlich.",
+    "copyright": "Copyright © 2026 Scott Boger.",
+    "attribution": "Entwickelt und gepflegt von Scott Boger.",
+    "navLabel": "Fußzeilen-Navigation",
+    "sourceCode": "Quellcode",
+    "mitLicense": "MIT-Lizenz",
+    "privacyNotice": "Datenschutzhinweis",
+    "feedback": "Feedback",
+    "developerWebsite": "Website des Entwicklers"
+  },
+  "generatedLabels": {
+    "partOf": "Teil {n} von {total}",
+    "partOfWithTag": "Teil {n} von {total} — {tag}",
+    "bracketSlash": "[Teil {n}/{total}]",
+    "bracketSlashWithTag": "[Teil {n}/{total} · {tag}]",
+    "parenSlash": "({n}/{total})",
+    "parenSlashWithTag": "({n}/{total} · {tag})",
+    "customFallback": "Teil {n} von {total}:",
+    "continuedFooter": "— Weiter in Teil {next} —",
+    "endFooter": "— Ende (Teil {n} von {total}) —"
+  },
+  "samples": {
+    "singleText": "Hey! Sorry für die Textwand — da diese App Nachrichten bei 2.000 Zeichen abschneidet, habe ich einen Splitter genutzt, damit du alles in der richtigen Reihenfolge lesen kannst, selbst wenn die Teile vertauscht ankommen.\n\nErstens zu unserem Roadtrip nächstes Wochenende: Ich habe die Küstenstrecke geplant und drei lohnende Stopps für Samstagmorgen herausgesucht. Die Bäckerei öffnet um 7:30 Uhr — wenn wir um 6:45 Uhr losfahren, holen wir Kaffee und Gebäck noch vor dem großen Verkehr. Von dort sind es etwa 55 Minuten bis zum Wanderparkplatz, der am Nord-Aussichtspunkt nach 9:30 Uhr schnell voll ist. Sag Bescheid, ob du dein Kamerastativ mitnehmen willst, denn der Küstennebel lichtet sich meist gegen 10:15 Uhr und die Aussicht ist genial.\n\nZweitens zur Mietverlängerung und Nebenkostenaufteilung von Dienstag: Ich habe alle Abrechnungen von Juli bis November zusammengerechnet. Strom lag im Schnitt bei 118 $ pro Monat, Internet blieb bei 65 $ und Wasser/Müll lagen bei 44 $ alle zwei Monate. Alle Belege liegen in unserem gemeinsamen Ordner, falls du noch einmal nachsehen möchtest. Wenn wir vor dem 25. um weitere zwölf Monate verlängern, erlässt die Verwaltung die jährliche Erhöhung der Parkgebühr — das spart uns 300 $ im Jahr.\n\nDrittens meine Packliste für die Ausrüstung, damit wir nichts doppelt mitnehmen:\n- Zweipersonenzelt, Zeltunterlage und zusätzliche Heringe\n- Campingkocher plus zwei kleine Gaskartuschen\n- French Press, Wasserkocher und frische Kaffeebohnen\n- Stirnlampe, Powerbank (20.000 mAh) und USB-C-Kabel\n- Erste-Hilfe-Set, Blasenpflaster und Elektrolytpulver\n\nWenn du Kühlbox, Kühlakkus, Snacks und Klappstühle übernimmst, sind wir komplett ausgestattet. Vergiss außerdem keine warme Fleecejacke — selbst bei mildem Nachmittag wird der Küstenwind nach Sonnenuntergang richtig frisch.\n\nSchließlich noch zu dem Buchtipp, nach dem du letzte Woche gefragt hast: Es heißt „The Design of Everyday Things“ von Don Norman, und das Hörbuch eignet sich super zum Pendeln. Hör bei Gelegenheit auch in die Podcast-Folge über Nahverkehr rein, die ich dir letzten Monat geschickt habe.\n\nSchreib mir kurz, sobald alle Teile da sind — schau einfach oben auf die Teilnummern, falls dein Handy sie durcheinander zustellt!",
+    "items": [
+      {
+        "title": "Zeitplan für den Wochenend-Trip",
+        "body": "Wenn wir Samstag um 6:45 Uhr losfahren, schaffen wir die Bäckerei um 7:30 Uhr und erreichen den Nord-Wanderweg noch bevor der Parkplatz ab 9:30 Uhr voll ist. Der Küstennebel lichtet sich meist gegen 10:15 Uhr."
+      },
+      {
+        "title": "Nebenkosten & Mietverlängerung",
+        "body": "Abrechnungen Juli–November: Strom im Schnitt 118 $/Monat, Internet 65 $/Monat und Wasser/Müll 44 $ alle zwei Monate. Verlängern wir vor dem 25. um 12 Monate, entfällt die Parkplatz-Erhöhung von 300 $. Alle PDFs liegen im gemeinsamen Ordner."
+      },
+      {
+        "title": "Packliste (was ich mitbringe)",
+        "body": "Ich packe Zweipersonenzelt, Ersatzheringe, Kocher mit zwei Kartuschen, French Press + Kessel + Bohnen, Stirnlampe, 20.000-mAh-Powerbank und Erste-Hilfe-Set ein. Kannst du Kühlbox, Kühlakkus, Snacks und zwei Klappstühle mitbringen? Denk auch an eine warme Jacke für abends."
+      },
+      {
+        "title": "Handwerkertermin am Montag",
+        "body": "Der Handwerker hat die Wandreparatur für Montag zwischen 13:00 und 15:00 Uhr bestätigt. Flur ist frei und der Schreibtisch steht weg vom Fenster. Du musst nicht freinehmen — ich lasse ihn im Homeoffice rein und schicke danach Fotos."
+      },
+      {
+        "title": "Buch- & Podcast-Tipp",
+        "body": "Das Buch heißt „The Design of Everyday Things“ von Don Norman. Das Hörbuch ist super für unterwegs. Sag kurz Bescheid, wenn alle Teile angekommen sind, damit ich weiß, dass nichts verloren ging!"
+      }
+    ]
+  }
+}

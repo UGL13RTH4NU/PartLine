@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "title": "PartLine — 스마트 메시지 분할 도구",
+    "subtitle": "스마트 메시지 분할 도구",
+    "description": "긴 글과 여러 항목의 메모를 2,000자 이하의 번호가 붙은 메시지로 자동 분할해 순서가 섞여 도착해도 차례대로 읽을 수 있게 해줍니다."
+  },
+  "language": {
+    "selectorLabel": "인터페이스 언어",
+    "autoDetect": "자동 감지",
+    "autoDetectWithLang": "자동 감지 ({language})",
+    "autoShort": "자동",
+    "menuTitle": "표시 언어"
+  },
+  "header": {
+    "primaryNavLabel": "기본 탐색",
+    "navWorkspace": "작업 공간",
+    "navParts": "분할 결과",
+    "navGuide": "순서 안내",
+    "navLimits": "글자 수 제한",
+    "copyPart": "파트 {n} 복사",
+    "loadSample": "예시 불러오기"
+  },
+  "hero": {
+    "heading": "긴 메시지를 {limit}자 이하의 순서 있는 파트로 분할하세요",
+    "description": "긴 초안을 붙여넣거나 여러 항목을 깔끔하게 번호가 붙은 섹션으로 정리하면, 메시지가 뒤섞여 도착해도 받는 사람이 순서대로 읽을 수 있습니다."
+  },
+  "metrics": {
+    "inputLength": "입력 길이",
+    "charsUnit": "자",
+    "wordsTotal": {
+      "other": "총 {count}단어"
+    },
+    "generatedParts": "생성된 파트",
+    "partUnit": {
+      "other": "파트"
+    },
+    "waitingForText": "텍스트 입력 대기 중",
+    "fitsSingleMessage": "메시지 1개에 들어감",
+    "labeledInSequence": "순서대로 번호 표시됨",
+    "limitPerPart": "파트당 제한",
+    "includesLabelsAndFooters": "라벨 및 바닥글 포함",
+    "sentProgress": "전송 진행률",
+    "sentUnit": "전송됨",
+    "allPartsCopied": "모든 파트 복사 완료",
+    "noPartsGenerated": "생성된 파트 없음",
+    "partsRemaining": {
+      "other": "{count}파트 남음"
+    }
+  },
+  "composer": {
+    "heading": "메시지 작성기",
+    "subheading": "긴 메시지 하나를 작성하거나 여러 항목을 정리해 파트로 묶으세요",
+    "paste": "붙여넣기",
+    "pastedNotice": "클립보드에서 붙여넣음",
+    "pasteFallbackNotice": "입력 상자 안에서 Ctrl+V / Cmd+V를 눌러주세요",
+    "sample": "예시",
+    "clear": "지우기",
+    "inputModeLabel": "입력 모드",
+    "singleTextTab": "단일 텍스트",
+    "multipleItemsTab": "여러 항목 ({count})",
+    "convertParagraphs": "문단을 개별 항목으로 나누기",
+    "yourFullMessage": "전체 메시지",
+    "charWordCount": "{chars}자 · {words}",
+    "wordsCount": {
+      "other": "{count}단어"
+    },
+    "singlePlaceholder": "긴 메시지를 여기에 붙여넣거나 입력하세요. 자동으로 {limit}자 이하의 번호가 붙은 파트로 분할됩니다...",
+    "autosaveNote": "초안은 이 브라우저에 자동 저장됩니다",
+    "cleanSplitNote": "문단, 문장, 단어 단위로 자연스럽게 분할합니다",
+    "itemsHeading": "합치고 분할할 항목",
+    "mergeToSingle": "하나의 텍스트로 합치기",
+    "addItem": "항목 추가",
+    "noItemsTitle": "추가된 항목이 없습니다",
+    "noItemsDescription": "메모, 공지, 체크리스트 항목을 따로 추가해 글자 수 제한 안에 깔끔하게 묶어보세요.",
+    "addFirstItem": "첫 번째 항목 추가",
+    "itemTitlePlaceholder": "항목 {n} 제목 (선택)",
+    "itemTitleAria": "항목 {n} 제목",
+    "excludeItemAria": "항목 {n} 출력에서 제외",
+    "includeItemAria": "항목 {n} 출력에 포함",
+    "includedTitle": "출력에 포함됨 (클릭하여 제외)",
+    "excludedTitle": "출력에서 제외됨 (클릭하여 포함)",
+    "moveUpAria": "항목 {n} 위로 이동",
+    "moveDownAria": "항목 {n} 아래로 이동",
+    "deleteItemAria": "항목 {n} 삭제",
+    "itemBodyAria": "항목 {n} 내용",
+    "itemBodyPlaceholder": "이 항목의 내용을 입력하거나 붙여넣으세요...",
+    "charsCount": "{count}자",
+    "excludedFromOutput": "출력에서 제외됨",
+    "addAnotherItem": "항목 더 추가하기"
+  },
+  "settings": {
+    "heading": "분할 및 라벨 설정",
+    "subheading": "라벨과 이어짐 표시도 글자 수 제한에 포함되므로 어떤 파트도 제한을 넘지 않습니다.",
+    "limitUpdated": "글자 수 제한이 {limit}자로 업데이트되었습니다 ({source}).",
+    "maxCharsLabel": "파트당 최대 글자 수",
+    "viewLimitsLink": "메신저 및 SNS 글자 수 제한 참고표 보기",
+    "labelFormatLabel": "파트 라벨 형식",
+    "labelFormatPartOf": "{example} (명확한 전체 라벨)",
+    "labelFormatBracket": "{example} (간결한 대괄호)",
+    "labelFormatParen": "{example} (최소 접두사)",
+    "labelFormatCustom": "사용자 지정 템플릿",
+    "customTemplateLabel": "사용자 지정 머리글 템플릿 ({n} 및 {total} 사용)",
+    "customTemplatePlaceholder": "메시지 {n} / {total}:",
+    "generatedLabelLanguageLabel": "생성 라벨 언어",
+    "generatedLabelLanguageDescription": "자동 생성되는 파트 머리글과 이어짐 바닥글의 언어입니다. 메시지 본문은 절대 번역되지 않습니다.",
+    "matchInterfaceLanguage": "인터페이스 언어와 동일 ({language})",
+    "threadLabelLabel": "주제 또는 묶음 태그 (선택)",
+    "threadLabelPlaceholder": "예: 여행 메모, 계약 안내",
+    "splitBoundaryLabel": "텍스트 분할 기준",
+    "splitBoundarySmart": "문단 및 문장 우선",
+    "splitBoundarySentence": "문장 끝 기준",
+    "splitBoundaryWord": "단어 공백 기준 (최대 채우기)",
+    "splitBoundaryStrict": "정확한 글자 수 기준",
+    "itemSeparatorLabel": "항목 구분 방식",
+    "itemSeparatorNumbered": "번호 매기기 (1. 2. 3.)",
+    "itemSeparatorDivider": "--- 구분선으로 나누기",
+    "itemSeparatorBlankLine": "항목 사이 빈 줄",
+    "keepItemsTogether": "가능하면 항목을 나누지 않고 유지",
+    "includeFooterTitle": "순서 혼동 방지 바닥글 추가",
+    "includeFooterDescription": "중간 파트 끝에 “{continuedExample}”, 마지막 메시지에 “{endExample}”를 추가합니다."
+  },
+  "output": {
+    "heading": "전송 준비 완료 파트",
+    "summary": "{partsCount} · {sent} / {total} 전송됨 · 최대 {maxChars}자/파트",
+    "partsCount": {
+      "other": "총 {count}파트"
+    },
+    "emptySubheading": "글을 입력하거나 항목을 추가하면 파트가 자동으로 표시됩니다",
+    "showInOrder": "순서대로 보기",
+    "testScrambled": "섞인 순서 미리보기",
+    "copiedAll": "모두 복사됨",
+    "copyAll": "모두 복사",
+    "exportTxt": ".txt 내보내기",
+    "resetSent": "전송 상태 초기화",
+    "warningPrefix": "글자 수 제한 경고:",
+    "warningLimitTooSmall": "선택한 라벨과 바닥글을 넣기에 글자 수 제한이 너무 작습니다.",
+    "warningUnableToSplit": "설정한 글자 수 제한 내에서 텍스트를 분할할 수 없습니다.",
+    "allPartsSentBanner": "총 {total}개 파트를 모두 복사하고 전송됨으로 표시했습니다.",
+    "scrambledBanner": "뒤섞인 도착 순서 미리보기 — 머리글과 바닥글만으로 순서가 명확한지 확인해 보세요.",
+    "nextToSendPrefix": "다음 전송할 파트:",
+    "partTitle": "파트 {n} / {total}",
+    "copyPart": "파트 {n} 복사",
+    "copyPartAgain": "파트 {n} 다시 복사",
+    "copied": "복사됨",
+    "emptyTitle": "아직 분할할 내용이 없습니다",
+    "emptyDescriptionBefore": "메시지 작성기에 긴 글을 붙여넣거나 여러 항목을 추가하세요. 각 파트는 명확한 라벨과 함께 엄격히",
+    "emptyDescriptionAfter": "자 이하로 유지됩니다.",
+    "loadSingleSample": "긴 글 예시 불러오기",
+    "loadItemsSample": "여러 항목 예시 불러오기",
+    "statusSent": "복사 / 전송됨",
+    "statusNearLimit": "제한 근접",
+    "statusReady": "전송 준비됨",
+    "partStatsChars": "{used} / {max}자",
+    "partStatsLeft": "{remaining}자 남음 ({pct}%)",
+    "markUnsent": "미전송으로 표시",
+    "markSent": "전송됨으로 표시",
+    "progressAria": "파트 {n} 글자 수 사용률: {pct}%"
+  },
+  "guide": {
+    "heading": "순서가 섞여 도착해도 헷갈리지 않는 이유",
+    "intro": "채팅이나 메신저에서는 연속으로 보낸 메시지의 도착 순서가 가끔 뒤바뀔 수 있습니다. 각 파트에는 글자 수 예산 안에 포함된 명확한 표식이 들어가 받는 사람이 쉽게 순서를 파악할 수 있습니다.",
+    "step1Title": "01. 정확한 파트 번호와 전체 개수",
+    "step1Before": "모든 메시지는",
+    "step1After": "표시로 시작하므로, 받는 사람이 답장하기 전에 앞이나 중간 파트가 아직 도착하지 않았는지 바로 알 수 있습니다.",
+    "step2Title": "02. 이어짐 및 끝 바닥글",
+    "step2Before": "중간 파트는",
+    "step2Middle": "로 끝나고, 마지막 메시지는",
+    "step2After": "로 마무리됩니다.",
+    "step3Title": "03. 선택형 주제 묶음 태그",
+    "step3Before": "서로 다른 주제의 긴 메시지를 연달아 보내시나요? 다른 주제의 파트가 섞이지 않도록",
+    "step3Example": "여행 메모",
+    "step3After": "같은 짧은 주제 태그를 추가해 보세요."
+  },
+  "reference": {
+    "heading": "메시지 및 글자 수 제한 참고표",
+    "description": "아래 글자 수 제한을 클릭하면 분할 및 라벨 설정에 바로 적용되고 메시지 파트가 자동으로 다시 생성됩니다.",
+    "lastReviewed": "마지막 확인: {date}.",
+    "platformColumn": "플랫폼",
+    "limitColumn": "글자 수 제한",
+    "setLimitAria": "{platform} ({type}) 기준 파트당 최대 글자 수를 {limit}자로 설정",
+    "notesHeading": "정확도 및 글자 수 계산 안내",
+    "sourcesHeading": "출처 문서",
+    "sourcesDescription": "위 제한 수치의 근거가 되는 공식 문서 및 공개 자료:",
+    "returnToSettings": "분할 및 라벨 설정으로 돌아가기",
+    "categories": {
+      "messaging": {
+        "title": "메신저 및 실시간 채팅",
+        "typeColumn": "메시지 유형"
+      },
+      "social": {
+        "title": "소셜 미디어 게시물",
+        "typeColumn": "게시물 유형"
+      }
+    },
+    "types": {
+      "discordStandard": "일반 / Nitro Basic",
+      "discordNitro": "Nitro",
+      "telegramBotApi": "텍스트 메시지 — Bot API",
+      "facebookMessenger": "보고된 메시지 제한",
+      "instagramDm": "보고된 DM 제한",
+      "slackApi": "API 권장 메시지 길이",
+      "twitchChat": "채팅 메시지",
+      "youtubeLiveChat": "실시간 채팅",
+      "standardPost": "일반 게시물",
+      "defaultPostLimit": "기본 게시물 제한"
+    },
+    "sources": {
+      "messengerAndInstagram": "Messenger 및 Instagram"
+    },
+    "notes": {
+      "subjectToChange": "플랫폼별 글자 수 제한은 변경될 수 있습니다.",
+      "mayVary": "구독 등급, 서버, 계정 유형 및 메시지 형식에 따라 제한이 달라질 수 있습니다.",
+      "reportedLimits": "Messenger와 Instagram의 제한은 독립적으로 확인된 공식 소비자 앱 사양이 아닌 공개 보고 수치입니다.",
+      "slackTruncation": "Slack은 API 메시지 본문으로 4,000자를 권장하지만, 실제로는 40,000자를 초과할 때 메시지가 잘립니다.",
+      "countingDifferences": "플랫폼마다 유니코드 문자, 이모지, URL, 바이트 및 서식을 계산하는 방식이 다를 수 있습니다.",
+      "utf16Note": "PartLine은 JavaScript UTF-16 코드 단위로 글자를 계산하므로 숫자 설정이 모든 플랫폼의 고유 계산 규칙과 완전히 일치함을 보장하지는 않습니다."
+    }
+  },
+  "footer": {
+    "tagline": "무료 사용 · 오픈 소스 · 브라우저 로컬 처리",
+    "privacyHeading": "개인정보 보호 우선 설계",
+    "privacySummary": "메시지 분할은 브라우저 내에서 로컬로 실행됩니다. 초안, 설정 및 언어 선택은 브라우저 저장소에 보관되며 계정이나 API 키가 필요하지 않습니다.",
+    "copyright": "Copyright © 2026 Scott Boger.",
+    "attribution": "개발 및 유지보수: Scott Boger.",
+    "navLabel": "바닥글 탐색",
+    "sourceCode": "소스 코드",
+    "mitLicense": "MIT 라이선스",
+    "privacyNotice": "개인정보 안내",
+    "feedback": "피드백",
+    "developerWebsite": "개발자 웹사이트"
+  },
+  "generatedLabels": {
+    "partOf": "파트 {n} / {total}",
+    "partOfWithTag": "파트 {n} / {total} — {tag}",
+    "bracketSlash": "[파트 {n}/{total}]",
+    "bracketSlashWithTag": "[파트 {n}/{total} · {tag}]",
+    "parenSlash": "({n}/{total})",
+    "parenSlashWithTag": "({n}/{total} · {tag})",
+    "customFallback": "파트 {n} / {total}:",
+    "continuedFooter": "— 파트 {next}에서 계속 —",
+    "endFooter": "— 끝 (파트 {n} / {total}) —"
+  },
+  "samples": {
+    "singleText": "안녕! 메시지가 너무 길어서 미안해 — 이 앱이 2,000자에서 메시지를 자르길래 순서가 뒤섞여 도착해도 차례대로 읽을 수 있게 분할 도구로 번호를 붙여 보냈어.\n\n먼저 다음 주말 해안 드라이브 얘기부터: 토요일 아침 코스를 짜봤는데 들를 만한 곳 세 군데를 찾았어. 베이커리가 아침 7시 30분에 여니까 6시 45분에 출발하면 도로가 막히기 전에 커피랑 빵을 챙길 수 있어. 거기서 등산로 입구까지는 차로 55분 정도 걸리고, 북쪽 전망대 주차장은 9시 30분 지나면 금방 차더라. 해안 안개가 보통 10시 15분쯤 걷히면서 능선 풍경이 끝내주니까 카메라 삼각대 챙길지 알려줘.\n\n두 번째로 화요일에 얘기했던 아파트 재계약이랑 공과금 정산: 7월부터 11월까지 고지서를 싹 정리해 봤어. 전기세는 월평균 118달러, 인터넷은 매달 65달러 고정이고 수도·쓰레기 요금은 두 달마다 44달러였어. 영수증은 공유 폴더에 다 올려뒀으니까 시간 날 때 확인해 봐. 25일 전에 12개월 재계약하면 관리사무소에서 연간 주차비 인상분 300달러를 면제해 준대.\n\n세 번째는 짐이 겹치지 않게 내가 챙겨갈 캠핑 장비 목록이야:\n- 2인용 텐트, 그라운드시트, 여분 팩\n- 캠핑 버너랑 소형 가스 2통\n- 프렌치프레스, 주전자, 원두 한 봉지\n- 헤드랜턴, 보조배터리(20,000 mAh), USB-C 케이블\n- 구급상자, 물집 패드, 전해질 포\n\n아이스박스랑 아이스팩, 간식, 접이식 의자만 네가 챙겨주면 완벽해. 그리고 낮에는 포근해도 해 지자마자 바닷바람이 확 차가워지니까 따뜻한 플리스 꼭 챙겨.\n\n마지막으로 지난주에 물어봤던 추천 책은 도널드 노먼의 《디자인과 인간 심리》야. 오디오북도 깔끔해서 출퇴근길에 듣기 좋아. 지난달에 보낸 도시 교통 팟캐스트 에피소드도 시간 될 때 같이 들어봐.\n\n모든 파트 다 받으면 답장해 줘 — 혹시 순서가 꼬여 도착하면 맨 위 파트 번호 보고 읽으면 돼!",
+    "items": [
+      {
+        "title": "주말 드라이브 일정",
+        "body": "토요일 오전 6시 45분에 출발하면 7시 30분에 베이커리에 들렀다가 9시 30분 주차장이 차기 전에 북쪽 입구에 도착할 수 있어. 해안 안개는 보통 10시 15분쯤 걷혀."
+      },
+      {
+        "title": "공과금 및 재계약 정리",
+        "body": "7~11월 정산 결과: 전기 평균 $118/월, 인터넷 $65/월, 수도·쓰레기 2개월마다 $44. 25일 전 12개월 재계약 시 연간 주차비 인상분 $300 면제. 모든 PDF는 공유 드라이브에 있어."
+      },
+      {
+        "title": "공동 캠핑 준비물 (내가 챙길 것)",
+        "body": "2인용 텐트, 여분 팩, 버너와 가스 2통, 커피 도구 일체, 헤드랜턴, 20,000 mAh 배터리, 구급상자는 내가 챙길게. 아이스박스, 아이스팩, 간식, 접이식 의자 2개 부탁해도 될까? 저녁용 따뜻한 겉옷도 챙겨."
+      },
+      {
+        "title": "수리 일정 및 월요일 계획",
+        "body": "기사님이 월요일 오후 1시~3시 사이 벽면 보수 확정해 주셨어. 복도는 이미 비웠고 책상도 창가에서 옮겨뒀어. 휴가 낼 필요 없이 재택 중인 내가 열어주고 끝나면 사진 보낼게."
+      },
+      {
+        "title": "책 & 팟캐스트 추천",
+        "body": "말했던 책은 도널드 노먼의 《디자인과 인간 심리》야. 출퇴근할 때 오디오북으로 듣기 딱 좋아. 모든 파트가 빠짐없이 도착하면 알려줘!"
+      }
+    ]
+  }
+}

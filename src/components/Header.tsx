@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Copy } from 'lucide-react';
+import { useI18n } from '../contexts/I18nContext';
+import { LanguageSelector } from './LanguageSelector';
 
 interface HeaderProps {
   hasParts: boolean;
@@ -14,15 +16,16 @@ export function Header({
   onCopyNext,
   onLoadSample,
 }: HeaderProps) {
+  const { t, formatNumber } = useI18n();
   const [logoFailed, setLogoFailed] = useState(false);
   const logoSrc = `${import.meta.env.BASE_URL}favicon.svg`;
 
   return (
     <header className="border-b border-slate-800 bg-[#0F172A] shadow-sm">
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-8 px-6 py-3.5">
+      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-3 gap-y-2.5 px-3 py-3 sm:flex-nowrap sm:gap-x-5 sm:px-6 sm:py-3.5">
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
+          className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 sm:gap-2.5"
         >
           {!logoFailed ? (
             <img
@@ -51,52 +54,60 @@ export function Header({
         </a>
 
         <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200"
+          aria-label={t('header.primaryNavLabel')}
+          className="hidden xl:flex items-center gap-5 2xl:gap-7 text-sm font-medium text-slate-200 min-w-0"
         >
           <a
             href="#workspace"
             className="hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           >
-            Workspace
+            {t('header.navWorkspace')}
           </a>
           <a
             href="#output"
             className="hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           >
-            Message Parts
+            {t('header.navParts')}
           </a>
           <a
             href="#delineation"
             className="hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           >
-            Out-of-Order Guide
+            {t('header.navGuide')}
           </a>
           <a
             href="#character-limits"
             className="hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           >
-            Character Limits
+            {t('header.navLimits')}
           </a>
         </nav>
 
-        <div className="flex items-center shrink-0">
+        {/* On narrow screens (<sm), `contents` lets LanguageSelector stay aligned with PartLine
+            on row 1 while a longer translated action button wraps cleanly onto row 2 without clipping. */}
+        <div className="contents sm:flex sm:items-center sm:gap-2.5 sm:shrink-0">
+          <div className="ms-auto sm:ms-0">
+            <LanguageSelector />
+          </div>
+
           {hasParts && nextUnsentIndex !== null ? (
             <button
               type="button"
               onClick={onCopyNext}
-              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[40px] max-w-full items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-2 text-center text-xs font-semibold text-white shadow-xs transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 cursor-pointer sm:gap-2 sm:px-4 sm:text-sm sm:whitespace-nowrap sm:shrink-0"
             >
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-              Copy Part {nextUnsentIndex}
+              <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>
+                {t('header.copyPart', { n: formatNumber(nextUnsentIndex) })}
+              </span>
             </button>
           ) : (
             <button
               type="button"
               onClick={onLoadSample}
-              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[40px] max-w-full items-center justify-center rounded-lg bg-[#2563EB] px-3 py-2 text-center text-xs font-semibold text-white shadow-xs transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 cursor-pointer sm:px-4 sm:text-sm sm:whitespace-nowrap sm:shrink-0"
             >
-              Load Sample Text
+              {t('header.loadSample')}
             </button>
           )}
         </div>

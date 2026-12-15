@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "title": "PartLine — Divisor inteligente de mensajes",
+    "subtitle": "Divisor inteligente de mensajes",
+    "description": "Divide textos largos y notas con varios puntos en partes ordenadas y etiquetadas de menos de 2000 caracteres para que se puedan leer en orden aunque lleguen desordenadas."
+  },
+  "language": {
+    "selectorLabel": "Idioma de la interfaz",
+    "autoDetect": "Detección automática",
+    "autoDetectWithLang": "Detección automática ({language})",
+    "autoShort": "Auto",
+    "menuTitle": "Idioma de pantalla"
+  },
+  "header": {
+    "primaryNavLabel": "Navegación principal",
+    "navWorkspace": "Espacio de trabajo",
+    "navParts": "Partes del mensaje",
+    "navGuide": "Guía de orden",
+    "navLimits": "Límites de caracteres",
+    "copyPart": "Copiar parte {n}",
+    "loadSample": "Cargar ejemplo"
+  },
+  "hero": {
+    "heading": "Divide mensajes largos en partes ordenadas de menos de {limit} caracteres",
+    "description": "Pega un borrador largo o combina varios puntos en secciones claramente etiquetadas para que el destinatario pueda leerlo todo en orden, incluso si los mensajes llegan desordenados."
+  },
+  "metrics": {
+    "inputLength": "Longitud de entrada",
+    "charsUnit": "car.",
+    "wordsTotal": {
+      "one": "{count} palabra en total",
+      "other": "{count} palabras en total"
+    },
+    "generatedParts": "Partes generadas",
+    "partUnit": {
+      "one": "parte",
+      "other": "partes"
+    },
+    "waitingForText": "Esperando texto",
+    "fitsSingleMessage": "Cabe en un solo mensaje",
+    "labeledInSequence": "Etiquetadas en orden",
+    "limitPerPart": "Límite por parte",
+    "includesLabelsAndFooters": "Incluye etiquetas y pies",
+    "sentProgress": "Progreso de envío",
+    "sentUnit": "enviadas",
+    "allPartsCopied": "Todas las partes copiadas",
+    "noPartsGenerated": "No hay partes generadas",
+    "partsRemaining": {
+      "one": "Falta {count} parte",
+      "other": "Faltan {count} partes"
+    }
+  },
+  "composer": {
+    "heading": "Editor de mensajes",
+    "subheading": "Redacta un solo mensaje u organiza varios puntos para agruparlos en partes",
+    "paste": "Pegar",
+    "pastedNotice": "Pegado desde el portapapeles",
+    "pasteFallbackNotice": "Pulsa Ctrl+V / Cmd+V dentro del cuadro de texto",
+    "sample": "Ejemplo",
+    "clear": "Limpiar",
+    "inputModeLabel": "Modo de entrada",
+    "singleTextTab": "Texto único",
+    "multipleItemsTab": "Varios elementos ({count})",
+    "convertParagraphs": "Convertir párrafos en elementos separados",
+    "yourFullMessage": "Tu mensaje completo",
+    "charWordCount": "{chars} car. · {words}",
+    "wordsCount": {
+      "one": "{count} palabra",
+      "other": "{count} palabras"
+    },
+    "singlePlaceholder": "Pega o escribe aquí tu mensaje largo. Se dividirá automáticamente en partes etiquetadas de menos de {limit} caracteres...",
+    "autosaveNote": "El borrador se guarda automáticamente en este navegador",
+    "cleanSplitNote": "Divide de forma limpia en párrafos, frases y palabras",
+    "itemsHeading": "Elementos para combinar y dividir",
+    "mergeToSingle": "Unir en un solo texto",
+    "addItem": "Añadir elemento",
+    "noItemsTitle": "Aún no hay elementos",
+    "noItemsDescription": "Añade ideas, avisos o puntos de una lista para empaquetarlos dentro de tu límite de caracteres.",
+    "addFirstItem": "Añadir primer elemento",
+    "itemTitlePlaceholder": "Título del elemento {n} (opcional)",
+    "itemTitleAria": "Título del elemento {n}",
+    "excludeItemAria": "Excluir elemento {n}",
+    "includeItemAria": "Incluir elemento {n}",
+    "includedTitle": "Incluido en la salida (clic para excluir)",
+    "excludedTitle": "Excluido de la salida (clic para incluir)",
+    "moveUpAria": "Subir elemento {n}",
+    "moveDownAria": "Bajar elemento {n}",
+    "deleteItemAria": "Eliminar elemento {n}",
+    "itemBodyAria": "Contenido del elemento {n}",
+    "itemBodyPlaceholder": "Escribe o pega el contenido de este elemento...",
+    "charsCount": "{count} car.",
+    "excludedFromOutput": "Excluido de la salida",
+    "addAnotherItem": "Añadir otro elemento"
+  },
+  "settings": {
+    "heading": "Ajustes de división y etiquetado",
+    "subheading": "Las etiquetas y los marcadores de continuidad se cuentan dentro del límite para que ninguna parte lo supere.",
+    "limitUpdated": "Límite actualizado a {limit} caracteres ({source}).",
+    "maxCharsLabel": "Máximo de caracteres por parte",
+    "viewLimitsLink": "Ver límites de caracteres de apps de mensajería y redes sociales",
+    "labelFormatLabel": "Formato de etiqueta",
+    "labelFormatPartOf": "{example} (etiqueta completa)",
+    "labelFormatBracket": "{example} (corchetes compactos)",
+    "labelFormatParen": "{example} (prefijo mínimo)",
+    "labelFormatCustom": "Plantilla personalizada",
+    "customTemplateLabel": "Plantilla de encabezado personalizada (usa {n} y {total})",
+    "customTemplatePlaceholder": "Mensaje {n} de {total}:",
+    "generatedLabelLanguageLabel": "Idioma de las etiquetas generadas",
+    "generatedLabelLanguageDescription": "Idioma para los encabezados de parte y pies de continuidad. El texto de tu mensaje nunca se traduce.",
+    "matchInterfaceLanguage": "Igual que la interfaz ({language})",
+    "threadLabelLabel": "Etiqueta de tema o lote (opcional)",
+    "threadLabelPlaceholder": "p. ej., Notas del viaje o Renovación",
+    "splitBoundaryLabel": "Cortar el texto en",
+    "splitBoundarySmart": "Párrafos y frases primero",
+    "splitBoundarySentence": "Finales de frase",
+    "splitBoundaryWord": "Espacios entre palabras (máximo relleno)",
+    "splitBoundaryStrict": "Recuento exacto de caracteres",
+    "itemSeparatorLabel": "Formato de elementos",
+    "itemSeparatorNumbered": "Elementos numerados (1. 2. 3.)",
+    "itemSeparatorDivider": "Separados con línea ---",
+    "itemSeparatorBlankLine": "Línea en blanco entre elementos",
+    "keepItemsTogether": "Mantener cada elemento entero cuando sea posible",
+    "includeFooterTitle": "Añadir pie de continuidad para mensajes desordenados",
+    "includeFooterDescription": "Añade «{continuedExample}» en las partes intermedias y «{endExample}» en el mensaje final."
+  },
+  "output": {
+    "heading": "Partes listas para enviar",
+    "summary": "{partsCount} · {sent} de {total} enviadas · Máx. {maxChars} car./parte",
+    "partsCount": {
+      "one": "{count} parte",
+      "other": "{count} partes"
+    },
+    "emptySubheading": "Las partes aparecerán automáticamente al escribir o añadir elementos",
+    "showInOrder": "Mostrar en orden",
+    "testScrambled": "Probar desordenado",
+    "copiedAll": "Todo copiado",
+    "copyAll": "Copiar todo",
+    "exportTxt": "Exportar .txt",
+    "resetSent": "Reiniciar enviadas",
+    "warningPrefix": "Aviso de límite de caracteres:",
+    "warningLimitTooSmall": "El límite de caracteres es demasiado pequeño para la etiqueta y el pie seleccionados.",
+    "warningUnableToSplit": "No se pudo dividir el texto dentro del límite de caracteres.",
+    "allPartsSentBanner": "Las {total} partes se han copiado y marcado como enviadas.",
+    "scrambledBanner": "Vista previa desordenada: comprueba cómo los encabezados y pies mantienen clara la secuencia.",
+    "nextToSendPrefix": "Siguiente por enviar:",
+    "partTitle": "Parte {n} de {total}",
+    "copyPart": "Copiar parte {n}",
+    "copyPartAgain": "Copiar parte {n} de nuevo",
+    "copied": "Copiado",
+    "emptyTitle": "Aún no hay nada que dividir",
+    "emptyDescriptionBefore": "Pega un mensaje largo o añade varios elementos en el Editor de mensajes. Cada sección se mantiene estrictamente por debajo de",
+    "emptyDescriptionAfter": "caracteres con etiquetas claras.",
+    "loadSingleSample": "Cargar ejemplo de texto largo",
+    "loadItemsSample": "Cargar ejemplo con varios elementos",
+    "statusSent": "Copiada / Enviada",
+    "statusNearLimit": "Cerca del límite",
+    "statusReady": "Lista para enviar",
+    "partStatsChars": "{used} / {max} car.",
+    "partStatsLeft": "{remaining} libres ({pct}%)",
+    "markUnsent": "Marcar no enviada",
+    "markSent": "Marcar enviada",
+    "progressAria": "Uso de caracteres de la parte {n}: {pct}%"
+  },
+  "guide": {
+    "heading": "Cómo funciona la numeración ante entregas desordenadas",
+    "intro": "A veces las plataformas de mensajería entregan ráfagas de mensajes fuera de orden. Cada sección incluye marcadores explícitos contados dentro del límite de caracteres para que el destinatario reconstruya el orden al instante.",
+    "step1Title": "01. Encabezados con parte y total",
+    "step1Before": "Cada mensaje comienza con",
+    "step1After": "para que el destinatario sepa de inmediato si todavía falta una parte anterior o intermedia antes de responder.",
+    "step2Title": "02. Pies de continuidad y cierre",
+    "step2Before": "Las secciones intermedias terminan con",
+    "step2Middle": "y el último mensaje cierra con",
+    "step2After": ".",
+    "step3Title": "03. Etiquetas de tema opcionales",
+    "step3Before": "¿Envías dos mensajes largos seguidos sobre temas distintos? Añade una etiqueta breve como",
+    "step3Example": "Notas del viaje",
+    "step3After": "para que no se mezclen las partes de cada conversación."
+  },
+  "reference": {
+    "heading": "Referencia de límites de caracteres",
+    "description": "Selecciona cualquier límite de caracteres para aplicarlo directamente en Ajustes de división y etiquetado y volver a generar tus partes al instante.",
+    "lastReviewed": "Última revisión: {date}.",
+    "platformColumn": "Plataforma",
+    "limitColumn": "Límite de caracteres",
+    "setLimitAria": "Establecer el máximo de caracteres por parte en {limit} para {platform} ({type})",
+    "notesHeading": "Notas sobre precisión y conteo",
+    "sourcesHeading": "Documentación de referencia",
+    "sourcesDescription": "Documentación oficial y fuentes publicadas utilizadas para los límites anteriores:",
+    "returnToSettings": "Volver a Ajustes de división y etiquetado",
+    "categories": {
+      "messaging": {
+        "title": "Mensajería y chat en directo",
+        "typeColumn": "Tipo de mensaje"
+      },
+      "social": {
+        "title": "Publicaciones en redes sociales",
+        "typeColumn": "Tipo de publicación"
+      }
+    },
+    "types": {
+      "discordStandard": "Estándar / Nitro Basic",
+      "discordNitro": "Nitro",
+      "telegramBotApi": "Mensaje de texto — Bot API",
+      "facebookMessenger": "Límite de mensajería reportado",
+      "instagramDm": "Límite de mensaje directo reportado",
+      "slackApi": "Longitud de mensaje recomendada (API)",
+      "twitchChat": "Mensaje de chat",
+      "youtubeLiveChat": "Chat en directo",
+      "standardPost": "Publicación estándar",
+      "defaultPostLimit": "Límite de publicación predeterminado"
+    },
+    "sources": {
+      "messengerAndInstagram": "Messenger e Instagram"
+    },
+    "notes": {
+      "subjectToChange": "Los límites de las plataformas pueden cambiar sin previo aviso.",
+      "mayVary": "Los límites pueden variar según la suscripción, el servidor, el tipo de cuenta y el tipo de mensaje.",
+      "reportedLimits": "Los límites de Messenger e Instagram son valores reportados y no especificaciones oficiales confirmadas de forma independiente.",
+      "slackTruncation": "Slack recomienda 4.000 caracteres para el texto de mensajes mediante API, pero recorta los mensajes que superan los 40.000 caracteres.",
+      "countingDifferences": "Cada plataforma puede contar los caracteres Unicode, emojis, URL, bytes y formatos de manera diferente.",
+      "utf16Note": "PartLine cuenta los caracteres usando unidades de código UTF-16 de JavaScript, por lo que los ajustes numéricos no garantizan el cumplimiento exacto de las reglas especiales de cada plataforma."
+    }
+  },
+  "footer": {
+    "tagline": "Uso gratuito · Código abierto · Procesamiento local",
+    "privacyHeading": "Privacidad por diseño",
+    "privacySummary": "La división de mensajes se ejecuta localmente en tu navegador. Los borradores, ajustes y preferencias de idioma se guardan en el almacenamiento del navegador. No se requiere cuenta ni clave de API.",
+    "copyright": "Copyright © 2026 Scott Boger.",
+    "attribution": "Desarrollado y mantenido por Scott Boger.",
+    "navLabel": "Navegación del pie de página",
+    "sourceCode": "Código fuente",
+    "mitLicense": "Licencia MIT",
+    "privacyNotice": "Aviso de privacidad",
+    "feedback": "Comentarios",
+    "developerWebsite": "Sitio web del desarrollador"
+  },
+  "generatedLabels": {
+    "partOf": "Parte {n} de {total}",
+    "partOfWithTag": "Parte {n} de {total} — {tag}",
+    "bracketSlash": "[Parte {n}/{total}]",
+    "bracketSlashWithTag": "[Parte {n}/{total} · {tag}]",
+    "parenSlash": "({n}/{total})",
+    "parenSlashWithTag": "({n}/{total} · {tag})",
+    "customFallback": "Parte {n} de {total}:",
+    "continuedFooter": "— Continúa en la parte {next} —",
+    "endFooter": "— Fin (Parte {n} de {total}) —"
+  },
+  "samples": {
+    "singleText": "¡Hola! Perdón por el texto tan largo: como esta app corta los mensajes a los 2.000 caracteres, usé un divisor para que puedas leerlo todo en orden aunque lleguen desordenados.\n\nPrimero, sobre el viaje por la costa del próximo fin de semana: revisé la ruta y encontré tres paradas que valen mucho la pena el sábado por la mañana. La panadería abre a las 7:30, así que si salimos a las 6:45 podemos comprar café y bollería antes de que se llene la carretera. Desde ahí son unos 55 minutos hasta el inicio del sendero, y el aparcamiento del mirador norte suele llenarse a partir de las 9:30. Avísame si quieres llevar el trípode de la cámara, porque la niebla costera suele despejarse sobre las 10:15 y las vistas son increíbles.\n\nSegundo, sobre la renovación del alquiler y el reparto de gastos del que hablamos el martes: repasé las facturas de julio a noviembre y saqué la media. La electricidad promedió 118 $ al mes, internet se mantuvo en 65 $ y agua/basura fueron 44 $ cada dos meses. Subí todos los recibos a nuestra carpeta compartida para que puedas revisarlos cuando tengas un momento. Si renovamos por doce meses antes del día 25, la administración nos quita la subida anual del aparcamiento, lo que nos ahorra 300 $ al año.\n\nTercero, aquí tienes la lista del equipo que llevo yo para no duplicar cosas:\n- Tienda para dos personas, lona base y piquetas extra\n- Hornillo de camping con dos cartuchos de gas\n- Prensa francesa, hervidor y café en grano\n- Linterna frontal, batería externa (20.000 mAh) y cables USB-C\n- Botiquín, tiritas para ampollas y sobres de electrolitos\n\nSi tú puedes encargarte de la nevera portátil, los bloques de hielo, los snacks secos y las sillas plegables, lo tenemos todo cubierto. Además, no olvides un forro polar: aunque por la tarde haga buena temperatura, el viento de la costa refresca bastante al caer el sol.\n\nPor último, el libro que me pediste la semana pasada se titula «El diseño de los objetos cotidianos» de Don Norman, y el audiolibro está genial para los trayectos diarios. Combínalo con el episodio de podcast sobre transporte urbano que te pasé el mes pasado cuando tengas un rato.\n\n¡Avísame cuando te hayan llegado todas las partes y revisa los números arriba si tu teléfono las entrega desordenadas!",
+    "items": [
+      {
+        "title": "Horarios del viaje de fin de semana",
+        "body": "Si salimos el sábado a las 6:45 podemos parar en la panadería a las 7:30 y llegar al inicio del sendero antes de que se llene el aparcamiento a las 9:30. La niebla costera suele despejarse sobre las 10:15."
+      },
+      {
+        "title": "Resumen de gastos y renovación del alquiler",
+        "body": "Sumé las facturas de julio a noviembre: luz a 118 $/mes de media, internet a 65 $/mes y agua/basura a 44 $ cada dos meses. Si firmamos la renovación de 12 meses antes del día 25 nos ahorramos los 300 $ de subida del aparcamiento. Todos los PDF están en la carpeta compartida."
+      },
+      {
+        "title": "Lista de equipaje (lo que llevo yo)",
+        "body": "Llevo tienda para dos, piquetas extra, hornillo con dos cartuchos, prensa francesa + hervidor + café, linterna frontal, batería de 20.000 mAh y botiquín. ¿Puedes llevar tú la nevera, bloques de hielo, snacks y dos sillas plegables? Trae también algo de abrigo para el atardecer."
+      },
+      {
+        "title": "Actualización del proyecto y lunes",
+        "body": "El técnico confirmó que la reparación de la pared será el lunes entre las 13:00 y las 15:00. Ya despejé el pasillo y aparté el escritorio de la ventana. No hace falta que faltes al trabajo: yo les abro desde casa y te mando fotos al terminar."
+      },
+      {
+        "title": "Recomendación de libro y podcast",
+        "body": "El libro que mencioné es «El diseño de los objetos cotidianos» de Don Norman. El audiolibro es muy ameno para los desplazamientos. ¡Avísame cuando te lleguen todas las partes para saber que no se perdió ninguna!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "title": "PartLine — Smart Message Splitter",
+    "subtitle": "Smart Message Splitter",
+    "description": "Break long texts and multi-item notes into ordered, labeled message parts under 2000 characters so recipients can read them in order even if they arrive scrambled."
+  },
+  "language": {
+    "selectorLabel": "Interface language",
+    "autoDetect": "Auto-detect",
+    "autoDetectWithLang": "Auto-detect ({language})",
+    "autoShort": "Auto",
+    "menuTitle": "Display language"
+  },
+  "header": {
+    "primaryNavLabel": "Primary navigation",
+    "navWorkspace": "Workspace",
+    "navParts": "Message Parts",
+    "navGuide": "Out-of-Order Guide",
+    "navLimits": "Character Limits",
+    "copyPart": "Copy Part {n}",
+    "loadSample": "Load Sample Text"
+  },
+  "hero": {
+    "heading": "Split long messages into ordered parts under {limit} characters",
+    "description": "Paste one long draft or combine multiple items into cleanly labeled sections so your recipient can read everything in sequence, even if texts arrive out of order."
+  },
+  "metrics": {
+    "inputLength": "Input Length",
+    "charsUnit": "chars",
+    "wordsTotal": {
+      "one": "{count} word total",
+      "other": "{count} words total"
+    },
+    "generatedParts": "Generated Parts",
+    "partUnit": {
+      "one": "part",
+      "other": "parts"
+    },
+    "waitingForText": "Waiting for text",
+    "fitsSingleMessage": "Fits in a single message",
+    "labeledInSequence": "Labeled in sequence",
+    "limitPerPart": "Limit Per Part",
+    "includesLabelsAndFooters": "Includes labels & footers",
+    "sentProgress": "Sent Progress",
+    "sentUnit": "sent",
+    "allPartsCopied": "All parts copied",
+    "noPartsGenerated": "No parts generated",
+    "partsRemaining": {
+      "one": "{count} part remaining",
+      "other": "{count} parts remaining"
+    }
+  },
+  "composer": {
+    "heading": "Message Composer",
+    "subheading": "Draft a single message or organize multiple items to pack into parts",
+    "paste": "Paste",
+    "pastedNotice": "Pasted from clipboard",
+    "pasteFallbackNotice": "Press Ctrl+V / Cmd+V inside the text box",
+    "sample": "Sample",
+    "clear": "Clear",
+    "inputModeLabel": "Input mode",
+    "singleTextTab": "Single Text",
+    "multipleItemsTab": "Multiple Items ({count})",
+    "convertParagraphs": "Turn paragraphs into separate items",
+    "yourFullMessage": "Your full message",
+    "charWordCount": "{chars} chars · {words}",
+    "wordsCount": {
+      "one": "{count} word",
+      "other": "{count} words"
+    },
+    "singlePlaceholder": "Paste or type your long message here. It will automatically split into labeled parts under {limit} characters...",
+    "autosaveNote": "Draft saves automatically in this browser",
+    "cleanSplitNote": "Splits cleanly at paragraphs, sentences, and words",
+    "itemsHeading": "Items to combine & split",
+    "mergeToSingle": "Combine into single text",
+    "addItem": "Add Item",
+    "noItemsTitle": "No items added yet",
+    "noItemsDescription": "Add separate thoughts, updates, or checklist items to pack them cleanly under your character limit.",
+    "addFirstItem": "Add First Item",
+    "itemTitlePlaceholder": "Item {n} heading (optional)",
+    "itemTitleAria": "Item {n} heading",
+    "excludeItemAria": "Exclude item {n}",
+    "includeItemAria": "Include item {n}",
+    "includedTitle": "Included in output (click to exclude)",
+    "excludedTitle": "Excluded from output (click to include)",
+    "moveUpAria": "Move item {n} up",
+    "moveDownAria": "Move item {n} down",
+    "deleteItemAria": "Delete item {n}",
+    "itemBodyAria": "Item {n} content",
+    "itemBodyPlaceholder": "Write or paste the content for this item...",
+    "charsCount": "{count} chars",
+    "excludedFromOutput": "Excluded from output",
+    "addAnotherItem": "Add Another Item"
+  },
+  "settings": {
+    "heading": "Split & Delineation Settings",
+    "subheading": "Labels and continuity markers are counted inside the character limit so no part ever overflows.",
+    "limitUpdated": "Limit updated to {limit} characters ({source}).",
+    "maxCharsLabel": "Max characters per part",
+    "viewLimitsLink": "View messaging and social media character limits",
+    "labelFormatLabel": "Part label format",
+    "labelFormatPartOf": "{example} (clear full label)",
+    "labelFormatBracket": "{example} (compact bracket)",
+    "labelFormatParen": "{example} (minimal prefix)",
+    "labelFormatCustom": "Custom template",
+    "customTemplateLabel": "Custom header template (use {n} and {total})",
+    "customTemplatePlaceholder": "Message {n} of {total}:",
+    "generatedLabelLanguageLabel": "Generated Label Language",
+    "generatedLabelLanguageDescription": "Language for generated part headers and continuation footers. Your message text is never translated.",
+    "matchInterfaceLanguage": "Match interface language ({language})",
+    "threadLabelLabel": "Topic or batch tag (optional)",
+    "threadLabelPlaceholder": "e.g. Trip Notes or Lease Update",
+    "splitBoundaryLabel": "Break text at",
+    "splitBoundarySmart": "Paragraphs & sentences first",
+    "splitBoundarySentence": "Sentence endings",
+    "splitBoundaryWord": "Word spaces (maximum fill)",
+    "splitBoundaryStrict": "Exact character count",
+    "itemSeparatorLabel": "Item formatting",
+    "itemSeparatorNumbered": "Numbered items (1. 2. 3.)",
+    "itemSeparatorDivider": "Separated with --- line",
+    "itemSeparatorBlankLine": "Blank line between items",
+    "keepItemsTogether": "Keep whole items together when possible",
+    "includeFooterTitle": "Add out-of-order continuity footer",
+    "includeFooterDescription": "Appends “{continuedExample}” on intermediate parts and “{endExample}” on the final message."
+  },
+  "output": {
+    "heading": "Ready-to-Send Parts",
+    "summary": "{partsCount} · {sent} of {total} sent · Max {maxChars} chars/part",
+    "partsCount": {
+      "one": "{count} part",
+      "other": "{count} parts"
+    },
+    "emptySubheading": "Parts appear automatically as you type or add items",
+    "showInOrder": "Show In Order",
+    "testScrambled": "Test Scrambled",
+    "copiedAll": "Copied All",
+    "copyAll": "Copy All",
+    "exportTxt": "Export .txt",
+    "resetSent": "Reset Sent",
+    "warningPrefix": "Character limit warning:",
+    "warningLimitTooSmall": "Character limit is too small for the selected label and footer.",
+    "warningUnableToSplit": "Unable to split text within character limit.",
+    "allPartsSentBanner": "All {total} parts copied and marked sent.",
+    "scrambledBanner": "Previewing out-of-order arrival — verify how headers & footers keep the sequence clear.",
+    "nextToSendPrefix": "Next to send:",
+    "partTitle": "Part {n} of {total}",
+    "copyPart": "Copy Part {n}",
+    "copyPartAgain": "Copy Part {n} Again",
+    "copied": "Copied",
+    "emptyTitle": "Nothing to split yet",
+    "emptyDescriptionBefore": "Paste a long message or add multiple items in the Message Composer. Each section stays strictly under",
+    "emptyDescriptionAfter": "characters with clear part labels.",
+    "loadSingleSample": "Load Long Text Example",
+    "loadItemsSample": "Load Multi-Item Example",
+    "statusSent": "Copied / Sent",
+    "statusNearLimit": "Near limit",
+    "statusReady": "Ready to send",
+    "partStatsChars": "{used} / {max} chars",
+    "partStatsLeft": "{remaining} left ({pct}%)",
+    "markUnsent": "Mark Unsent",
+    "markSent": "Mark Sent",
+    "progressAria": "Part {n} character usage: {pct}%"
+  },
+  "guide": {
+    "heading": "How out-of-order delineation works",
+    "intro": "Messaging networks occasionally deliver long bursts out of sequence. Every generated section includes explicit markers counted inside the character budget so your recipient can reconstruct the exact order effortlessly.",
+    "step1Title": "01. Exact Part & Total Headers",
+    "step1Before": "Every message opens with",
+    "step1After": "so your recipient knows immediately if an earlier or middle section is still in transit before replying.",
+    "step2Title": "02. Continuity & End Footers",
+    "step2Before": "Intermediate sections close with",
+    "step2Middle": "and the last message closes with",
+    "step2After": ".",
+    "step3Title": "03. Optional Topic Batch Tags",
+    "step3Before": "Sending two separate multi-part messages back-to-back? Add a short topic tag like",
+    "step3Example": "Trip Notes",
+    "step3After": "so parts from different topics never get mixed together."
+  },
+  "reference": {
+    "heading": "Message & Character Limit Reference",
+    "description": "Select any character limit below to apply it directly to Split & Delineation Settings and regenerate your message parts automatically.",
+    "lastReviewed": "Last reviewed: {date}.",
+    "platformColumn": "Platform",
+    "limitColumn": "Character limit",
+    "setLimitAria": "Set max characters per part to {limit} for {platform} {type}",
+    "notesHeading": "Accuracy & counting notes",
+    "sourcesHeading": "Source documentation",
+    "sourcesDescription": "Official documentation and published references used for the limits above:",
+    "returnToSettings": "Return to Split & Delineation Settings",
+    "categories": {
+      "messaging": {
+        "title": "Messaging and live chat",
+        "typeColumn": "Message type"
+      },
+      "social": {
+        "title": "Social media posts",
+        "typeColumn": "Post type"
+      }
+    },
+    "types": {
+      "discordStandard": "Standard / Nitro Basic",
+      "discordNitro": "Nitro",
+      "telegramBotApi": "Text message — Bot API",
+      "facebookMessenger": "Reported messaging limit",
+      "instagramDm": "Reported direct-message limit",
+      "slackApi": "Recommended API message length",
+      "twitchChat": "Chat message",
+      "youtubeLiveChat": "Live chat",
+      "standardPost": "Standard post",
+      "defaultPostLimit": "Default post limit"
+    },
+    "sources": {
+      "messengerAndInstagram": "Messenger and Instagram"
+    },
+    "notes": {
+      "subjectToChange": "Platform limits are subject to change.",
+      "mayVary": "Limits may vary by subscription, server, account type, and message type.",
+      "reportedLimits": "Messenger and Instagram limits are reported limits rather than independently confirmed consumer-app specifications.",
+      "slackTruncation": "Slack recommends 4,000 characters for API message text, but truncates messages above 40,000 characters.",
+      "countingDifferences": "Different platforms may count Unicode characters, emojis, URLs, bytes, and formatting differently.",
+      "utf16Note": "PartLine counts characters using JavaScript UTF-16 code units, so its numerical settings do not guarantee compliance with every platform's specialized counting rules."
+    }
+  },
+  "footer": {
+    "tagline": "Free to use · Open source · Client-side processing",
+    "privacyHeading": "Privacy by design",
+    "privacySummary": "Message splitting runs locally in your browser. Drafts, settings, and language preferences are saved in browser storage. No account or API key is required.",
+    "copyright": "Copyright © 2026 Scott Boger.",
+    "attribution": "Developed and maintained by Scott Boger.",
+    "navLabel": "Footer navigation",
+    "sourceCode": "Source Code",
+    "mitLicense": "MIT License",
+    "privacyNotice": "Privacy Notice",
+    "feedback": "Feedback",
+    "developerWebsite": "Developer Website"
+  },
+  "generatedLabels": {
+    "partOf": "Part {n} of {total}",
+    "partOfWithTag": "Part {n} of {total} — {tag}",
+    "bracketSlash": "[Part {n}/{total}]",
+    "bracketSlashWithTag": "[Part {n}/{total} · {tag}]",
+    "parenSlash": "({n}/{total})",
+    "parenSlashWithTag": "({n}/{total} · {tag})",
+    "customFallback": "Part {n} of {total}:",
+    "continuedFooter": "— Continued in Part {next} —",
+    "endFooter": "— End (Part {n} of {total}) —"
+  },
+  "samples": {
+    "singleText": "Hey! Sorry for the massive wall of text—since this app cuts off messages at 2,000 characters, I used a splitter so you can read everything in order even if the texts arrive scrambled.\n\nFirst, about next weekend's road trip: I mapped out the drive up the coast and found three stops worth making on Saturday morning. The bakery in Half Moon Bay opens at 7:30 AM, so if we leave by 6:45 AM we can grab coffee and pastries before traffic builds up on Highway 1. From there it is roughly 55 minutes to the trailhead, and parking near the north overlook fills up fast after 9:30 AM. Let me know if you want to bring your camera tripod because the coastal fog usually clears right around 10:15 AM and the ridge view is incredible.\n\nSecond, regarding the apartment lease renewal and utility split we talked about on Tuesday: I went back through the statements from July through November and totaled everything up. Electricity averaged $118 per month, internet stayed flat at $65, and water/trash came to $44 every two months. I put all of the receipts in our shared folder so you can double-check the numbers whenever you have a spare minute. If we renew for another twelve months before the 25th, management offered to waive the annual parking permit increase, which saves us $300 over the year.\n\nThird, here is the gear checklist I am packing so we don't accidentally bring duplicates:\n- Two-person tent, footprint tarp, and extra stakes\n- Camp stove plus two small fuel canisters\n- French press, kettle, and a bag of whole-bean coffee\n- Headlamp, portable power bank (20,000 mAh), and USB-C cables\n- First-aid kit, blister tape, and electrolyte packets\n\nIf you can cover the cooler, ice packs, dry snacks, and folding chairs, we should be completely set. Also, don't forget a warm fleece jacket—even when the afternoon hits 68 degrees, the wind off the water drops into the high 40s right after sunset.\n\nFinally, about that book recommendation you asked for last week: the title is \"The Design of Everyday Things\" by Don Norman, and the audiobook narration is surprisingly good if you want something for your commute. Pair it with the podcast episode on urban transit I sent last month whenever you get a chance.\n\nText me back once you've got all parts—just check the Part numbers at the top if your phone delivers them out of order!",
+    "items": [
+      {
+        "title": "Weekend Road Trip Timing",
+        "body": "If we leave at 6:45 AM on Saturday, we can hit the Half Moon Bay bakery at 7:30 AM and still reach the north trailhead before 9:30 AM parking fills up. Coastal fog usually clears around 10:15 AM."
+      },
+      {
+        "title": "Utility & Lease Renewal Breakdown",
+        "body": "I totaled the July–November statements: electricity averaged $118/mo, internet was $65/mo, and water/trash ran $44 every two months. Management will waive the $300 annual parking increase if we sign the 12-month renewal before the 25th. All PDFs are in our shared drive."
+      },
+      {
+        "title": "Shared Packing List (What I Have Covered)",
+        "body": "I am bringing the two-person tent, extra stakes, camp stove with two fuel canisters, French press + kettle + beans, headlamp, 20,000 mAh battery pack, and first-aid kit. Could you bring the cooler, ice packs, snacks, and two folding chairs? Also pack a warm fleece for after sunset."
+      },
+      {
+        "title": "Project Update & Monday Call",
+        "body": "Our contractor confirmed the drywall repair is scheduled for Monday between 1:00 PM and 3:00 PM. I already cleared the hallway and moved the desk away from the window. No need for you to take off work—I can let them in from home and send photos once they wrap up."
+      },
+      {
+        "title": "Book & Podcast Recommendation",
+        "body": "The book I mentioned is \"The Design of Everyday Things\" by Don Norman. The audiobook is great for commuting. Let me know when all parts of this message come through so I know nothing got dropped!"
+      }
+    ]
+  }
+}

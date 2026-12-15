@@ -14,7 +14,8 @@ To restore your workspace when you return, PartLine saves the following in your 
 
 - Draft text in single-message mode.
 - Individual titles and message items in multiple-item mode.
-- Configuration settings and selected composition mode.
+- Configuration settings, selected composition mode, and generated-label language preference.
+- Interface-language preference (automatic browser detection or manual selection).
 - Copied or manually marked-as-sent message text and tracking information.
 
 This information remains in your browser profile until overwritten or cleared. PartLine does not encrypt this stored information. Other scripts running under the same website origin may be able to access it. Avoid entering sensitive information on shared or untrusted devices.

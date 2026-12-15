@@ -1,64 +1,88 @@
-export function OutOfOrderGuide() {
+import { useI18n } from '../contexts/I18nContext';
+import { LocaleCode } from '../i18n';
+import { formatFooterPreviews, formatLabelPreview } from '../lib/splitter';
+
+interface OutOfOrderGuideProps {
+  labelLocale: LocaleCode;
+}
+
+export function OutOfOrderGuide({ labelLocale }: OutOfOrderGuideProps) {
+  const { t } = useI18n();
+  const partExample = formatLabelPreview('part-of', labelLocale, 1, 4);
+  const footerExamples = formatFooterPreviews(labelLocale, 2, 4);
+
   return (
     <section
       id="delineation"
       aria-labelledby="guide-heading"
       className="border-t border-slate-200 bg-[#F1F5F9] py-12"
     >
-      <div className="mx-auto max-w-[1360px] px-6">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6">
         <div className="max-w-2xl">
           <h2
             id="guide-heading"
             className="text-xl font-bold tracking-tight text-[#0F172A]"
           >
-            How out-of-order delineation works
+            {t('guide.heading')}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Messaging networks occasionally deliver long bursts out of sequence. Every generated section includes explicit markers counted inside the character budget so your recipient can reconstruct the exact order effortlessly.
+            {t('guide.intro')}
           </p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
           <div className="border-t border-slate-300 pt-4">
             <h3 className="text-sm font-semibold text-[#0F172A]">
-              01. Exact Part &amp; Total Headers
+              {t('guide.step1Title')}
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              Every message opens with{' '}
-              <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-[#0F766E]">
-                Part 1 of 4
+              {t('guide.step1Before')}{' '}
+              <span
+                dir="auto"
+                className="inline-block rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-[#0F766E]"
+              >
+                {partExample}
               </span>{' '}
-              so your recipient knows immediately if an earlier or middle section is still in transit before replying.
+              {t('guide.step1After')}
             </p>
           </div>
 
           <div className="border-t border-slate-300 pt-4">
             <h3 className="text-sm font-semibold text-[#0F172A]">
-              02. Continuity &amp; End Footers
+              {t('guide.step2Title')}
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              Intermediate sections close with{' '}
-              <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-[#0F766E]">
-                — Continued in Part 2 —
+              {t('guide.step2Before')}{' '}
+              <span
+                dir="auto"
+                className="inline-block rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-[#0F766E]"
+              >
+                {footerExamples.continued}
               </span>{' '}
-              and the last message closes with{' '}
-              <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-[#0F766E]">
-                — End (Part 4 of 4) —
+              {t('guide.step2Middle')}{' '}
+              <span
+                dir="auto"
+                className="inline-block rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-[#0F766E]"
+              >
+                {footerExamples.end}
               </span>
-              .
+              {t('guide.step2After')}
             </p>
           </div>
 
           <div className="border-t border-slate-300 pt-4">
             <h3 className="text-sm font-semibold text-[#0F172A]">
-              03. Optional Topic Batch Tags
+              {t('guide.step3Title')}
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              Sending two separate multi-part messages back-to-back? Add a short topic tag like{' '}
-              <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-[#0F766E]">
-                Trip Notes
+              {t('guide.step3Before')}{' '}
+              <span
+                dir="auto"
+                className="inline-block rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-[#0F766E]"
+              >
+                {t('guide.step3Example')}
               </span>{' '}
-              so parts from different topics never get mixed together.
+              {t('guide.step3After')}
             </p>
           </div>
         </div>

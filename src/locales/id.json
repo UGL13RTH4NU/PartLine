@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "title": "PartLine — Pemisah Pesan Pintar",
+    "subtitle": "Pemisah Pesan Pintar",
+    "description": "Pecah teks panjang dan catatan banyak poin menjadi bagian berurutan berlabel di bawah 2000 karakter agar penerima tetap bisa membacanya berurutan meski pesan masuk acak."
+  },
+  "language": {
+    "selectorLabel": "Bahasa antarmuka",
+    "autoDetect": "Deteksi otomatis",
+    "autoDetectWithLang": "Deteksi otomatis ({language})",
+    "autoShort": "Otomatis",
+    "menuTitle": "Bahasa tampilan"
+  },
+  "header": {
+    "primaryNavLabel": "Navigasi utama",
+    "navWorkspace": "Ruang Kerja",
+    "navParts": "Bagian Pesan",
+    "navGuide": "Panduan Urutan",
+    "navLimits": "Batas Karakter",
+    "copyPart": "Salin Bagian {n}",
+    "loadSample": "Muat Contoh Teks"
+  },
+  "hero": {
+    "heading": "Pecah pesan panjang menjadi bagian berurutan di bawah {limit} karakter",
+    "description": "Tempel satu draf panjang atau gabungkan beberapa poin menjadi bagian berlabel rapi agar penerima bisa membaca semuanya secara berurutan, meski pesan terkirim tidak berurutan."
+  },
+  "metrics": {
+    "inputLength": "Panjang Input",
+    "charsUnit": "kar.",
+    "wordsTotal": {
+      "one": "Total {count} kata",
+      "other": "Total {count} kata"
+    },
+    "generatedParts": "Bagian Dihasilkan",
+    "partUnit": {
+      "one": "bagian",
+      "other": "bagian"
+    },
+    "waitingForText": "Menunggu teks",
+    "fitsSingleMessage": "Muat dalam satu pesan",
+    "labeledInSequence": "Berlabel secara berurutan",
+    "limitPerPart": "Batas Per Bagian",
+    "includesLabelsAndFooters": "Termasuk label & catatan akhir",
+    "sentProgress": "Progres Kirim",
+    "sentUnit": "terkirim",
+    "allPartsCopied": "Semua bagian disalin",
+    "noPartsGenerated": "Belum ada bagian",
+    "partsRemaining": {
+      "one": "Tersisa {count} bagian",
+      "other": "Tersisa {count} bagian"
+    }
+  },
+  "composer": {
+    "heading": "Penyusun Pesan",
+    "subheading": "Tulis satu pesan utuh atau susun beberapa poin untuk dibagi menjadi beberapa bagian",
+    "paste": "Tempel",
+    "pastedNotice": "Ditempel dari papan klip",
+    "pasteFallbackNotice": "Tekan Ctrl+V / Cmd+V di dalam kotak teks",
+    "sample": "Contoh",
+    "clear": "Bersihkan",
+    "inputModeLabel": "Mode input",
+    "singleTextTab": "Teks Tunggal",
+    "multipleItemsTab": "Banyak Poin ({count})",
+    "convertParagraphs": "Ubah paragraf menjadi poin terpisah",
+    "yourFullMessage": "Pesan lengkap Anda",
+    "charWordCount": "{chars} kar. · {words}",
+    "wordsCount": {
+      "one": "{count} kata",
+      "other": "{count} kata"
+    },
+    "singlePlaceholder": "Tempel atau ketik pesan panjang Anda di sini. Pesan akan otomatis dibagi menjadi bagian berlabel di bawah {limit} karakter...",
+    "autosaveNote": "Draf tersimpan otomatis di browser ini",
+    "cleanSplitNote": "Memotong rapi di batas paragraf, kalimat, dan kata",
+    "itemsHeading": "Poin untuk digabung & dibagi",
+    "mergeToSingle": "Gabungkan jadi teks tunggal",
+    "addItem": "Tambah Poin",
+    "noItemsTitle": "Belum ada poin",
+    "noItemsDescription": "Tambahkan catatan terpisah, pembaruan, atau daftar periksa agar tersusun rapi di bawah batas karakter Anda.",
+    "addFirstItem": "Tambah Poin Pertama",
+    "itemTitlePlaceholder": "Judul poin {n} (opsional)",
+    "itemTitleAria": "Judul poin {n}",
+    "excludeItemAria": "Kecualikan poin {n}",
+    "includeItemAria": "Sertakan poin {n}",
+    "includedTitle": "Disertakan di hasil (klik untuk mengecualikan)",
+    "excludedTitle": "Dikecualikan dari hasil (klik untuk menyertakan)",
+    "moveUpAria": "Pindahkan poin {n} ke atas",
+    "moveDownAria": "Pindahkan poin {n} ke bawah",
+    "deleteItemAria": "Hapus poin {n}",
+    "itemBodyAria": "Isi poin {n}",
+    "itemBodyPlaceholder": "Tulis atau tempel isi untuk poin ini...",
+    "charsCount": "{count} kar.",
+    "excludedFromOutput": "Dikecualikan dari hasil",
+    "addAnotherItem": "Tambah Poin Lain"
+  },
+  "settings": {
+    "heading": "Pengaturan Pembagian & Penanda",
+    "subheading": "Label dan penanda lanjutan dihitung di dalam batas karakter agar tidak ada bagian yang melebihi batas.",
+    "limitUpdated": "Batas diperbarui ke {limit} karakter ({source}).",
+    "maxCharsLabel": "Maks. karakter per bagian",
+    "viewLimitsLink": "Lihat batas karakter aplikasi chat dan media sosial",
+    "labelFormatLabel": "Format label bagian",
+    "labelFormatPartOf": "{example} (label lengkap jelas)",
+    "labelFormatBracket": "{example} (kurung siku ringkas)",
+    "labelFormatParen": "{example} (awalan minimal)",
+    "labelFormatCustom": "Templat kustom",
+    "customTemplateLabel": "Templat header kustom (gunakan {n} dan {total})",
+    "customTemplatePlaceholder": "Pesan {n} dari {total}:",
+    "generatedLabelLanguageLabel": "Bahasa Label Otomatis",
+    "generatedLabelLanguageDescription": "Bahasa untuk header bagian dan catatan lanjutan yang dibuat otomatis. Isi pesan Anda tidak pernah diterjemahkan.",
+    "matchInterfaceLanguage": "Ikuti bahasa antarmuka ({language})",
+    "threadLabelLabel": "Tag topik atau kelompok (opsional)",
+    "threadLabelPlaceholder": "mis. Catatan Perjalanan atau Info Sewa",
+    "splitBoundaryLabel": "Potong teks pada",
+    "splitBoundarySmart": "Paragraf & kalimat terlebih dahulu",
+    "splitBoundarySentence": "Akhir kalimat",
+    "splitBoundaryWord": "Spasi kata (isi maksimal)",
+    "splitBoundaryStrict": "Jumlah karakter tepat",
+    "itemSeparatorLabel": "Format pemisah poin",
+    "itemSeparatorNumbered": "Poin bernomor (1. 2. 3.)",
+    "itemSeparatorDivider": "Dipisahkan garis ---",
+    "itemSeparatorBlankLine": "Baris kosong antarpoin",
+    "keepItemsTogether": "Usahakan tiap poin tetap utuh dalam satu bagian",
+    "includeFooterTitle": "Tambahkan catatan lanjutan anti-acak",
+    "includeFooterDescription": "Menambahkan “{continuedExample}” di bagian tengah dan “{endExample}” di pesan terakhir."
+  },
+  "output": {
+    "heading": "Bagian Siap Kirim",
+    "summary": "{partsCount} · {sent} dari {total} terkirim · Maks. {maxChars} kar./bagian",
+    "partsCount": {
+      "one": "{count} bagian",
+      "other": "{count} bagian"
+    },
+    "emptySubheading": "Bagian pesan muncul otomatis saat Anda mengetik atau menambah poin",
+    "showInOrder": "Tampilkan Berurutan",
+    "testScrambled": "Uji Urutan Acak",
+    "copiedAll": "Semua Disalin",
+    "copyAll": "Salin Semua",
+    "exportTxt": "Ekspor .txt",
+    "resetSent": "Reset Status Kirim",
+    "warningPrefix": "Peringatan batas karakter:",
+    "warningLimitTooSmall": "Batas karakter terlalu kecil untuk label dan catatan akhir yang dipilih.",
+    "warningUnableToSplit": "Tidak dapat membagi teks dalam batas karakter tersebut.",
+    "allPartsSentBanner": "Semua {total} bagian sudah disalin dan ditandai terkirim.",
+    "scrambledBanner": "Pratinjau pesan masuk acak — pastikan header & catatan akhir menjaga urutan tetap jelas.",
+    "nextToSendPrefix": "Berikutnya untuk dikirim:",
+    "partTitle": "Bagian {n} dari {total}",
+    "copyPart": "Salin Bagian {n}",
+    "copyPartAgain": "Salin Bagian {n} Lagi",
+    "copied": "Disalin",
+    "emptyTitle": "Belum ada yang dibagi",
+    "emptyDescriptionBefore": "Tempel pesan panjang atau tambahkan beberapa poin di Penyusun Pesan. Setiap bagian dijaga ketat di bawah",
+    "emptyDescriptionAfter": "karakter dengan label bagian yang jelas.",
+    "loadSingleSample": "Muat Contoh Teks Panjang",
+    "loadItemsSample": "Muat Contoh Banyak Poin",
+    "statusSent": "Disalin / Terkirim",
+    "statusNearLimit": "Mendekati batas",
+    "statusReady": "Siap dikirim",
+    "partStatsChars": "{used} / {max} kar.",
+    "partStatsLeft": "sisa {remaining} ({pct}%)",
+    "markUnsent": "Tandai Belum Terkirim",
+    "markSent": "Tandai Terkirim",
+    "progressAria": "Penggunaan karakter Bagian {n}: {pct}%"
+  },
+  "guide": {
+    "heading": "Cara kerja penanda saat pesan masuk tidak berurutan",
+    "intro": "Aplikasi pesan terkadang mengirimkan rangkaian pesan panjang secara tidak berurutan. Setiap bagian dilengkapi penanda jelas yang dihitung dalam batas karakter agar penerima mudah menyusun ulang urutannya.",
+    "step1Title": "01. Header Nomor Bagian & Total",
+    "step1Before": "Setiap pesan dibuka dengan",
+    "step1After": "sehingga penerima langsung tahu jika ada bagian awal atau tengah yang masih tertunda sebelum membalas.",
+    "step2Title": "02. Catatan Lanjutan & Akhir",
+    "step2Before": "Bagian tengah ditutup dengan",
+    "step2Middle": "dan pesan terakhir ditutup dengan",
+    "step2After": ".",
+    "step3Title": "03. Tag Topik Opsional",
+    "step3Before": "Mengirim dua pesan panjang berbeda secara beruntun? Tambahkan tag singkat seperti",
+    "step3Example": "Catatan Perjalanan",
+    "step3After": "agar bagian dari topik yang berbeda tidak pernah tercampur."
+  },
+  "reference": {
+    "heading": "Referensi Batas Karakter Pesan",
+    "description": "Pilih batas karakter di bawah untuk langsung menerapkannya ke Pengaturan Pembagian & Penanda dan membuat ulang bagian pesan secara otomatis.",
+    "lastReviewed": "Terakhir ditinjau: {date}.",
+    "platformColumn": "Platform",
+    "limitColumn": "Batas karakter",
+    "setLimitAria": "Atur maks. karakter per bagian ke {limit} untuk {platform} ({type})",
+    "notesHeading": "Catatan akurasi & penghitungan",
+    "sourcesHeading": "Dokumentasi sumber",
+    "sourcesDescription": "Dokumentasi resmi dan referensi publik yang digunakan untuk batas di atas:",
+    "returnToSettings": "Kembali ke Pengaturan Pembagian & Penanda",
+    "categories": {
+      "messaging": {
+        "title": "Pesan instan dan obrolan langsung",
+        "typeColumn": "Jenis pesan"
+      },
+      "social": {
+        "title": "Postingan media sosial",
+        "typeColumn": "Jenis postingan"
+      }
+    },
+    "types": {
+      "discordStandard": "Standar / Nitro Basic",
+      "discordNitro": "Nitro",
+      "telegramBotApi": "Pesan teks — Bot API",
+      "facebookMessenger": "Batas pesan yang dilaporkan",
+      "instagramDm": "Batas DM yang dilaporkan",
+      "slackApi": "Panjang pesan API yang disarankan",
+      "twitchChat": "Pesan obrolan",
+      "youtubeLiveChat": "Obrolan langsung",
+      "standardPost": "Postingan standar",
+      "defaultPostLimit": "Batas postingan bawaan"
+    },
+    "sources": {
+      "messengerAndInstagram": "Messenger dan Instagram"
+    },
+    "notes": {
+      "subjectToChange": "Batas platform dapat berubah sewaktu-waktu.",
+      "mayVary": "Batas dapat berbeda tergantung langganan, server, jenis akun, dan jenis pesan.",
+      "reportedLimits": "Batas Messenger dan Instagram adalah nilai yang dilaporkan, bukan spesifikasi resmi aplikasi konsumen yang diverifikasi secara independen.",
+      "slackTruncation": "Slack menyarankan 4.000 karakter untuk teks pesan API, tetapi baru memotong pesan di atas 40.000 karakter.",
+      "countingDifferences": "Setiap platform dapat menghitung karakter Unicode, emoji, URL, byte, dan format teks secara berbeda.",
+      "utf16Note": "PartLine menghitung karakter menggunakan unit kode UTF-16 JavaScript, sehingga pengaturan angka tidak menjamin kesesuaian penuh dengan aturan hitung khusus setiap platform."
+    }
+  },
+  "footer": {
+    "tagline": "Gratis · Sumber terbuka · Pemrosesan lokal di browser",
+    "privacyHeading": "Privasi sejak awal",
+    "privacySummary": "Pemisahan pesan berjalan lokal di browser Anda. Draf, pengaturan, dan preferensi bahasa disimpan di penyimpanan browser. Tidak perlu akun atau kunci API.",
+    "copyright": "Copyright © 2026 Scott Boger.",
+    "attribution": "Dikembangkan dan dikelola oleh Scott Boger.",
+    "navLabel": "Navigasi footer",
+    "sourceCode": "Kode Sumber",
+    "mitLicense": "Lisensi MIT",
+    "privacyNotice": "Pemberitahuan Privasi",
+    "feedback": "Masukan",
+    "developerWebsite": "Situs Pengembang"
+  },
+  "generatedLabels": {
+    "partOf": "Bagian {n} dari {total}",
+    "partOfWithTag": "Bagian {n} dari {total} — {tag}",
+    "bracketSlash": "[Bagian {n}/{total}]",
+    "bracketSlashWithTag": "[Bagian {n}/{total} · {tag}]",
+    "parenSlash": "({n}/{total})",
+    "parenSlashWithTag": "({n}/{total} · {tag})",
+    "customFallback": "Bagian {n} dari {total}:",
+    "continuedFooter": "— Lanjut di Bagian {next} —",
+    "endFooter": "— Selesai (Bagian {n} dari {total}) —"
+  },
+  "samples": {
+    "singleText": "Hai! Maaf ya kirim teks panjang banget—karena aplikasi ini memotong pesan di 2.000 karakter, aku pakai pemisah pesan supaya kamu tetap bisa baca berurutan meski nanti masuknya acak.\n\nPertama, soal road trip pesisir akhir pekan depan: aku sudah petakan rutenya dan nemu tiga tempat singgah seru untuk Sabtu pagi. Toko roti di Half Moon Bay buka jam 07.30, jadi kalau kita berangkat jam 06.45 kita bisa beli kopi dan roti sebelum jalanan mulai macet. Dari sana sekitar 55 menit ke titik awal jalur pendakian, dan parkir di sisi utara biasanya cepat penuh setelah jam 09.30. Kabari ya kalau kamu mau bawa tripod kamera karena kabut pantai biasanya hilang sekitar jam 10.15 dan pemandangan dari punggung bukitnya keren banget.\n\nKedua, soal perpanjangan sewa apartemen dan patungan tagihan yang kita bahas hari Selasa: aku sudah rekap semua tagihan dari Juli sampai November. Listrik rata-rata $118 per bulan, internet tetap $65, dan air/sampah $44 setiap dua bulan. Semua bukti pembayaran sudah kutaruh di folder bersama supaya kamu bisa cek kapan saja. Kalau kita perpanjang 12 bulan sebelum tanggal 25, pengelola bersedia menghapus kenaikan biaya parkir tahunan, jadi kita hemat $300 setahun.\n\nKetiga, ini daftar perlengkapan yang kubawa supaya tidak dobel:\n- Tenda dua orang, alas tenda, dan pasak cadangan\n- Kompor kemah plus dua tabung gas kecil\n- French press, ketel, dan sebungkus biji kopi\n- Senter kepala, power bank (20.000 mAh), dan kabel USB-C\n- Kotak P3K, plester lecet, dan serbuk elektrolit\n\nKalau kamu bisa bawa kotak pendingin, ice pack, camilan kering, dan kursi lipat, perlengkapan kita sudah lengkap. Jangan lupa jaket fleece hangat juga—meski siang hangat, angin pantai cepat sekali dingin begitu matahari terbenam.\n\nTerakhir, buku yang kamu tanya minggu lalu judulnya \"The Design of Everyday Things\" karya Don Norman, dan versi audiobook-nya enak banget didengar di perjalanan. Sekalian dengar episode podcast tentang transportasi kota yang kukirim bulan lalu kalau sempat ya.\n\nBalas kalau semua bagian sudah masuk—tinggal lihat nomor bagian di atas kalau ponselmu mengirimnya tidak berurutan!",
+    "items": [
+      {
+        "title": "Jadwal Perjalanan Akhir Pekan",
+        "body": "Kalau berangkat Sabtu jam 06.45, kita bisa mampir toko roti jam 07.30 dan sampai di jalur utara sebelum parkir penuh jam 09.30. Kabut pantai biasanya hilang sekitar jam 10.15."
+      },
+      {
+        "title": "Rincian Tagihan & Perpanjangan Sewa",
+        "body": "Rekap Juli–November: listrik rata-rata $118/bln, internet $65/bln, air/sampah $44 tiap dua bulan. Pengelola menghapus kenaikan parkir $300 jika kita perpanjang 12 bulan sebelum tanggal 25. Semua PDF ada di folder bersama."
+      },
+      {
+        "title": "Daftar Kemah Bersama (Yang Kubawa)",
+        "body": "Aku bawa tenda dua orang, pasak cadangan, kompor + dua tabung gas, alat kopi lengkap, senter kepala, power bank 20.000 mAh, dan P3K. Bisa bantu bawa kotak pendingin, es, camilan, dan dua kursi lipat? Bawa jaket hangat juga untuk sore."
+      },
+      {
+        "title": "Pembaruan Perbaikan & Jadwal Senin",
+        "body": "Teknisi sudah konfirmasi perbaikan dinding hari Senin jam 13.00–15.00. Lorong sudah kubersihkan dan meja sudah kugeser dari jendela. Kamu tidak perlu izin kerja—aku bisa bukakan pintu dari rumah lalu kirim foto setelah selesai."
+      },
+      {
+        "title": "Rekomendasi Buku & Podcast",
+        "body": "Buku yang kumaksud adalah \"The Design of Everyday Things\" karya Don Norman. Audiobook-nya asyik buat perjalanan. Kabari kalau semua bagian pesan ini sudah masuk ya!"
+      }
+    ]
+  }
+}

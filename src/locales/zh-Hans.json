@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "title": "PartLine — 智能长消息分段工具",
+    "subtitle": "智能长消息分段工具",
+    "description": "将长文本和多条笔记自动拆分为不超过 2000 字的有序编号消息，即使消息乱序到达也能轻松按顺序阅读。"
+  },
+  "language": {
+    "selectorLabel": "界面语言",
+    "autoDetect": "自动检测",
+    "autoDetectWithLang": "自动检测（{language}）",
+    "autoShort": "自动",
+    "menuTitle": "显示语言"
+  },
+  "header": {
+    "primaryNavLabel": "主导航",
+    "navWorkspace": "工作区",
+    "navParts": "分段结果",
+    "navGuide": "防乱序说明",
+    "navLimits": "字数限制参考",
+    "copyPart": "复制第 {n} 部分",
+    "loadSample": "加载示例文本"
+  },
+  "hero": {
+    "heading": "将长消息拆分为不超过 {limit} 字的有序分段",
+    "description": "粘贴一段长草稿，或把多条内容整理成清晰编号的片段，即使对方收到的消息顺序被打乱，也能按顺序完整阅读。"
+  },
+  "metrics": {
+    "inputLength": "输入长度",
+    "charsUnit": "字符",
+    "wordsTotal": {
+      "other": "共 {count} 个词"
+    },
+    "generatedParts": "生成分段",
+    "partUnit": {
+      "other": "段"
+    },
+    "waitingForText": "等待输入内容",
+    "fitsSingleMessage": "单条消息即可发完",
+    "labeledInSequence": "已按顺序编号",
+    "limitPerPart": "每段上限",
+    "includesLabelsAndFooters": "已包含标题与续页尾注",
+    "sentProgress": "发送进度",
+    "sentUnit": "已发",
+    "allPartsCopied": "已复制全部分段",
+    "noPartsGenerated": "暂未生成分段",
+    "partsRemaining": {
+      "other": "还剩 {count} 段"
+    }
+  },
+  "composer": {
+    "heading": "消息编辑区",
+    "subheading": "撰写单篇长消息，或整理多条内容以便自动打包分段",
+    "paste": "粘贴",
+    "pastedNotice": "已从剪贴板粘贴",
+    "pasteFallbackNotice": "请在文本框内按 Ctrl+V / Cmd+V 粘贴",
+    "sample": "示例",
+    "clear": "清空",
+    "inputModeLabel": "输入模式",
+    "singleTextTab": "单篇文本",
+    "multipleItemsTab": "多条内容（{count}）",
+    "convertParagraphs": "按段落拆分为多条内容",
+    "yourFullMessage": "完整消息内容",
+    "charWordCount": "{chars} 字符 · {words}",
+    "wordsCount": {
+      "other": "{count} 词"
+    },
+    "singlePlaceholder": "在此粘贴或输入你的长消息。系统会自动将其拆分为不超过 {limit} 字符的编号分段...",
+    "autosaveNote": "草稿会自动保存在当前浏览器中",
+    "cleanSplitNote": "优先按段落、句子和词语自然拆分",
+    "itemsHeading": "待合并与拆分的条目",
+    "mergeToSingle": "合并为单篇文本",
+    "addItem": "添加条目",
+    "noItemsTitle": "尚未添加条目",
+    "noItemsDescription": "添加零散想法、公告或清单项，系统会在你的字数限制内整齐打包。",
+    "addFirstItem": "添加第一条内容",
+    "itemTitlePlaceholder": "条目 {n} 标题（可选）",
+    "itemTitleAria": "条目 {n} 标题",
+    "excludeItemAria": "在输出中排除条目 {n}",
+    "includeItemAria": "在输出中包含条目 {n}",
+    "includedTitle": "已包含在输出中（点击排除）",
+    "excludedTitle": "已从输出中排除（点击包含）",
+    "moveUpAria": "上移条目 {n}",
+    "moveDownAria": "下移条目 {n}",
+    "deleteItemAria": "删除条目 {n}",
+    "itemBodyAria": "条目 {n} 内容",
+    "itemBodyPlaceholder": "输入或粘贴该条目的正文内容...",
+    "charsCount": "{count} 字符",
+    "excludedFromOutput": "已从输出排除",
+    "addAnotherItem": "再添加一条"
+  },
+  "settings": {
+    "heading": "拆分与编号设置",
+    "subheading": "标题编号和续页提示均计入字数上限，确保每段绝不超限。",
+    "limitUpdated": "字数上限已更新为 {limit} 字符（{source}）。",
+    "maxCharsLabel": "每段最大字符数",
+    "viewLimitsLink": "查看常见聊天软件和社交平台字数限制",
+    "labelFormatLabel": "分段编号格式",
+    "labelFormatPartOf": "{example}（完整清晰编号）",
+    "labelFormatBracket": "{example}（紧凑方括号）",
+    "labelFormatParen": "{example}（极简前缀）",
+    "labelFormatCustom": "自定义模板",
+    "customTemplateLabel": "自定义标题模板（使用 {n} 和 {total}）",
+    "customTemplatePlaceholder": "第 {n} 条，共 {total} 条：",
+    "generatedLabelLanguageLabel": "生成标签语言",
+    "generatedLabelLanguageDescription": "用于自动生成的分段标题与续页尾注的语言。你的消息正文永远不会被翻译。",
+    "matchInterfaceLanguage": "跟随界面语言（{language}）",
+    "threadLabelLabel": "主题或批次标签（可选）",
+    "threadLabelPlaceholder": "例如：周末出行 或 续租说明",
+    "splitBoundaryLabel": "拆分位置优先",
+    "splitBoundarySmart": "优先段落与句子",
+    "splitBoundarySentence": "句子末尾",
+    "splitBoundaryWord": "词语边界（尽量填满）",
+    "splitBoundaryStrict": "严格按字数切分",
+    "itemSeparatorLabel": "条目分隔样式",
+    "itemSeparatorNumbered": "数字编号（1. 2. 3.）",
+    "itemSeparatorDivider": "使用 --- 分隔线",
+    "itemSeparatorBlankLine": "条目间留空行",
+    "keepItemsTogether": "尽量保持单条内容不被拆开",
+    "includeFooterTitle": "添加防乱序续页尾注",
+    "includeFooterDescription": "在中间分段末尾添加“{continuedExample}”，在最后一段末尾添加“{endExample}”。"
+  },
+  "output": {
+    "heading": "可直接发送的分段",
+    "summary": "{partsCount} · 已发 {sent} / {total} · 上限 {maxChars} 字符/段",
+    "partsCount": {
+      "other": "共 {count} 段"
+    },
+    "emptySubheading": "输入文本或添加条目后，分段结果将自动显示在这里",
+    "showInOrder": "按顺序显示",
+    "testScrambled": "模拟乱序预览",
+    "copiedAll": "已复制全部",
+    "copyAll": "复制全部",
+    "exportTxt": "导出 .txt",
+    "resetSent": "重置发送状态",
+    "warningPrefix": "字数限制警告：",
+    "warningLimitTooSmall": "当前字数上限过小，无法容纳所选的标题与尾注。",
+    "warningUnableToSplit": "无法在当前字数上限内拆分文本。",
+    "allPartsSentBanner": "全部 {total} 段均已复制并标记为已发送。",
+    "scrambledBanner": "当前为乱序到达预览——可检查标题和尾注是否足以清晰辨认顺序。",
+    "nextToSendPrefix": "下一条待发：",
+    "partTitle": "第 {n} 部分，共 {total} 部分",
+    "copyPart": "复制第 {n} 部分",
+    "copyPartAgain": "再次复制第 {n} 部分",
+    "copied": "已复制",
+    "emptyTitle": "暂无可拆分内容",
+    "emptyDescriptionBefore": "在消息编辑区粘贴长文本或添加多条内容。每段都会严格控制在",
+    "emptyDescriptionAfter": "字符以内，并附带清晰的分段编号。",
+    "loadSingleSample": "加载长文本示例",
+    "loadItemsSample": "加载多条目示例",
+    "statusSent": "已复制 / 已发送",
+    "statusNearLimit": "接近上限",
+    "statusReady": "准备就绪",
+    "partStatsChars": "{used} / {max} 字符",
+    "partStatsLeft": "剩余 {remaining}（{pct}%）",
+    "markUnsent": "标为未发",
+    "markSent": "标为已发",
+    "progressAria": "第 {n} 部分字符占用：{pct}%"
+  },
+  "guide": {
+    "heading": "防乱序分段标记是如何工作的",
+    "intro": "聊天软件在连续发送多条长消息时，偶尔会乱序送达。每个分段都自带计入字数上限的明确标记，让接收方一眼就能按正确顺序阅读。",
+    "step1Title": "01. 明确的总数与序号标题",
+    "step1Before": "每条消息开头都会标明",
+    "step1After": "让对方在回复前就能立刻知道前面或中间是否还有内容正在发送中。",
+    "step2Title": "02. 续页与完结尾注",
+    "step2Before": "中间分段结尾会附带",
+    "step2Middle": "而最后一条消息结尾会标注",
+    "step2After": "。",
+    "step3Title": "03. 可选主题批次标签",
+    "step3Before": "需要连续发送两组不同话题的长消息？加上一个简短标签，例如",
+    "step3Example": "周末出行",
+    "step3After": "就能避免不同主题的片段混在一起。"
+  },
+  "reference": {
+    "heading": "常见平台消息字数限制参考",
+    "description": "点击下方任意字数限制即可直接应用到“拆分与编号设置”，并自动重新生成分段。",
+    "lastReviewed": "上次核对：{date}。",
+    "platformColumn": "平台",
+    "limitColumn": "字符上限",
+    "setLimitAria": "将每段最大字符数设为 {limit}（{platform} {type}）",
+    "notesHeading": "准确性与计数说明",
+    "sourcesHeading": "参考资料",
+    "sourcesDescription": "以上字数限制所参考的官方文档及公开来源：",
+    "returnToSettings": "返回拆分与编号设置",
+    "categories": {
+      "messaging": {
+        "title": "即时通讯与直播聊天",
+        "typeColumn": "消息类型"
+      },
+      "social": {
+        "title": "社交媒体帖子",
+        "typeColumn": "帖子类型"
+      }
+    },
+    "types": {
+      "discordStandard": "普通用户 / Nitro Basic",
+      "discordNitro": "Nitro",
+      "telegramBotApi": "文本消息 — Bot API",
+      "facebookMessenger": "公开报道的消息上限",
+      "instagramDm": "公开报道的私信上限",
+      "slackApi": "API 建议消息长度",
+      "twitchChat": "聊天室消息",
+      "youtubeLiveChat": "直播聊天",
+      "standardPost": "普通帖子",
+      "defaultPostLimit": "默认发帖上限"
+    },
+    "sources": {
+      "messengerAndInstagram": "Messenger 与 Instagram"
+    },
+    "notes": {
+      "subjectToChange": "各平台字数限制随时可能调整。",
+      "mayVary": "实际限制可能因订阅等级、服务器、账号类型及消息类型而异。",
+      "reportedLimits": "Messenger 和 Instagram 的数值为公开报道数据，并非经独立核实的消费端官方规格。",
+      "slackTruncation": "Slack 建议 API 消息文本不超过 4,000 字符，但超过 40,000 字符时才会被截断。",
+      "countingDifferences": "不同平台对 Unicode 字符、表情符号、网址链接、字节数和格式的计数方式可能不同。",
+      "utf16Note": "PartLine 使用 JavaScript UTF-16 代码单元计数，因此数字上限并不保证完全符合所有平台的特殊计数规则。"
+    }
+  },
+  "footer": {
+    "tagline": "免费使用 · 开源项目 · 本地浏览器处理",
+    "privacyHeading": "隐私优先设计",
+    "privacySummary": "消息拆分完全在你的浏览器本地运行。草稿、设置和语言偏好保存在浏览器本地存储中，无需账号或 API 密钥。",
+    "copyright": "Copyright © 2026 Scott Boger.",
+    "attribution": "由 Scott Boger 开发与维护。",
+    "navLabel": "页脚导航",
+    "sourceCode": "源代码",
+    "mitLicense": "MIT 许可证",
+    "privacyNotice": "隐私说明",
+    "feedback": "反馈建议",
+    "developerWebsite": "开发者网站"
+  },
+  "generatedLabels": {
+    "partOf": "第 {n} 部分，共 {total} 部分",
+    "partOfWithTag": "第 {n} 部分，共 {total} 部分 — {tag}",
+    "bracketSlash": "[第 {n}/{total} 部分]",
+    "bracketSlashWithTag": "[第 {n}/{total} 部分 · {tag}]",
+    "parenSlash": "({n}/{total})",
+    "parenSlashWithTag": "({n}/{total} · {tag})",
+    "customFallback": "第 {n} 部分，共 {total} 部分：",
+    "continuedFooter": "— 续接第 {next} 部分 —",
+    "endFooter": "— 完（第 {n} 部分，共 {total} 部分）—"
+  },
+  "samples": {
+    "singleText": "嗨！不好意思发这么长一段话——因为这个聊天软件单条限制 2,000 字符，我用分段工具帮你排好了序号，就算消息乱序到达也能按顺序看明白。\n\n首先，关于下周末的海岸自驾游：我查好了路线，周六早上挑了三个很值得停一下的地方。半月湾那家面包店早上 7:30 开门，如果我们 6:45 出发，就能在一号公路堵车前买到咖啡和点心。从那里开到步道入口大约 55 分钟，北侧观景台的停车场 9:30 以后就很快停满了。如果你打算带相机三脚架可以提前说一声，海边晨雾一般 10:15 左右散开，山脊上的视野特别棒。\n\n其次，关于周二聊的公寓续租和账单分摊：我把 7 月到 11 月的账单全部汇总了一遍。电费平均每月 118 美元，宽带固定每月 65 美元，水费和垃圾费每两个月 44 美元。我把所有收据都放进共享文件夹了，你有空可以随时核对。如果我们在 25 号之前续签十二个月，物业愿意免除年度停车位涨价，一年能省下 300 美元。\n\n第三，这是我这边准备带的露营装备清单，免得我们带重了：\n- 双人帐篷、防潮地垫和备用帐篷钉\n- 便携炉头加两罐小号气罐\n- 法压壶、烧水壶和一袋咖啡豆\n- 头灯、大容量充电宝（20,000 mAh）和 USB-C 数据线\n- 急救包、防磨脚贴和电解质冲剂\n\n如果你能负责保温箱、冰袋、干粮零食和折叠椅，我们就万事俱备了。另外别忘了带件保暖抓绒外套——就算下午很暖和，日落后海风一吹降温特别快。\n\n最后，你上周问的那本推荐书叫《设计心理学》（Don Norman 著），有声书配音很不错，通勤路上听正合适。有空也可以顺便听一下我上个月发你的城市交通播客。\n\n全部分段都收到后回我一声就行——如果手机顺序乱了，看顶部编号对照着读就好！",
+    "items": [
+      {
+        "title": "周末海岸自驾时间安排",
+        "body": "周六早上 6:45 出发，7:30 到面包店买早餐，赶在 9:30 停车场满位前到达北侧步道入口。海边晨雾通常在 10:15 左右散去。"
+      },
+      {
+        "title": "账单分摊与续租说明",
+        "body": "汇总了 7–11 月账单：电费均价 $118/月，宽带 $65/月，水费和垃圾费每两月 $44。25 号前续签 12 个月可省下 $300 年度停车费涨幅，所有 PDF 收据已上传共享网盘。"
+      },
+      {
+        "title": "露营装备分工（我负责的部分）",
+        "body": "我带双人帐篷、备用钉、炉头和两罐气、法压壶+水壶+咖啡豆、头灯、20,000 mAh 充电宝和急救包。你方便带保温箱、冰袋、零食和两把折叠椅吗？记得带件厚外套防晚风。"
+      },
+      {
+        "title": "维修进度与周一安排",
+        "body": "师傅确认周一 13:00–15:00 上门修补墙面。我已经把走廊清空并把书桌挪离窗边。你不用请假，我在家接待，完工后拍照发你。"
+      },
+      {
+        "title": "书籍与播客推荐",
+        "body": "上次提到的书是 Don Norman 的《设计心理学》，有声书非常适合通勤听。所有分段都收到后告诉我一声，免得漏了哪一段！"
+      }
+    ]
+  }
+}
