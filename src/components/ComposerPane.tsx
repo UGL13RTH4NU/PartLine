@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
+  CheckCircle2,
   ClipboardPaste,
   Eye,
   EyeOff,
@@ -31,6 +32,7 @@ interface ComposerPaneProps {
   onConvertSingleToItems: () => void;
   onMergeItemsToSingle: () => void;
   onLoadSample: () => void;
+  limitConfirmation?: { limit: number; sourceLabel: string } | null;
 }
 
 const LIMIT_PRESETS = [2000, 1000, 500, 280];
@@ -48,6 +50,7 @@ export function ComposerPane({
   onConvertSingleToItems,
   onMergeItemsToSingle,
   onLoadSample,
+  limitConfirmation,
 }: ComposerPaneProps) {
   const [pasteNotice, setPasteNotice] = useState<string | null>(null);
 
@@ -423,8 +426,9 @@ export function ComposerPane({
 
       {/* Section 2: Split & Delineation Settings (Cool Slate #F1F5F9) */}
       <section
+        id="split-settings"
         aria-labelledby="settings-section-heading"
-        className="overflow-hidden rounded-xl border border-slate-300/80 bg-[#F1F5F9] shadow-sm"
+        className="scroll-mt-6 overflow-hidden rounded-xl border border-slate-300/80 bg-[#F1F5F9] shadow-sm"
       >
         <div className="border-b border-slate-200 bg-slate-200/60 px-5 py-3.5">
           <h2
@@ -439,6 +443,23 @@ export function ComposerPane({
         </div>
 
         <div className="bg-[#F1F5F9] p-5">
+          {limitConfirmation && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mb-4 flex items-center gap-2 rounded-lg border border-green-300 bg-green-50 px-3.5 py-2.5 text-xs font-medium text-[#15803D]"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="tabular-nums">
+                Limit updated to{' '}
+                <strong className="font-mono font-semibold">
+                  {limitConfirmation.limit.toLocaleString()}
+                </strong>{' '}
+                characters ({limitConfirmation.sourceLabel}).
+              </span>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {/* Max Characters */}
             <div>
@@ -489,6 +510,15 @@ export function ComposerPane({
                     </button>
                   ))}
                 </div>
+              </div>
+              <div className="mt-2">
+                <a
+                  href="#character-limits"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] transition-colors hover:text-blue-800 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                >
+                  <span>View messaging and social media character limits</span>
+                  <ArrowDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
               </div>
             </div>
 

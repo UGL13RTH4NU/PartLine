@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { CharacterLimitReference } from './components/CharacterLimitReference';
 import { ComposerPane } from './components/ComposerPane';
 import { Header } from './components/Header';
 import { OutOfOrderGuide } from './components/OutOfOrderGuide';
@@ -78,6 +79,19 @@ export default function App() {
     index: number;
     fullText: string;
   } | null>(null);
+  const [limitConfirmation, setLimitConfirmation] = useState<{
+    limit: number;
+    sourceLabel: string;
+  } | null>(null);
+  const limitConfirmTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (limitConfirmTimerRef.current !== null) {
+        window.clearTimeout(limitConfirmTimerRef.current);
+      }
+    };
+  }, []);
 
   // Persist workspace locally
   useEffect(() => {
@@ -268,6 +282,46 @@ export default function App() {
     setRecentlyCopied(null);
   };
 
+  const handleConfigChange = (nextConfig: SplitConfig) => {
+    setConfig(nextConfig);
+    if (nextConfig.maxChars !== config.maxChars) {
+      setLimitConfirmation(null);
+      if (limitConfirmTimerRef.current !== null) {
+        window.clearTimeout(limitConfirmTimerRef.current);
+        limitConfirmTimerRef.current = null;
+      }
+    }
+  };
+
+  const handleSelectReferenceLimit = (limit: number, sourceLabel: string) => {
+    setConfig((prev) => ({ ...prev, maxChars: limit }));
+    setLimitConfirmation({ limit, sourceLabel });
+
+    if (limitConfirmTimerRef.current !== null) {
+      window.clearTimeout(limitConfirmTimerRef.current);
+    }
+    limitConfirmTimerRef.current = window.setTimeout(() => {
+      setLimitConfirmation(null);
+      limitConfirmTimerRef.current = null;
+    }, 5500);
+
+    const settingsEl = document.getElementById('split-settings');
+    if (settingsEl) {
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      settingsEl.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }
+
+    const inputEl = document.getElementById('max-chars-input');
+    if (inputEl instanceof HTMLInputElement) {
+      inputEl.focus({ preventScroll: true });
+    }
+  };
+
   const safeLimit = Math.max(80, Math.min(20000, Math.floor(config.maxChars || 2000)));
   const allPartsSent =
     result.parts.length > 0 && copiedIndices.length >= result.parts.length;
@@ -406,11 +460,12 @@ export default function App() {
                 items={items}
                 onItemsChange={setItems}
                 config={config}
-                onConfigChange={setConfig}
+                onConfigChange={handleConfigChange}
                 onClearAll={handleClearAll}
                 onConvertSingleToItems={handleConvertSingleToItems}
                 onMergeItemsToSingle={handleMergeItemsToSingle}
                 onLoadSample={handleLoadContextSample}
+                limitConfirmation={limitConfirmation}
               />
             </div>
 
@@ -432,6 +487,11 @@ export default function App() {
         </div>
 
         <OutOfOrderGuide />
+
+        <CharacterLimitReference
+          currentMaxChars={safeLimit}
+          onSelectLimit={handleSelectReferenceLimit}
+        />
       </main>
 
       <footer className="border-t border-slate-200 bg-[#F1F5F9] py-6">

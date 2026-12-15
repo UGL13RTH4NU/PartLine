@@ -72,6 +72,12 @@ export function Header({
           >
             Out-of-Order Guide
           </a>
+          <a
+            href="#character-limits"
+            className="hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
+          >
+            Character Limits
+          </a>
         </nav>
 
         <div className="flex items-center shrink-0">
