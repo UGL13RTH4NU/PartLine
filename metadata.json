@@ -1,0 +1,8 @@
+{
+  "name": "Remix PartLine — Smart Message Splitter",
+  "description": "Break long texts and multi-item notes into ordered, labeled message parts under 2000 characters so recipients can read them in order even if they arrive scrambled.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
