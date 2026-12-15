@@ -5,76 +5,57 @@ import { ComposerPane } from './components/ComposerPane';
 import { Header } from './components/Header';
 import { OutOfOrderGuide } from './components/OutOfOrderGuide';
 import { PartsOutputPane } from './components/PartsOutputPane';
-import { SAMPLE_ITEMS, SAMPLE_SINGLE_TEXT } from './lib/samples';
+import { I18nProvider, useI18n } from './contexts/I18nContext';
+import {
+  detectBrowserLocale,
+  LocaleCode,
+  resolveLabelLocale,
+  resolveUiLocale,
+  UiLanguagePreference,
+} from './i18n';
+import { getSamplesForLocale } from './lib/samples';
 import {
   ComposerItem,
   ComposerMode,
-  DEFAULT_CONFIG,
   SplitConfig,
   splitMessage,
   TextPart,
 } from './lib/splitter';
+import {
+  loadWorkspace,
+  saveWorkspace,
+  StoredWorkspace,
+} from './lib/workspaceStorage';
 
-const STORAGE_KEY = 'partline_workspace_v1';
-
-interface StoredWorkspace {
+interface PartLineContentProps {
   mode: ComposerMode;
+  setMode: (mode: ComposerMode) => void;
   singleText: string;
+  setSingleText: (text: string) => void;
   items: ComposerItem[];
+  setItems: (items: ComposerItem[]) => void;
   config: SplitConfig;
+  setConfig: React.Dispatch<React.SetStateAction<SplitConfig>>;
   sentSnapshots: Record<number, string>;
+  setSentSnapshots: React.Dispatch<
+    React.SetStateAction<Record<number, string>>
+  >;
 }
 
-function parseSentSnapshots(raw: unknown): Record<number, string> {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    return {};
-  }
-  const clean: Record<number, string> = {};
-  for (const [key, val] of Object.entries(raw as Record<string, unknown>)) {
-    const idx = Number(key);
-    if (Number.isInteger(idx) && idx >= 1 && typeof val === 'string') {
-      clean[idx] = val;
-    }
-  }
-  return clean;
-}
+function PartLineContent({
+  mode,
+  setMode,
+  singleText,
+  setSingleText,
+  items,
+  setItems,
+  config,
+  setConfig,
+  sentSnapshots,
+  setSentSnapshots,
+}: PartLineContentProps) {
+  const { locale, t, tp, formatNumber } = useI18n();
 
-function loadInitialWorkspace(): StoredWorkspace {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<StoredWorkspace>;
-      return {
-        mode: parsed.mode === 'items' ? 'items' : 'single',
-        singleText: typeof parsed.singleText === 'string' ? parsed.singleText : '',
-        items: Array.isArray(parsed.items) ? parsed.items : [],
-        config: { ...DEFAULT_CONFIG, ...(parsed.config ?? {}) },
-        sentSnapshots: parseSentSnapshots(parsed.sentSnapshots),
-      };
-    }
-  } catch {
-    // Ignore malformed localStorage
-  }
-
-  return {
-    mode: 'single',
-    singleText: SAMPLE_SINGLE_TEXT,
-    items: SAMPLE_ITEMS,
-    config: DEFAULT_CONFIG,
-    sentSnapshots: {},
-  };
-}
-
-export default function App() {
-  const initial = useMemo(() => loadInitialWorkspace(), []);
-
-  const [mode, setMode] = useState<ComposerMode>(initial.mode);
-  const [singleText, setSingleText] = useState<string>(initial.singleText);
-  const [items, setItems] = useState<ComposerItem[]>(initial.items);
-  const [config, setConfig] = useState<SplitConfig>(initial.config);
-  const [sentSnapshots, setSentSnapshots] = useState<Record<number, string>>(
-    initial.sentSnapshots
-  );
   const [recentlyCopied, setRecentlyCopied] = useState<{
     index: number;
     fullText: string;
@@ -93,25 +74,14 @@ export default function App() {
     };
   }, []);
 
-  // Persist workspace locally
-  useEffect(() => {
-    try {
-      const payload: StoredWorkspace = {
-        mode,
-        singleText,
-        items,
-        config,
-        sentSnapshots,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // Ignore quota errors
-    }
-  }, [mode, singleText, items, config, sentSnapshots]);
+  const effectiveLabelLocale: LocaleCode = useMemo(
+    () => resolveLabelLocale(config.labelLanguage, locale),
+    [config.labelLanguage, locale]
+  );
 
   const result = useMemo(
-    () => splitMessage(mode, singleText, items, config),
-    [mode, singleText, items, config]
+    () => splitMessage(mode, singleText, items, config, effectiveLabelLocale),
+    [mode, singleText, items, config, effectiveLabelLocale]
   );
 
   // Derive active sent indices only for parts whose exact text still matches what was sent
@@ -152,9 +122,17 @@ export default function App() {
 
       return changed ? next : prev;
     });
-  }, [result.parts]);
+  }, [result.parts, setSentSnapshots]);
+
+  const safeLimit = Math.max(
+    80,
+    Math.min(20000, Math.floor(config.maxChars || 2000))
+  );
 
   const handleCopyPart = async (part: TextPart) => {
+    if (part.charCount > safeLimit) {
+      return;
+    }
     try {
       await navigator.clipboard.writeText(part.fullText);
     } catch {
@@ -227,15 +205,17 @@ export default function App() {
   };
 
   const handleLoadSingleSample = () => {
+    const samples = getSamplesForLocale(locale);
     setMode('single');
-    setSingleText(SAMPLE_SINGLE_TEXT);
+    setSingleText(samples.singleText);
     setSentSnapshots({});
     setRecentlyCopied(null);
   };
 
   const handleLoadItemsSample = () => {
+    const samples = getSamplesForLocale(locale);
     setMode('items');
-    setItems(SAMPLE_ITEMS);
+    setItems(samples.items);
     setSentSnapshots({});
     setRecentlyCopied(null);
   };
@@ -271,9 +251,9 @@ export default function App() {
     const merged = items
       .filter((i) => i.enabled && (i.title.trim() || i.body.trim()))
       .map((i) => {
-        const t = i.title.trim();
-        const b = i.body.trim();
-        return t && b ? `${t}\n${b}` : t || b;
+        const title = i.title.trim();
+        const body = i.body.trim();
+        return title && body ? `${title}\n${body}` : title || body;
       })
       .join('\n\n');
     setSingleText(merged);
@@ -322,7 +302,6 @@ export default function App() {
     }
   };
 
-  const safeLimit = Math.max(80, Math.min(20000, Math.floor(config.maxChars || 2000)));
   const allPartsSent =
     result.parts.length > 0 && copiedIndices.length >= result.parts.length;
   const remainingUnsentCount = Math.max(
@@ -334,7 +313,9 @@ export default function App() {
     <div id="top" className="min-h-screen flex flex-col bg-[#F1F5F9]/75 text-[#0F172A]">
       <Header
         hasParts={result.parts.length > 0}
-        nextUnsentIndex={nextUnsentPart?.index ?? (result.parts[0]?.index ?? null)}
+        nextUnsentIndex={
+          nextUnsentPart?.index ?? (result.parts[0]?.index ?? null)
+        }
         onCopyNext={handleCopyNext}
         onLoadSample={handleLoadContextSample}
       />
@@ -342,84 +323,90 @@ export default function App() {
       <main className="flex-1">
         {/* Compact Hero & Summary Metrics Strip */}
         <div className="border-b border-slate-200 bg-white shadow-2xs">
-          <div className="mx-auto max-w-[1360px] px-6 py-8">
+          <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6">
             <div className="max-w-2xl">
               <h1
                 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl"
                 style={{ textWrap: 'balance' }}
               >
-                Split long messages into ordered parts under 2,000 characters
+                {t('hero.heading', { limit: formatNumber(2000) })}
               </h1>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Paste one long draft or combine multiple items into cleanly labeled sections so your recipient can read everything in sequence, even if texts arrive out of order.
+                {t('hero.description')}
               </p>
             </div>
 
             {/* 4-Column Structured Summary Metrics */}
             <dl className="mt-6 grid grid-cols-2 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-              <div className="bg-[#EFF6FF]/45 px-5 py-4">
+              <div className="bg-[#EFF6FF]/45 px-4 py-4 sm:px-5">
                 <dt className="text-xs font-semibold text-slate-600">
-                  Input Length
+                  {t('metrics.inputLength')}
                 </dt>
                 <dd className="mt-1 font-mono text-xl font-bold text-[#0F172A] tabular-nums">
-                  {result.totalInputChars.toLocaleString()}{' '}
-                  <span className="text-xs font-medium text-slate-500">chars</span>
+                  {formatNumber(result.totalInputChars)}{' '}
+                  <span className="text-xs font-medium text-slate-500">
+                    {t('metrics.charsUnit')}
+                  </span>
                 </dd>
                 <p className="mt-1 text-xs text-slate-600 tabular-nums">
-                  {result.totalWords.toLocaleString()}{' '}
-                  {result.totalWords === 1 ? 'word' : 'words'} total
+                  {tp('metrics.wordsTotal', result.totalWords)}
                 </p>
               </div>
 
-              <div className="bg-[#F0FDFA]/55 px-5 py-4">
+              <div className="bg-[#F0FDFA]/55 px-4 py-4 sm:px-5">
                 <dt className="text-xs font-semibold text-slate-600">
-                  Generated Parts
+                  {t('metrics.generatedParts')}
                 </dt>
                 <dd className="mt-1 font-mono text-xl font-bold text-[#0F766E] tabular-nums">
-                  {result.parts.length}{' '}
+                  {formatNumber(result.parts.length)}{' '}
                   <span className="text-xs font-medium text-teal-800/80">
-                    {result.parts.length === 1 ? 'part' : 'parts'}
+                    {tp('metrics.partUnit', result.parts.length)}
                   </span>
                 </dd>
                 <p className="mt-1 text-xs text-slate-600">
                   {result.parts.length === 0
-                    ? 'Waiting for text'
+                    ? t('metrics.waitingForText')
                     : result.parts.length === 1
-                    ? 'Fits in a single message'
-                    : 'Labeled in sequence'}
+                    ? t('metrics.fitsSingleMessage')
+                    : t('metrics.labeledInSequence')}
                 </p>
               </div>
 
-              <div className="bg-[#F1F5F9]/75 px-5 py-4">
+              <div className="bg-[#F1F5F9]/75 px-4 py-4 sm:px-5">
                 <dt className="text-xs font-semibold text-slate-600">
-                  Limit Per Part
+                  {t('metrics.limitPerPart')}
                 </dt>
                 <dd className="mt-1 font-mono text-xl font-bold text-[#0F172A] tabular-nums">
-                  {safeLimit.toLocaleString()}{' '}
-                  <span className="text-xs font-medium text-slate-500">chars</span>
+                  {formatNumber(safeLimit)}{' '}
+                  <span className="text-xs font-medium text-slate-500">
+                    {t('metrics.charsUnit')}
+                  </span>
                 </dd>
                 <p className="mt-1 text-xs text-slate-600">
-                  Includes labels &amp; footers
+                  {t('metrics.includesLabelsAndFooters')}
                 </p>
               </div>
 
               <div
-                className={`px-5 py-4 transition-colors ${
+                className={`px-4 py-4 sm:px-5 transition-colors ${
                   allPartsSent ? 'bg-green-50/75' : 'bg-white'
                 }`}
               >
                 <dt className="text-xs font-semibold text-slate-600">
-                  Sent Progress
+                  {t('metrics.sentProgress')}
                 </dt>
                 <dd
                   className={`mt-1 flex items-baseline gap-1.5 font-mono text-xl font-bold tabular-nums ${
                     allPartsSent ? 'text-[#15803D]' : 'text-[#0F172A]'
                   }`}
                 >
-                  <span>
-                    {copiedIndices.length} / {result.parts.length}
+                  <span dir="ltr">
+                    {formatNumber(copiedIndices.length)} /{' '}
+                    {formatNumber(result.parts.length)}
                   </span>
-                  <span className="text-xs font-medium text-slate-500">sent</span>
+                  <span className="text-xs font-medium text-slate-500">
+                    {t('metrics.sentUnit')}
+                  </span>
                 </dd>
                 <p
                   className={`mt-1 flex items-center gap-1 text-xs font-medium tabular-nums ${
@@ -428,15 +415,16 @@ export default function App() {
                 >
                   {allPartsSent ? (
                     <>
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      All parts copied
+                      <CheckCircle2
+                        className="h-3.5 w-3.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{t('metrics.allPartsCopied')}</span>
                     </>
                   ) : result.parts.length === 0 ? (
-                    'No parts generated'
+                    t('metrics.noPartsGenerated')
                   ) : (
-                    `${remainingUnsentCount} ${
-                      remainingUnsentCount === 1 ? 'part' : 'parts'
-                    } remaining`
+                    tp('metrics.partsRemaining', remainingUnsentCount)
                   )}
                 </p>
               </div>
@@ -445,9 +433,9 @@ export default function App() {
         </div>
 
         {/* Two-Column Workspace */}
-        <div className="mx-auto max-w-[1360px] px-6 py-8">
+        <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 min-w-0">
               <ComposerPane
                 mode={mode}
                 onModeChange={(nextMode) => {
@@ -461,6 +449,7 @@ export default function App() {
                 onItemsChange={setItems}
                 config={config}
                 onConfigChange={handleConfigChange}
+                effectiveLabelLocale={effectiveLabelLocale}
                 onClearAll={handleClearAll}
                 onConvertSingleToItems={handleConvertSingleToItems}
                 onMergeItemsToSingle={handleMergeItemsToSingle}
@@ -469,7 +458,7 @@ export default function App() {
               />
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 min-w-0">
               <PartsOutputPane
                 result={result}
                 maxChars={safeLimit}
@@ -486,7 +475,7 @@ export default function App() {
           </div>
         </div>
 
-        <OutOfOrderGuide />
+        <OutOfOrderGuide labelLocale={effectiveLabelLocale} />
 
         <CharacterLimitReference
           currentMaxChars={safeLimit}
@@ -495,49 +484,40 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-300 bg-[#F1F5F9] py-8">
-        <div className="mx-auto max-w-[1360px] px-6">
-
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <img
               src={`${import.meta.env.BASE_URL}favicon.svg`}
               alt=""
               width={40}
               height={40}
-              className="h-10 w-10 rounded-lg"
+              className="h-10 w-10 rounded-lg shrink-0"
             />
             <div>
-              <h2 className="text-lg font-bold text-[#0F172A]">
-                PartLine
-              </h2>
-              <p className="text-sm text-slate-600">
-                Smart Message Splitter
-              </p>
+              <h2 className="text-lg font-bold text-[#0F172A]">PartLine</h2>
+              <p className="text-sm text-slate-600">{t('meta.subtitle')}</p>
             </div>
           </div>
 
           <p className="mt-3 text-xs font-medium text-[#0F766E]">
-            Free to use · Open source · Client-side processing
+            {t('footer.tagline')}
           </p>
 
           <div className="mt-5 border-t border-slate-300 pt-4">
             <h3 className="text-sm font-semibold text-slate-800">
-              Privacy by design
+              {t('footer.privacyHeading')}
             </h3>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600">
-              Message splitting runs locally in your browser.
-              Drafts and settings are saved in browser storage.
-              No account or API key is required.
+              {t('footer.privacySummary')}
             </p>
           </div>
 
           <div className="mt-5 border-t border-slate-300 pt-4 text-xs text-slate-600">
-            <p>Copyright © 2026 Scott Boger.</p>
-            <p className="mt-1">
-              Developed and maintained by Scott Boger.
-            </p>
+            <p>{t('footer.copyright')}</p>
+            <p className="mt-1">{t('footer.attribution')}</p>
 
             <nav
-              aria-label="Footer navigation"
+              aria-label={t('footer.navLabel')}
               className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-medium text-[#2563EB]"
             >
               <a
@@ -546,7 +526,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="hover:underline"
               >
-                Source Code
+                {t('footer.sourceCode')}
               </a>
 
               <a
@@ -555,7 +535,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="hover:underline"
               >
-                MIT License
+                {t('footer.mitLicense')}
               </a>
 
               <a
@@ -564,7 +544,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="hover:underline"
               >
-                Privacy Notice
+                {t('footer.privacyNotice')}
               </a>
 
               <a
@@ -573,7 +553,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="hover:underline"
               >
-                Feedback
+                {t('footer.feedback')}
               </a>
 
               <a
@@ -582,12 +562,68 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="hover:underline"
               >
-                Developer Website
+                {t('footer.developerWebsite')}
               </a>
             </nav>
           </div>
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function App() {
+  const initial = useMemo(() => loadWorkspace(), []);
+  const detectedLocale = useMemo(() => detectBrowserLocale(), []);
+
+  const [uiLanguage, setUiLanguage] = useState<UiLanguagePreference>(
+    initial.uiLanguage
+  );
+  const [mode, setMode] = useState<ComposerMode>(initial.mode);
+  const [singleText, setSingleText] = useState<string>(initial.singleText);
+  const [items, setItems] = useState<ComposerItem[]>(initial.items);
+  const [config, setConfig] = useState<SplitConfig>(initial.config);
+  const [sentSnapshots, setSentSnapshots] = useState<Record<number, string>>(
+    initial.sentSnapshots
+  );
+
+  const activeLocale: LocaleCode = useMemo(
+    () => resolveUiLocale(uiLanguage, [detectedLocale]),
+    [uiLanguage, detectedLocale]
+  );
+
+  // Persist workspace locally under partline_workspace_v1
+  useEffect(() => {
+    const payload: StoredWorkspace = {
+      mode,
+      singleText,
+      items,
+      config,
+      sentSnapshots,
+      uiLanguage,
+    };
+    saveWorkspace(payload);
+  }, [mode, singleText, items, config, sentSnapshots, uiLanguage]);
+
+  return (
+    <I18nProvider
+      preference={uiLanguage}
+      detectedLocale={detectedLocale}
+      locale={activeLocale}
+      onPreferenceChange={setUiLanguage}
+    >
+      <PartLineContent
+        mode={mode}
+        setMode={setMode}
+        singleText={singleText}
+        setSingleText={setSingleText}
+        items={items}
+        setItems={setItems}
+        config={config}
+        setConfig={setConfig}
+        sentSnapshots={sentSnapshots}
+        setSentSnapshots={setSentSnapshots}
+      />
+    </I18nProvider>
   );
 }

@@ -22,8 +22,23 @@ PartLine divides text into labeled sections, includes optional continuation mark
 - Options for keeping individual items together and formatting item separators.
 - Live character counts, message previews and copy-progress tracking.
 - Interactive character-limit reference for common messaging and social media platforms, with source links.
+- Multilingual interface and generated message labels across 13 languages, with automatic browser-language detection, manual language selection, and Arabic right-to-left (RTL) support.
 - Automatic browser-local workspace persistence.
 - Responsive browser-based interface.
+
+## Multilingual support
+
+PartLine includes static, client-side localization resources for 13 languages — requiring no runtime translation services, AI calls, accounts, or external language requests:
+
+English (`en`), Español (`es`), Português (Brasil) (`pt-BR`), Français (`fr`), Deutsch (`de`), Русский (`ru`), Türkçe (`tr`), العربية (`ar`, RTL), 简体中文 (`zh-Hans`), 繁體中文 (`zh-Hant`), 日本語 (`ja`), 한국어 (`ko`), and Bahasa Indonesia (`id`).
+
+- **Automatic browser-language detection:** New users default to automatic detection using standard `navigator.languages` / `navigator.language` preferences with English fallback.
+- **Manual language selection:** Switch interface languages at any time from the header language selector without losing drafts or settings.
+- **Independent generated-label language:** Choose whether generated part headers and continuation footers follow the interface language or use any supported language independently. User message content is never translated.
+
+For architecture details, storage behavior, known language limitations, and instructions on adding or improving translations, see [LOCALIZATION.md](LOCALIZATION.md).
+
+> **Translation quality notice:** Non-English translations are AI-assisted translations created during development and have not yet undergone formal native-speaker review. Native-speaker corrections and feedback are welcome via [GitHub Issues](https://github.com/UGL13RTH4NU/PartLine/issues) or pull requests.
 
 ## How to use
 
@@ -38,7 +53,7 @@ The character-limit reference near the bottom of the page provides selectable li
 
 ## Privacy
 
-Message splitting takes place locally in your browser. PartLine does not send your draft messages to an AI service or application backend. Drafts, settings and copied/sent tracking are saved in browser LocalStorage. GitHub Pages hosts the application, and Google Fonts supplies its typefaces.
+Message splitting takes place locally in your browser. PartLine does not send your draft messages to an AI service or application backend. Drafts, settings, language preferences and copied/sent tracking are saved in browser LocalStorage. GitHub Pages hosts the application, and Google Fonts supplies its typefaces.
 
 For details about local storage, third-party services and removing saved data, see the [Privacy Notice](PRIVACY.md).
 
@@ -58,6 +73,7 @@ Prerequisites: Git and Node.js 24 with npm (matching the current deployment work
 git clone https://github.com/UGL13RTH4NU/PartLine.git
 cd PartLine
 npm install
+npm test
 npm run dev
 ```
 

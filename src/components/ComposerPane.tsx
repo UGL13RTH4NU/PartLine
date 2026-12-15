@@ -10,9 +10,18 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
+import { useI18n } from '../contexts/I18nContext';
+import {
+  getLocaleMetadata,
+  LabelLanguageSetting,
+  LocaleCode,
+  SUPPORTED_LOCALES,
+} from '../i18n';
 import {
   ComposerItem,
   ComposerMode,
+  formatFooterPreviews,
+  formatLabelPreview,
   ItemSeparatorStyle,
   LabelFormat,
   SplitBoundary,
@@ -28,6 +37,7 @@ interface ComposerPaneProps {
   onItemsChange: (items: ComposerItem[]) => void;
   config: SplitConfig;
   onConfigChange: (next: SplitConfig) => void;
+  effectiveLabelLocale: LocaleCode;
   onClearAll: () => void;
   onConvertSingleToItems: () => void;
   onMergeItemsToSingle: () => void;
@@ -46,13 +56,33 @@ export function ComposerPane({
   onItemsChange,
   config,
   onConfigChange,
+  effectiveLabelLocale,
   onClearAll,
   onConvertSingleToItems,
   onMergeItemsToSingle,
   onLoadSample,
   limitConfirmation,
 }: ComposerPaneProps) {
-  const [pasteNotice, setPasteNotice] = useState<string | null>(null);
+  const { locale, t, tp, formatNumber } = useI18n();
+  const [pasteNoticeKey, setPasteNoticeKey] = useState<
+    'pasted' | 'fallback' | null
+  >(null);
+
+  const activeLocaleMeta = getLocaleMetadata(locale);
+  const partOfExample = formatLabelPreview('part-of', effectiveLabelLocale, 1, 4);
+  const bracketExample = formatLabelPreview(
+    'bracket-slash',
+    effectiveLabelLocale,
+    1,
+    4
+  );
+  const parenExample = formatLabelPreview(
+    'paren-slash',
+    effectiveLabelLocale,
+    1,
+    4
+  );
+  const footerExamples = formatFooterPreviews(effectiveLabelLocale, 2, 4);
 
   const handlePasteClipboard = async () => {
     try {
@@ -71,12 +101,12 @@ export function ComposerPane({
           };
           onItemsChange([...items, newItem]);
         }
-        setPasteNotice('Pasted from clipboard');
-        window.setTimeout(() => setPasteNotice(null), 1800);
+        setPasteNoticeKey('pasted');
+        window.setTimeout(() => setPasteNoticeKey(null), 1800);
       }
     } catch {
-      setPasteNotice('Press Ctrl+V / Cmd+V inside the text box');
-      window.setTimeout(() => setPasteNotice(null), 2400);
+      setPasteNoticeKey('fallback');
+      window.setTimeout(() => setPasteNoticeKey(null), 2400);
     }
   };
 
@@ -123,6 +153,14 @@ export function ComposerPane({
     (i) => i.enabled && (i.title.trim() || i.body.trim())
   ).length;
 
+  const singleWordCount = singleText.trim()
+    ? singleText.trim().split(/\s+/).length
+    : 0;
+
+  const safeLimitDisplay = formatNumber(
+    Math.max(80, Math.min(20000, Math.floor(config.maxChars || 2000)))
+  );
+
   return (
     <div id="workspace" className="flex flex-col space-y-6">
       {/* Section 1: Message Composer (Ice Blue #EFF6FF + Royal Blue #2563EB) */}
@@ -133,22 +171,28 @@ export function ComposerPane({
         {/* Contrasting Composer Header */}
         <div className="border-b border-blue-200/80 bg-[#EFF6FF] px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <h2
                 id="composer-section-heading"
                 className="text-base font-bold tracking-tight text-[#0F172A]"
               >
-                Message Composer
+                {t('composer.heading')}
               </h2>
               <p className="mt-0.5 text-xs text-slate-600">
-                Draft a single message or organize multiple items to pack into parts
+                {t('composer.subheading')}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {pasteNotice && (
-                <span className="text-xs font-medium text-[#2563EB]">
-                  {pasteNotice}
+              {pasteNoticeKey && (
+                <span
+                  role="status"
+                  aria-live="polite"
+                  className="text-xs font-medium text-[#2563EB]"
+                >
+                  {pasteNoticeKey === 'pasted'
+                    ? t('composer.pastedNotice')
+                    : t('composer.pasteFallbackNotice')}
                 </span>
               )}
               <button
@@ -156,22 +200,22 @@ export function ComposerPane({
                 onClick={handlePasteClipboard}
                 className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50/70 hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <ClipboardPaste className="h-3.5 w-3.5" aria-hidden="true" />
-                Paste
+                <ClipboardPaste className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                {t('composer.paste')}
               </button>
               <button
                 type="button"
                 onClick={onLoadSample}
                 className="inline-flex min-h-[38px] items-center rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50/70 hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Sample
+                {t('composer.sample')}
               </button>
               <button
                 type="button"
                 onClick={onClearAll}
                 className="inline-flex min-h-[38px] items-center rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:border-red-300 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Clear
+                {t('composer.clear')}
               </button>
             </div>
           </div>
@@ -180,34 +224,36 @@ export function ComposerPane({
           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
             <div
               role="tablist"
-              aria-label="Input mode"
-              className="inline-flex items-center gap-1 rounded-lg border border-blue-200/80 bg-white p-1"
+              aria-label={t('composer.inputModeLabel')}
+              className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-blue-200/80 bg-white p-1"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={mode === 'single'}
                 onClick={() => onModeChange('single')}
-                className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                className={`min-h-[36px] max-w-full rounded-md px-3.5 py-1.5 text-start text-sm font-medium transition-colors sm:whitespace-nowrap sm:shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
                   mode === 'single'
                     ? 'bg-[#2563EB] text-white shadow-xs'
                     : 'text-slate-600 hover:bg-blue-50 hover:text-[#0F172A]'
                 }`}
               >
-                Single Text
+                {t('composer.singleTextTab')}
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={mode === 'items'}
                 onClick={() => onModeChange('items')}
-                className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                className={`min-h-[36px] max-w-full rounded-md px-3.5 py-1.5 text-start text-sm font-medium transition-colors sm:whitespace-nowrap sm:shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
                   mode === 'items'
                     ? 'bg-[#2563EB] text-white shadow-xs'
                     : 'text-slate-600 hover:bg-blue-50 hover:text-[#0F172A]'
                 }`}
               >
-                Multiple Items ({enabledItemCount})
+                {t('composer.multipleItemsTab', {
+                  count: formatNumber(enabledItemCount),
+                })}
               </button>
             </div>
 
@@ -215,10 +261,10 @@ export function ComposerPane({
               <button
                 type="button"
                 onClick={onConvertSingleToItems}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-blue-800 hover:underline underline-offset-4 cursor-pointer"
               >
-                <ListPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                Turn paragraphs into separate items
+                <ListPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{t('composer.convertParagraphs')}</span>
               </button>
             )}
           </div>
@@ -228,50 +274,50 @@ export function ComposerPane({
         <div className="bg-[#EFF6FF]/65 p-5">
           {mode === 'single' ? (
             <div className="space-y-3">
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="single-message-input"
                   className="text-sm font-semibold text-[#0F172A]"
                 >
-                  Your full message
+                  {t('composer.yourFullMessage')}
                 </label>
                 <span className="font-mono text-xs font-medium text-slate-600 tabular-nums">
-                  {singleText.length.toLocaleString()} chars ·{' '}
-                  {singleText.trim()
-                    ? singleText.trim().split(/\s+/).length.toLocaleString()
-                    : 0}{' '}
-                  words
+                  {t('composer.charWordCount', {
+                    chars: formatNumber(singleText.length),
+                    words: tp('composer.wordsCount', singleWordCount),
+                  })}
                 </span>
               </div>
               <textarea
                 id="single-message-input"
+                dir="auto"
                 value={singleText}
                 onChange={(e) => onSingleTextChange(e.target.value)}
                 rows={13}
-                placeholder="Paste or type your long message here. It will automatically split into labeled parts under 2,000 characters..."
+                placeholder={t('composer.singlePlaceholder', {
+                  limit: safeLimitDisplay,
+                })}
                 className="w-full resize-y rounded-lg border border-blue-200 bg-white p-4 text-[15px] leading-relaxed text-[#0F172A] shadow-2xs placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               />
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-                <span>
-                  Draft saves automatically in this browser
-                </span>
-                <span>Splits cleanly at paragraphs, sentences, and words</span>
+                <span>{t('composer.autosaveNote')}</span>
+                <span>{t('composer.cleanSplitNote')}</span>
               </div>
             </div>
           ) : (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm font-semibold text-[#0F172A]">
-                  Items to combine &amp; split
+                  {t('composer.itemsHeading')}
                 </p>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   {items.length > 0 && (
                     <button
                       type="button"
                       onClick={onMergeItemsToSingle}
                       className="text-xs font-semibold text-[#2563EB] hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      Combine into single text
+                      {t('composer.mergeToSingle')}
                     </button>
                   )}
                   <button
@@ -279,8 +325,8 @@ export function ComposerPane({
                     onClick={handleAddItem}
                     className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                    Add Item
+                    <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {t('composer.addItem')}
                   </button>
                 </div>
               </div>
@@ -288,124 +334,152 @@ export function ComposerPane({
               {items.length === 0 ? (
                 <div className="rounded-lg border border-dashed border-blue-300 bg-white px-5 py-10 text-center">
                   <p className="text-sm font-semibold text-[#0F172A]">
-                    No items added yet
+                    {t('composer.noItemsTitle')}
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
-                    Add separate thoughts, updates, or checklist items to pack them cleanly under your character limit.
+                    {t('composer.noItemsDescription')}
                   </p>
                   <button
                     type="button"
                     onClick={handleAddItem}
                     className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 cursor-pointer"
                   >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                    Add First Item
+                    <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {t('composer.addFirstItem')}
                   </button>
                 </div>
               ) : (
                 <div className="divide-y divide-slate-200 overflow-hidden rounded-lg border border-blue-200 bg-white">
-                  {items.map((item, idx) => (
-                    <div
-                      key={item.id}
-                      className={`p-4 transition-opacity ${
-                        item.enabled ? 'opacity-100' : 'bg-slate-50/80 opacity-65'
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
-                        <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                          <span className="font-mono text-xs font-semibold text-[#2563EB] tabular-nums">
-                            {String(idx + 1).padStart(2, '0')}
-                          </span>
-                          <input
-                            type="text"
-                            value={item.title}
-                            onChange={(e) =>
-                              handleUpdateItem(item.id, { title: e.target.value })
-                            }
-                            placeholder={`Item ${idx + 1} heading (optional)`}
-                            aria-label={`Item ${idx + 1} heading`}
-                            className="min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-[#0F172A] placeholder:font-normal placeholder:text-slate-400 hover:border-slate-200 focus:border-[#2563EB] focus:bg-white focus:outline-none"
-                          />
+                  {items.map((item, idx) => {
+                    const displayIndex = formatNumber(idx + 1);
+                    return (
+                      <div
+                        key={item.id}
+                        className={`p-4 transition-opacity ${
+                          item.enabled
+                            ? 'opacity-100'
+                            : 'bg-slate-50/80 opacity-65'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
+                          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                            <span className="font-mono text-xs font-semibold text-[#2563EB] tabular-nums">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <input
+                              type="text"
+                              dir="auto"
+                              value={item.title}
+                              onChange={(e) =>
+                                handleUpdateItem(item.id, {
+                                  title: e.target.value,
+                                })
+                              }
+                              placeholder={t('composer.itemTitlePlaceholder', {
+                                n: displayIndex,
+                              })}
+                              aria-label={t('composer.itemTitleAria', {
+                                n: displayIndex,
+                              })}
+                              className="min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-[#0F172A] placeholder:font-normal placeholder:text-slate-400 hover:border-slate-200 focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                            />
+                          </div>
+
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleUpdateItem(item.id, {
+                                  enabled: !item.enabled,
+                                })
+                              }
+                              aria-label={
+                                item.enabled
+                                  ? t('composer.excludeItemAria', {
+                                      n: displayIndex,
+                                    })
+                                  : t('composer.includeItemAria', {
+                                      n: displayIndex,
+                                    })
+                              }
+                              title={
+                                item.enabled
+                                  ? t('composer.includedTitle')
+                                  : t('composer.excludedTitle')
+                              }
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-blue-50 hover:text-[#2563EB] cursor-pointer"
+                            >
+                              {item.enabled ? (
+                                <Eye className="h-4 w-4" aria-hidden="true" />
+                              ) : (
+                                <EyeOff className="h-4 w-4" aria-hidden="true" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={idx === 0}
+                              onClick={() => handleMoveItem(idx, -1)}
+                              aria-label={t('composer.moveUpAria', {
+                                n: displayIndex,
+                              })}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-blue-50 hover:text-[#2563EB] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                            >
+                              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={idx === items.length - 1}
+                              onClick={() => handleMoveItem(idx, 1)}
+                              aria-label={t('composer.moveDownAria', {
+                                n: displayIndex,
+                              })}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-blue-50 hover:text-[#2563EB] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                            >
+                              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveItem(item.id)}
+                              aria-label={t('composer.deleteItemAria', {
+                                n: displayIndex,
+                              })}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-red-50 hover:text-red-700 cursor-pointer"
+                            >
+                              <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                          </div>
                         </div>
 
-                        <div className="flex items-center gap-1 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleUpdateItem(item.id, { enabled: !item.enabled })
-                            }
-                            aria-label={
-                              item.enabled
-                                ? `Exclude item ${idx + 1}`
-                                : `Include item ${idx + 1}`
-                            }
-                            title={
-                              item.enabled
-                                ? 'Included in output (click to exclude)'
-                                : 'Excluded from output (click to include)'
-                            }
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-blue-50 hover:text-[#2563EB] cursor-pointer"
-                          >
-                            {item.enabled ? (
-                              <Eye className="h-4 w-4" aria-hidden="true" />
-                            ) : (
-                              <EyeOff className="h-4 w-4" aria-hidden="true" />
-                            )}
-                          </button>
-                          <button
-                            type="button"
-                            disabled={idx === 0}
-                            onClick={() => handleMoveItem(idx, -1)}
-                            aria-label={`Move item ${idx + 1} up`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-blue-50 hover:text-[#2563EB] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-                          >
-                            <ArrowUp className="h-4 w-4" aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            disabled={idx === items.length - 1}
-                            onClick={() => handleMoveItem(idx, 1)}
-                            aria-label={`Move item ${idx + 1} down`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-blue-50 hover:text-[#2563EB] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-                          >
-                            <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveItem(item.id)}
-                            aria-label={`Delete item ${idx + 1}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-red-50 hover:text-red-700 cursor-pointer"
-                          >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
-                          </button>
+                        <textarea
+                          dir="auto"
+                          value={item.body}
+                          onChange={(e) =>
+                            handleUpdateItem(item.id, { body: e.target.value })
+                          }
+                          rows={3}
+                          aria-label={t('composer.itemBodyAria', {
+                            n: displayIndex,
+                          })}
+                          placeholder={t('composer.itemBodyPlaceholder')}
+                          className="w-full resize-y rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm leading-relaxed text-[#0F172A] placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                        />
+                        <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500 tabular-nums">
+                          <span>
+                            {t('composer.charsCount', {
+                              count: formatNumber(
+                                item.title.trim().length + item.body.trim().length
+                              ),
+                            })}
+                          </span>
+                          {!item.enabled && (
+                            <span className="font-medium text-slate-600">
+                              {t('composer.excludedFromOutput')}
+                            </span>
+                          )}
                         </div>
                       </div>
-
-                      <textarea
-                        value={item.body}
-                        onChange={(e) =>
-                          handleUpdateItem(item.id, { body: e.target.value })
-                        }
-                        rows={3}
-                        aria-label={`Item ${idx + 1} content`}
-                        placeholder="Write or paste the content for this item..."
-                        className="w-full resize-y rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm leading-relaxed text-[#0F172A] placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
-                      />
-                      <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500 tabular-nums">
-                        <span>
-                          {(
-                            item.title.trim().length + item.body.trim().length
-                          ).toLocaleString()}{' '}
-                          chars
-                        </span>
-                        {!item.enabled && (
-                          <span className="font-medium text-slate-600">
-                            Excluded from output
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
 
@@ -415,8 +489,8 @@ export function ComposerPane({
                   onClick={handleAddItem}
                   className="flex w-full min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-dashed border-blue-300 bg-white/80 py-2 text-sm font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-white cursor-pointer"
                 >
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                  Add Another Item
+                  <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {t('composer.addAnotherItem')}
                 </button>
               )}
             </div>
@@ -435,10 +509,10 @@ export function ComposerPane({
             id="settings-section-heading"
             className="text-sm font-bold tracking-tight text-[#0F172A]"
           >
-            Split &amp; Delineation Settings
+            {t('settings.heading')}
           </h2>
           <p className="mt-0.5 text-xs text-slate-600">
-            Labels and continuity markers are counted inside the character limit so no part ever overflows.
+            {t('settings.subheading')}
           </p>
         </div>
 
@@ -451,11 +525,10 @@ export function ComposerPane({
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="tabular-nums">
-                Limit updated to{' '}
-                <strong className="font-mono font-semibold">
-                  {limitConfirmation.limit.toLocaleString()}
-                </strong>{' '}
-                characters ({limitConfirmation.sourceLabel}).
+                {t('settings.limitUpdated', {
+                  limit: formatNumber(limitConfirmation.limit),
+                  source: limitConfirmation.sourceLabel,
+                })}
               </span>
             </div>
           )}
@@ -467,12 +540,13 @@ export function ComposerPane({
                 htmlFor="max-chars-input"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Max characters per part
+                {t('settings.maxCharsLabel')}
               </label>
-              <div className="mt-1.5 flex items-center gap-2">
+              <div className="mt-1.5 flex flex-wrap items-center gap-2">
                 <input
                   id="max-chars-input"
                   type="number"
+                  dir="ltr"
                   min={80}
                   max={20000}
                   step={50}
@@ -516,7 +590,7 @@ export function ComposerPane({
                   href="#character-limits"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] transition-colors hover:text-blue-800 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                 >
-                  <span>View messaging and social media character limits</span>
+                  <span>{t('settings.viewLimitsLink')}</span>
                   <ArrowDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
@@ -528,7 +602,7 @@ export function ComposerPane({
                 htmlFor="label-format-select"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Part label format
+                {t('settings.labelFormatLabel')}
               </label>
               <select
                 id="label-format-select"
@@ -538,10 +612,16 @@ export function ComposerPane({
                 }
                 className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               >
-                <option value="part-of">Part 1 of 4 (clear full label)</option>
-                <option value="bracket-slash">[Part 1/4] (compact bracket)</option>
-                <option value="paren-slash">(1/4) (minimal prefix)</option>
-                <option value="custom">Custom template</option>
+                <option value="part-of">
+                  {t('settings.labelFormatPartOf', { example: partOfExample })}
+                </option>
+                <option value="bracket-slash">
+                  {t('settings.labelFormatBracket', { example: bracketExample })}
+                </option>
+                <option value="paren-slash">
+                  {t('settings.labelFormatParen', { example: parenExample })}
+                </option>
+                <option value="custom">{t('settings.labelFormatCustom')}</option>
               </select>
             </div>
 
@@ -551,18 +631,56 @@ export function ComposerPane({
                   htmlFor="custom-template-input"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Custom header template (use {'{n}'} and {'{total}'})
+                  {t('settings.customTemplateLabel')}
                 </label>
                 <input
                   id="custom-template-input"
                   type="text"
+                  dir="auto"
                   value={config.customTemplate}
-                  onChange={(e) => updateConfig('customTemplate', e.target.value)}
-                  placeholder="Message {n} of {total}:"
+                  onChange={(e) =>
+                    updateConfig('customTemplate', e.target.value)
+                  }
+                  placeholder={t('settings.customTemplatePlaceholder')}
                   className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                 />
               </div>
             )}
+
+            {/* Generated Label Language */}
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="label-language-select"
+                className="block text-xs font-semibold text-slate-700"
+              >
+                {t('settings.generatedLabelLanguageLabel')}
+              </label>
+              <select
+                id="label-language-select"
+                value={config.labelLanguage ?? 'match'}
+                onChange={(e) =>
+                  updateConfig(
+                    'labelLanguage',
+                    e.target.value as LabelLanguageSetting
+                  )
+                }
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              >
+                <option value="match">
+                  {t('settings.matchInterfaceLanguage', {
+                    language: activeLocaleMeta.nativeName,
+                  })}
+                </option>
+                {SUPPORTED_LOCALES.map((item) => (
+                  <option key={item.code} value={item.code} lang={item.code}>
+                    {item.nativeName}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1 text-xs text-slate-600">
+                {t('settings.generatedLabelLanguageDescription')}
+              </p>
+            </div>
 
             {/* Thread / Batch Tag */}
             <div>
@@ -570,15 +688,16 @@ export function ComposerPane({
                 htmlFor="thread-label-input"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Topic or batch tag (optional)
+                {t('settings.threadLabelLabel')}
               </label>
               <input
                 id="thread-label-input"
                 type="text"
+                dir="auto"
                 maxLength={40}
                 value={config.threadLabel}
                 onChange={(e) => updateConfig('threadLabel', e.target.value)}
-                placeholder="e.g. Trip Notes or Lease Update"
+                placeholder={t('settings.threadLabelPlaceholder')}
                 className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               />
             </div>
@@ -589,7 +708,7 @@ export function ComposerPane({
                 htmlFor="split-boundary-select"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Break text at
+                {t('settings.splitBoundaryLabel')}
               </label>
               <select
                 id="split-boundary-select"
@@ -599,10 +718,14 @@ export function ComposerPane({
                 }
                 className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               >
-                <option value="smart">Paragraphs &amp; sentences first</option>
-                <option value="sentence">Sentence endings</option>
-                <option value="word">Word spaces (maximum fill)</option>
-                <option value="strict">Exact character count</option>
+                <option value="smart">{t('settings.splitBoundarySmart')}</option>
+                <option value="sentence">
+                  {t('settings.splitBoundarySentence')}
+                </option>
+                <option value="word">{t('settings.splitBoundaryWord')}</option>
+                <option value="strict">
+                  {t('settings.splitBoundaryStrict')}
+                </option>
               </select>
             </div>
           </div>
@@ -615,7 +738,7 @@ export function ComposerPane({
                   htmlFor="item-separator-select"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Item formatting
+                  {t('settings.itemSeparatorLabel')}
                 </label>
                 <select
                   id="item-separator-select"
@@ -628,9 +751,15 @@ export function ComposerPane({
                   }
                   className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                 >
-                  <option value="numbered">Numbered items (1. 2. 3.)</option>
-                  <option value="divider">Separated with --- line</option>
-                  <option value="blank-line">Blank line between items</option>
+                  <option value="numbered">
+                    {t('settings.itemSeparatorNumbered')}
+                  </option>
+                  <option value="divider">
+                    {t('settings.itemSeparatorDivider')}
+                  </option>
+                  <option value="blank-line">
+                    {t('settings.itemSeparatorBlankLine')}
+                  </option>
                 </select>
               </div>
 
@@ -642,9 +771,9 @@ export function ComposerPane({
                     onChange={(e) =>
                       updateConfig('keepItemsTogether', e.target.checked)
                     }
-                    className="h-4 w-4 rounded border-slate-300 accent-[#2563EB]"
+                    className="h-4 w-4 shrink-0 rounded border-slate-300 accent-[#2563EB]"
                   />
-                  <span>Keep whole items together when possible</span>
+                  <span>{t('settings.keepItemsTogether')}</span>
                 </label>
               </div>
             </div>
@@ -657,14 +786,17 @@ export function ComposerPane({
                 type="checkbox"
                 checked={config.includeFooter}
                 onChange={(e) => updateConfig('includeFooter', e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#2563EB]"
+                className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#2563EB]"
               />
               <span>
                 <span className="font-semibold text-[#0F172A]">
-                  Add out-of-order continuity footer
+                  {t('settings.includeFooterTitle')}
                 </span>
                 <span className="block text-xs text-slate-600">
-                  Appends “Continued in Part 2” on intermediate parts and “End (Part N of N)” on the final message.
+                  {t('settings.includeFooterDescription', {
+                    continuedExample: footerExamples.continued,
+                    endExample: footerExamples.end,
+                  })}
                 </span>
               </span>
             </label>

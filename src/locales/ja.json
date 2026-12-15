@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "title": "PartLine — スマートメッセージ分割ツール",
+    "subtitle": "スマートメッセージ分割ツール",
+    "description": "長文メッセージや複数項目のメモを2000文字以内の番号付きパートに自動分割。送信順が入れ替わっても相手が順番通りに読めます。"
+  },
+  "language": {
+    "selectorLabel": "表示言語",
+    "autoDetect": "自動検出",
+    "autoDetectWithLang": "自動検出（{language}）",
+    "autoShort": "自動",
+    "menuTitle": "表示言語"
+  },
+  "header": {
+    "primaryNavLabel": "メインナビゲーション",
+    "navWorkspace": "ワークスペース",
+    "navParts": "分割結果",
+    "navGuide": "順番ガイド",
+    "navLimits": "文字数制限一覧",
+    "copyPart": "パート {n} をコピー",
+    "loadSample": "例文を読み込む"
+  },
+  "hero": {
+    "heading": "長文メッセージを {limit} 文字以内の順番付きパートに分割",
+    "description": "長い下書きを貼り付けるか、複数の項目をまとめて見やすく番号付け。メッセージの到着順が前後しても、相手が順番通りに読めます。"
+  },
+  "metrics": {
+    "inputLength": "入力文字数",
+    "charsUnit": "文字",
+    "wordsTotal": {
+      "other": "合計 {count} 語"
+    },
+    "generatedParts": "生成パート数",
+    "partUnit": {
+      "other": "パート"
+    },
+    "waitingForText": "入力待ち",
+    "fitsSingleMessage": "1通に収まります",
+    "labeledInSequence": "連番ラベル付き",
+    "limitPerPart": "1パートの上限",
+    "includesLabelsAndFooters": "ラベル・フッター込み",
+    "sentProgress": "送信状況",
+    "sentUnit": "送信済み",
+    "allPartsCopied": "全パートをコピー済み",
+    "noPartsGenerated": "パート未生成",
+    "partsRemaining": {
+      "other": "残り {count} パート"
+    }
+  },
+  "composer": {
+    "heading": "メッセージ作成",
+    "subheading": "1つの長文を作成するか、複数項目を整理して自動でパート分け",
+    "paste": "貼り付け",
+    "pastedNotice": "クリップボードから貼り付けました",
+    "pasteFallbackNotice": "入力欄の中で Ctrl+V / Cmd+V を押してください",
+    "sample": "例文",
+    "clear": "クリア",
+    "inputModeLabel": "入力モード",
+    "singleTextTab": "単一テキスト",
+    "multipleItemsTab": "複数項目（{count}）",
+    "convertParagraphs": "段落ごとに項目へ分割",
+    "yourFullMessage": "メッセージ全文",
+    "charWordCount": "{chars} 文字 · {words}",
+    "wordsCount": {
+      "other": "{count} 語"
+    },
+    "singlePlaceholder": "ここに長文を貼り付けるか入力してください。自動的に {limit} 文字以内のラベル付きパートへ分割されます...",
+    "autosaveNote": "下書きはこのブラウザに自動保存されます",
+    "cleanSplitNote": "段落・文末・単語の区切りで自然に分割します",
+    "itemsHeading": "結合・分割する項目",
+    "mergeToSingle": "1つのテキストに統合",
+    "addItem": "項目を追加",
+    "noItemsTitle": "まだ項目がありません",
+    "noItemsDescription": "メモや連絡事項、チェックリストを追加すると、文字数上限内にきれいにまとめられます。",
+    "addFirstItem": "最初の項目を追加",
+    "itemTitlePlaceholder": "項目 {n} の見出し（任意）",
+    "itemTitleAria": "項目 {n} の見出し",
+    "excludeItemAria": "項目 {n} を出力から除外",
+    "includeItemAria": "項目 {n} を出力に含める",
+    "includedTitle": "出力に含める（クリックで除外）",
+    "excludedTitle": "出力から除外中（クリックで含める）",
+    "moveUpAria": "項目 {n} を上へ移動",
+    "moveDownAria": "項目 {n} を下へ移動",
+    "deleteItemAria": "項目 {n} を削除",
+    "itemBodyAria": "項目 {n} の本文",
+    "itemBodyPlaceholder": "この項目の内容を入力または貼り付け...",
+    "charsCount": "{count} 文字",
+    "excludedFromOutput": "出力から除外中",
+    "addAnotherItem": "さらに項目を追加"
+  },
+  "settings": {
+    "heading": "分割・ラベル設定",
+    "subheading": "ラベルや続きの案内も文字数上限に含めて計算するため、どのパートも上限を超えません。",
+    "limitUpdated": "上限を {limit} 文字に更新しました（{source}）。",
+    "maxCharsLabel": "1パートあたりの最大文字数",
+    "viewLimitsLink": "チャット・SNSの文字数制限一覧を見る",
+    "labelFormatLabel": "パートラベルの形式",
+    "labelFormatPartOf": "{example}（わかりやすい標準表記）",
+    "labelFormatBracket": "{example}（コンパクトな括弧）",
+    "labelFormatParen": "{example}（最小限の表記）",
+    "labelFormatCustom": "カスタムテンプレート",
+    "customTemplateLabel": "カスタム見出しテンプレート（{n} と {total} を使用）",
+    "customTemplatePlaceholder": "メッセージ {n} / {total}:",
+    "generatedLabelLanguageLabel": "生成ラベルの言語",
+    "generatedLabelLanguageDescription": "自動生成されるパート見出しと続きフッターの言語です。本文は翻訳されません。",
+    "matchInterfaceLanguage": "インターフェース言語に合わせる（{language}）",
+    "threadLabelLabel": "トピック・グループ名（任意）",
+    "threadLabelPlaceholder": "例：旅行メモ、更新連絡",
+    "splitBoundaryLabel": "分割位置の優先順位",
+    "splitBoundarySmart": "段落・文末を優先",
+    "splitBoundarySentence": "文末で区切る",
+    "splitBoundaryWord": "単語区切り（最大限に詰める）",
+    "splitBoundaryStrict": "厳密な文字数で区切る",
+    "itemSeparatorLabel": "項目の区切り方",
+    "itemSeparatorNumbered": "番号付き（1. 2. 3.）",
+    "itemSeparatorDivider": "--- の区切り線",
+    "itemSeparatorBlankLine": "項目間に空行を入れる",
+    "keepItemsTogether": "可能な限り1項目を分割せずまとめる",
+    "includeFooterTitle": "順不同対策の続きフッターを追加",
+    "includeFooterDescription": "途中パートに「{continuedExample}」、最終パートに「{endExample}」を付けます。"
+  },
+  "output": {
+    "heading": "送信できるパート一覧",
+    "summary": "{partsCount} · {sent} / {total} 送信済み · 上限 {maxChars} 文字/パート",
+    "partsCount": {
+      "other": "全 {count} パート"
+    },
+    "emptySubheading": "テキストを入力または項目を追加すると、ここに自動表示されます",
+    "showInOrder": "順番通りに表示",
+    "testScrambled": "順不同プレビュー",
+    "copiedAll": "すべてコピー済み",
+    "copyAll": "すべてコピー",
+    "exportTxt": ".txt 出力",
+    "resetSent": "送信済みをリセット",
+    "warningPrefix": "文字数上限の警告：",
+    "warningLimitTooSmall": "選択したラベルとフッターに対して文字数上限が小さすぎます。",
+    "warningUnableToSplit": "指定された文字数上限内でテキストを分割できませんでした。",
+    "allPartsSentBanner": "全 {total} パートをコピーし、送信済みにしました。",
+    "scrambledBanner": "順不同プレビュー中 — 見出しとフッターで順番が明確にわかるか確認できます。",
+    "nextToSendPrefix": "次に送るパート：",
+    "partTitle": "パート {n}（全{total}）",
+    "copyPart": "パート {n} をコピー",
+    "copyPartAgain": "パート {n} を再コピー",
+    "copied": "コピー完了",
+    "emptyTitle": "分割する内容がまだありません",
+    "emptyDescriptionBefore": "メッセージ作成欄に長文を貼り付けるか複数項目を追加してください。各パートは明確なラベル付きで必ず",
+    "emptyDescriptionAfter": "文字以内に収まります。",
+    "loadSingleSample": "長文サンプルを読み込む",
+    "loadItemsSample": "複数項目サンプルを読み込む",
+    "statusSent": "コピー / 送信済み",
+    "statusNearLimit": "上限間近",
+    "statusReady": "送信可能",
+    "partStatsChars": "{used} / {max} 文字",
+    "partStatsLeft": "残り {remaining}（{pct}%）",
+    "markUnsent": "未送信に戻す",
+    "markSent": "送信済みにする",
+    "progressAria": "パート {n} の文字数使用率：{pct}%"
+  },
+  "guide": {
+    "heading": "順番が入れ替わっても迷わない仕組み",
+    "intro": "チャットやSNSでは連投したメッセージの順序が前後することがあります。PartLine は文字数上限の内側に見出しとフッターを組み込むため、相手が正しい順番を迷わず把握できます。",
+    "step1Title": "01. 番号と総数を示す見出し",
+    "step1Before": "各メッセージの先頭に",
+    "step1After": "が入るため、返信前に途中のパートがまだ届いていないかどうかが一目でわかります。",
+    "step2Title": "02. 続き・終了フッター",
+    "step2Before": "途中のパート末尾には",
+    "step2Middle": "が入り、最後のパートは",
+    "step2After": "で締めくくられます。",
+    "step3Title": "03. 任意のトピックタグ",
+    "step3Before": "別の話題の長文を続けて送る場合は、",
+    "step3Example": "旅行メモ",
+    "step3After": "のような短いタグを付けておくと話題同士が混ざるのを防げます。"
+  },
+  "reference": {
+    "heading": "主要プラットフォーム文字数制限リファレンス",
+    "description": "下の文字数ボタンをクリックすると、分割・ラベル設定の上限に即座に反映され、パートが再生成されます。",
+    "lastReviewed": "最終確認日：{date}",
+    "platformColumn": "プラットフォーム",
+    "limitColumn": "文字数上限",
+    "setLimitAria": "{platform}（{type}）の上限 {limit} 文字を1パートの最大文字数に設定",
+    "notesHeading": "精度・文字カウントに関する注意",
+    "sourcesHeading": "参照ドキュメント",
+    "sourcesDescription": "上記の上限値の根拠となる公式ドキュメントおよび公開資料：",
+    "returnToSettings": "分割・ラベル設定へ戻る",
+    "categories": {
+      "messaging": {
+        "title": "メッセージ・ライブチャット",
+        "typeColumn": "メッセージ種別"
+      },
+      "social": {
+        "title": "SNS投稿",
+        "typeColumn": "投稿種別"
+      }
+    },
+    "types": {
+      "discordStandard": "標準 / Nitro Basic",
+      "discordNitro": "Nitro",
+      "telegramBotApi": "テキストメッセージ — Bot API",
+      "facebookMessenger": "報告されているメッセージ上限",
+      "instagramDm": "報告されているDM上限",
+      "slackApi": "API 推奨メッセージ長",
+      "twitchChat": "チャットメッセージ",
+      "youtubeLiveChat": "ライブチャット",
+      "standardPost": "標準投稿",
+      "defaultPostLimit": "標準の投稿上限"
+    },
+    "sources": {
+      "messengerAndInstagram": "Messenger と Instagram"
+    },
+    "notes": {
+      "subjectToChange": "各プラットフォームの上限は予告なく変更される場合があります。",
+      "mayVary": "プラン、サーバー、アカウント種別、メッセージ形式によって上限が異なる場合があります。",
+      "reportedLimits": "Messenger および Instagram の数値は公開情報に基づく報告値であり、公式の消費者向け仕様として独立確認されたものではありません。",
+      "slackTruncation": "Slack は API メッセージ本文として 4,000 文字を推奨していますが、実際に切り捨てられるのは 40,000 文字を超える場合です。",
+      "countingDifferences": "Unicode文字、絵文字、URL、バイト数、書式などのカウント方式はプラットフォームによって異なります。",
+      "utf16Note": "PartLine は JavaScript の UTF-16 コード単位で文字数を計算するため、各プラットフォーム固有のカウント仕様との完全一致を保証するものではありません。"
+    }
+  },
+  "footer": {
+    "tagline": "無料 · オープンソース · ブラウザ内で完結",
+    "privacyHeading": "プライバシー重視の設計",
+    "privacySummary": "メッセージ分割はお使いのブラウザ内でローカルに処理されます。下書き・設定・言語選択はブラウザのローカルストレージに保存され、アカウントや API キーは不要です。",
+    "copyright": "Copyright © 2026 Scott Boger.",
+    "attribution": "開発・保守：Scott Boger",
+    "navLabel": "フッターナビゲーション",
+    "sourceCode": "ソースコード",
+    "mitLicense": "MIT ライセンス",
+    "privacyNotice": "プライバシー通知",
+    "feedback": "フィードバック",
+    "developerWebsite": "開発者ウェブサイト"
+  },
+  "generatedLabels": {
+    "partOf": "パート {n}（全{total}）",
+    "partOfWithTag": "パート {n}（全{total}）— {tag}",
+    "bracketSlash": "[パート {n}/{total}]",
+    "bracketSlashWithTag": "[パート {n}/{total} · {tag}]",
+    "parenSlash": "({n}/{total})",
+    "parenSlashWithTag": "({n}/{total} · {tag})",
+    "customFallback": "パート {n}（全{total}）：",
+    "continuedFooter": "— パート {next} へ続く —",
+    "endFooter": "— 終わり（パート {n} / 全{total}）—"
+  },
+  "samples": {
+    "singleText": "お疲れさま！長文になってごめんね。このチャットは2,000文字で切れてしまうので、送信順が前後しても順番通りに読めるように分割ツールで番号を振って送るね。\n\nまず今週末の海沿いドライブについて。土曜日の朝に立ち寄りたいスポットを3つ見つけたよ。ベーカリーは朝7時30分オープンだから、6時45分に出発すれば渋滞前にコーヒーと焼きたてパンを買えそう。そこから登山口までは車で約55分で、北側展望台の駐車場は9時30分を過ぎるとすぐ満車になるみたい。海霧はたいてい10時15分頃に晴れて稜線の景色が最高だから、カメラの三脚を持っていくなら教えてね。\n\n次に、火曜日に話していたアパートの更新と光熱費の精算について。7月から11月までの明細を全部集計したよ。電気代は月平均118ドル、ネット回線は毎月65ドル固定、水道とゴミ処理は2か月ごとに44ドルだった。領収書は全部共有フォルダに入れてあるから、時間があるときに確認してね。25日までに12か月更新すれば、年間の駐車場値上げ分300ドルを免除してくれるって管理会社から連絡があったよ。\n\n3つ目に、持ち物が被らないように僕が持っていくキャンプ道具のリストを載せておくね：\n- 2人用テント、グランドシート、予備ペグ\n- キャンプ用バーナーと小型ガス缶2本\n- フレンチプレス、ケトル、コーヒー豆\n- ヘッドライト、モバイルバッテリー（20,000 mAh）、USB-Cケーブル\n- 救急セット、靴擦れテープ、経口補水パウダー\n\nクーラーボックス、保冷剤、軽食、折りたたみ椅子をお願いできれば完璧！あと日中は暖かくても、日没後は海風で一気に冷えるから暖かいフリースも忘れずにね。\n\n最後に先週聞かれたおすすめの本だけど、ドン・ノーマンの『誰のためのデザイン？』だよ。オーディオブックの朗読も聴きやすくて通勤におすすめ。先月送った都市交通のポッドキャスト回も気が向いたら一緒に聴いてみて。\n\n全パート届いたら返事ちょうだいね！通知の順番がバラバラだったら上の番号を見ながら読んでね！",
+    "items": [
+      {
+        "title": "週末ドライブのスケジュール",
+        "body": "土曜6:45に出発すれば7:30にベーカリーへ寄れて、9:30の満車前に北側登山口へ到着できそう。海霧は10:15頃に晴れることが多いよ。"
+      },
+      {
+        "title": "光熱費と契約更新のまとめ",
+        "body": "7〜11月の明細を集計：電気は平均$118/月、ネット$65/月、水道・ゴミは2か月ごと$44。25日までに12か月更新すると年間$300の駐車場値上げが免除されるよ。PDFは共有ドライブに保存済み。"
+      },
+      {
+        "title": "キャンプ持ち物リスト（自分担当）",
+        "body": "2人用テント、予備ペグ、バーナー＆ガス缶2本、コーヒー道具一式、ヘッドライト、20,000 mAhバッテリー、救急セットを持っていくね。クーラーボックス、保冷剤、軽食、折りたたみ椅子2脚をお願いできる？夜用のフリースも忘れずに。"
+      },
+      {
+        "title": "月曜日の修理予定",
+        "body": "業者さんから月曜13:00〜15:00で壁の補修確定の連絡あり。廊下を片付けてデスクも窓から離しておいたよ。仕事を休む必要はなく、在宅中の僕が対応して終わったら写真を送るね。"
+      },
+      {
+        "title": "おすすめの本とポッドキャスト",
+        "body": "話していた本はドン・ノーマンの『誰のためのデザイン？』。通勤にはオーディオブックが最高だよ。全パート無事に届いたら教えてね！"
+      }
+    ]
+  }
+}

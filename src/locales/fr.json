@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "title": "PartLine — Découpeur intelligent de messages",
+    "subtitle": "Découpeur intelligent de messages",
+    "description": "Découpez vos longs textes et notes en parties ordonnées et numérotées de moins de 2000 caractères pour qu'ils restent lisibles dans l'ordre même en cas d'arrivée désordonnée."
+  },
+  "language": {
+    "selectorLabel": "Langue de l'interface",
+    "autoDetect": "Détection automatique",
+    "autoDetectWithLang": "Détection automatique ({language})",
+    "autoShort": "Auto",
+    "menuTitle": "Langue d'affichage"
+  },
+  "header": {
+    "primaryNavLabel": "Navigation principale",
+    "navWorkspace": "Espace de travail",
+    "navParts": "Parties du message",
+    "navGuide": "Guide d'ordre",
+    "navLimits": "Limites de caractères",
+    "copyPart": "Copier partie {n}",
+    "loadSample": "Charger un exemple"
+  },
+  "hero": {
+    "heading": "Découpez vos longs messages en parties ordonnées de moins de {limit} caractères",
+    "description": "Collez un long brouillon ou combinez plusieurs éléments en sections clairement numérotées afin que votre destinataire puisse tout lire dans l'ordre, même si les messages arrivent mélangés."
+  },
+  "metrics": {
+    "inputLength": "Longueur du texte",
+    "charsUnit": "car.",
+    "wordsTotal": {
+      "one": "{count} mot au total",
+      "other": "{count} mots au total"
+    },
+    "generatedParts": "Parties générées",
+    "partUnit": {
+      "one": "partie",
+      "other": "parties"
+    },
+    "waitingForText": "En attente de texte",
+    "fitsSingleMessage": "Tient en un seul message",
+    "labeledInSequence": "Numérotées en séquence",
+    "limitPerPart": "Limite par partie",
+    "includesLabelsAndFooters": "Étiquettes et pieds inclus",
+    "sentProgress": "Suivi d'envoi",
+    "sentUnit": "envoyées",
+    "allPartsCopied": "Toutes les parties copiées",
+    "noPartsGenerated": "Aucune partie générée",
+    "partsRemaining": {
+      "one": "{count} partie restante",
+      "other": "{count} parties restantes"
+    }
+  },
+  "composer": {
+    "heading": "Éditeur de message",
+    "subheading": "Rédigez un seul message ou organisez plusieurs éléments à regrouper en parties",
+    "paste": "Coller",
+    "pastedNotice": "Collé depuis le presse-papiers",
+    "pasteFallbackNotice": "Appuyez sur Ctrl+V / Cmd+V dans la zone de texte",
+    "sample": "Exemple",
+    "clear": "Effacer",
+    "inputModeLabel": "Mode de saisie",
+    "singleTextTab": "Texte unique",
+    "multipleItemsTab": "Plusieurs éléments ({count})",
+    "convertParagraphs": "Transformer les paragraphes en éléments séparés",
+    "yourFullMessage": "Votre message complet",
+    "charWordCount": "{chars} car. · {words}",
+    "wordsCount": {
+      "one": "{count} mot",
+      "other": "{count} mots"
+    },
+    "singlePlaceholder": "Collez ou saisissez votre long message ici. Il sera découpé automatiquement en parties numérotées de moins de {limit} caractères...",
+    "autosaveNote": "Brouillon enregistré automatiquement dans ce navigateur",
+    "cleanSplitNote": "Découpe proprement aux paragraphes, phrases et mots",
+    "itemsHeading": "Éléments à combiner et découper",
+    "mergeToSingle": "Fusionner en un seul texte",
+    "addItem": "Ajouter un élément",
+    "noItemsTitle": "Aucun élément ajouté",
+    "noItemsDescription": "Ajoutez des idées, des notes ou des points de liste pour les regrouper proprement sous votre limite de caractères.",
+    "addFirstItem": "Ajouter un premier élément",
+    "itemTitlePlaceholder": "Titre de l'élément {n} (facultatif)",
+    "itemTitleAria": "Titre de l'élément {n}",
+    "excludeItemAria": "Exclure l'élément {n}",
+    "includeItemAria": "Inclure l'élément {n}",
+    "includedTitle": "Inclus dans le résultat (cliquer pour exclure)",
+    "excludedTitle": "Exclu du résultat (cliquer pour inclure)",
+    "moveUpAria": "Monter l'élément {n}",
+    "moveDownAria": "Descendre l'élément {n}",
+    "deleteItemAria": "Supprimer l'élément {n}",
+    "itemBodyAria": "Contenu de l'élément {n}",
+    "itemBodyPlaceholder": "Écrivez ou collez le contenu de cet élément...",
+    "charsCount": "{count} car.",
+    "excludedFromOutput": "Exclu du résultat",
+    "addAnotherItem": "Ajouter un autre élément"
+  },
+  "settings": {
+    "heading": "Paramètres de découpage et de repérage",
+    "subheading": "Les étiquettes et marqueurs de continuité sont comptés dans la limite afin qu'aucune partie ne la dépasse.",
+    "limitUpdated": "Limite mise à jour à {limit} caractères ({source}).",
+    "maxCharsLabel": "Nombre max de caractères par partie",
+    "viewLimitsLink": "Voir les limites de caractères des messageries et réseaux sociaux",
+    "labelFormatLabel": "Format d'étiquette",
+    "labelFormatPartOf": "{example} (étiquette complète)",
+    "labelFormatBracket": "{example} (crochets compacts)",
+    "labelFormatParen": "{example} (préfixe minimal)",
+    "labelFormatCustom": "Modèle personnalisé",
+    "customTemplateLabel": "Modèle d'en-tête personnalisé (utilisez {n} et {total})",
+    "customTemplatePlaceholder": "Message {n} sur {total} :",
+    "generatedLabelLanguageLabel": "Langue des étiquettes générées",
+    "generatedLabelLanguageDescription": "Langue utilisée pour les en-têtes de partie et pieds de continuité. Le texte de votre message n'est jamais traduit.",
+    "matchInterfaceLanguage": "Identique à l'interface ({language})",
+    "threadLabelLabel": "Étiquette de sujet ou de lot (facultatif)",
+    "threadLabelPlaceholder": "ex. : Notes de voyage ou Bail",
+    "splitBoundaryLabel": "Couper le texte aux",
+    "splitBoundarySmart": "Paragraphes et phrases en priorité",
+    "splitBoundarySentence": "Fins de phrase",
+    "splitBoundaryWord": "Espaces entre mots (remplissage max)",
+    "splitBoundaryStrict": "Nombre exact de caractères",
+    "itemSeparatorLabel": "Format des éléments",
+    "itemSeparatorNumbered": "Éléments numérotés (1. 2. 3.)",
+    "itemSeparatorDivider": "Séparés par une ligne ---",
+    "itemSeparatorBlankLine": "Ligne vide entre les éléments",
+    "keepItemsTogether": "Garder chaque élément entier si possible",
+    "includeFooterTitle": "Ajouter un pied de continuité",
+    "includeFooterDescription": "Ajoute « {continuedExample} » sur les parties intermédiaires et « {endExample} » sur le dernier message."
+  },
+  "output": {
+    "heading": "Parties prêtes à envoyer",
+    "summary": "{partsCount} · {sent} sur {total} envoyées · Max {maxChars} car./partie",
+    "partsCount": {
+      "one": "{count} partie",
+      "other": "{count} parties"
+    },
+    "emptySubheading": "Les parties apparaissent automatiquement dès que vous saisissez du texte ou ajoutez des éléments",
+    "showInOrder": "Afficher dans l'ordre",
+    "testScrambled": "Tester dans le désordre",
+    "copiedAll": "Tout copié",
+    "copyAll": "Tout copier",
+    "exportTxt": "Exporter .txt",
+    "resetSent": "Réinitialiser l'envoi",
+    "warningPrefix": "Avertissement de limite :",
+    "warningLimitTooSmall": "La limite de caractères est trop petite pour l'étiquette et le pied sélectionnés.",
+    "warningUnableToSplit": "Impossible de découper le texte dans la limite de caractères.",
+    "allPartsSentBanner": "Les {total} parties ont été copiées et marquées comme envoyées.",
+    "scrambledBanner": "Aperçu dans le désordre — vérifiez que les en-têtes et pieds gardent l'ordre évident.",
+    "nextToSendPrefix": "Prochaine à envoyer :",
+    "partTitle": "Partie {n} sur {total}",
+    "copyPart": "Copier partie {n}",
+    "copyPartAgain": "Recopier partie {n}",
+    "copied": "Copié",
+    "emptyTitle": "Rien à découper pour l'instant",
+    "emptyDescriptionBefore": "Collez un long message ou ajoutez plusieurs éléments dans l'Éditeur de message. Chaque section reste strictement sous",
+    "emptyDescriptionAfter": "caractères avec une numérotation claire.",
+    "loadSingleSample": "Charger l'exemple texte long",
+    "loadItemsSample": "Charger l'exemple multi-éléments",
+    "statusSent": "Copiée / Envoyée",
+    "statusNearLimit": "Proche de la limite",
+    "statusReady": "Prête à envoyer",
+    "partStatsChars": "{used} / {max} car.",
+    "partStatsLeft": "{remaining} restants ({pct} %)",
+    "markUnsent": "Marquer non envoyée",
+    "markSent": "Marquer envoyée",
+    "progressAria": "Utilisation des caractères de la partie {n} : {pct} %"
+  },
+  "guide": {
+    "heading": "Comment fonctionne le repérage en cas d'arrivée désordonnée",
+    "intro": "Les messageries livrent parfois les longs envois dans le désordre. Chaque section générée comporte des repères explicites inclus dans la limite de caractères afin que votre destinataire reconstitue l'ordre sans effort.",
+    "step1Title": "01. En-têtes avec partie et total",
+    "step1Before": "Chaque message commence par",
+    "step1After": "pour que votre destinataire sache tout de suite si une partie précédente ou intermédiaire est encore en route avant de répondre.",
+    "step2Title": "02. Pieds de continuité et de fin",
+    "step2Before": "Les sections intermédiaires se terminent par",
+    "step2Middle": "et le dernier message se conclut par",
+    "step2After": ".",
+    "step3Title": "03. Étiquettes de sujet facultatives",
+    "step3Before": "Vous envoyez deux longs messages à la suite ? Ajoutez une courte étiquette comme",
+    "step3Example": "Notes de voyage",
+    "step3After": "pour que les parties de sujets différents ne se mélangent jamais."
+  },
+  "reference": {
+    "heading": "Référence des limites de caractères",
+    "description": "Sélectionnez une limite ci-dessous pour l'appliquer directement dans les Paramètres de découpage et régénérer vos parties automatiquement.",
+    "lastReviewed": "Dernière vérification : {date}.",
+    "platformColumn": "Plateforme",
+    "limitColumn": "Limite de caractères",
+    "setLimitAria": "Définir la limite par partie à {limit} caractères pour {platform} ({type})",
+    "notesHeading": "Notes de précision et de comptage",
+    "sourcesHeading": "Sources et documentation",
+    "sourcesDescription": "Documentation officielle et références publiées utilisées pour les limites ci-dessus :",
+    "returnToSettings": "Retour aux Paramètres de découpage et de repérage",
+    "categories": {
+      "messaging": {
+        "title": "Messageries et chat en direct",
+        "typeColumn": "Type de message"
+      },
+      "social": {
+        "title": "Publications sur les réseaux sociaux",
+        "typeColumn": "Type de publication"
+      }
+    },
+    "types": {
+      "discordStandard": "Standard / Nitro Basic",
+      "discordNitro": "Nitro",
+      "telegramBotApi": "Message texte — Bot API",
+      "facebookMessenger": "Limite de messagerie signalée",
+      "instagramDm": "Limite de message privé signalée",
+      "slackApi": "Longueur recommandée (API)",
+      "twitchChat": "Message de chat",
+      "youtubeLiveChat": "Chat en direct",
+      "standardPost": "Publication standard",
+      "defaultPostLimit": "Limite par défaut"
+    },
+    "sources": {
+      "messengerAndInstagram": "Messenger et Instagram"
+    },
+    "notes": {
+      "subjectToChange": "Les limites des plateformes peuvent évoluer à tout moment.",
+      "mayVary": "Les limites peuvent varier selon l'abonnement, le serveur, le type de compte et le type de message.",
+      "reportedLimits": "Les limites de Messenger et d'Instagram sont des valeurs signalées et non des spécifications officielles confirmées indépendamment.",
+      "slackTruncation": "Slack recommande 4 000 caractères pour le texte des messages via API, mais tronque les messages au-delà de 40 000 caractères.",
+      "countingDifferences": "Les plateformes peuvent compter différemment les caractères Unicode, les emojis, les URL, les octets et la mise en forme.",
+      "utf16Note": "PartLine compte les caractères en unités de code UTF-16 JavaScript ; ses réglages numériques ne garantissent donc pas la conformité aux règles de comptage propres à chaque plateforme."
+    }
+  },
+  "footer": {
+    "tagline": "Gratuit · Open source · Traitement local",
+    "privacyHeading": "Confidentialité intégrée",
+    "privacySummary": "Le découpage des messages s'effectue localement dans votre navigateur. Vos brouillons, paramètres et préférences de langue sont enregistrés dans le stockage du navigateur. Aucun compte ni clé API n'est requis.",
+    "copyright": "Copyright © 2026 Scott Boger.",
+    "attribution": "Développé et maintenu par Scott Boger.",
+    "navLabel": "Navigation de pied de page",
+    "sourceCode": "Code source",
+    "mitLicense": "Licence MIT",
+    "privacyNotice": "Avis de confidentialité",
+    "feedback": "Retours",
+    "developerWebsite": "Site du développeur"
+  },
+  "generatedLabels": {
+    "partOf": "Partie {n} sur {total}",
+    "partOfWithTag": "Partie {n} sur {total} — {tag}",
+    "bracketSlash": "[Partie {n}/{total}]",
+    "bracketSlashWithTag": "[Partie {n}/{total} · {tag}]",
+    "parenSlash": "({n}/{total})",
+    "parenSlashWithTag": "({n}/{total} · {tag})",
+    "customFallback": "Partie {n} sur {total} :",
+    "continuedFooter": "— Suite dans la partie {next} —",
+    "endFooter": "— Fin (Partie {n} sur {total}) —"
+  },
+  "samples": {
+    "singleText": "Salut ! Désolé pour le pavé — comme cette appli coupe les messages à 2 000 caractères, j'ai utilisé un outil de découpage pour que tu puisses tout lire dans l'ordre même si les messages arrivent mélangés.\n\nD'abord, pour l'escapade sur la côte le week-end prochain : j'ai préparé l'itinéraire et repéré trois arrêts sympas pour samedi matin. La boulangerie ouvre à 7 h 30, donc si on part à 6 h 45 on pourra prendre café et viennoiseries avant les bouchons. Ensuite il faut compter environ 55 minutes jusqu'au départ du sentier, et le parking du belvédère nord est vite complet après 9 h 30. Dis-moi si tu veux prendre ton trépied photo, car le brouillard côtier se lève généralement vers 10 h 15 et la vue depuis la crête est superbe.\n\nEnsuite, concernant le renouvellement du bail et le partage des charges dont on a parlé mardi : j'ai repris les factures de juillet à novembre. L'électricité revient en moyenne à 118 $ par mois, internet reste à 65 $ et eau/ordures à 44 $ tous les deux mois. J'ai mis tous les justificatifs dans notre dossier partagé pour que tu puisses vérifier quand tu auras un moment. Si on renouvelle pour douze mois avant le 25, la gestion annule la hausse annuelle du parking, soit 300 $ d'économisés sur l'année.\n\nTroisièmement, voici le matériel que j'emporte pour éviter les doublons :\n- Tente deux places, tapis de sol et sardines supplémentaires\n- Réchaud de camping avec deux petites cartouches de gaz\n- Cafetière à piston, bouilloire et café en grains\n- Lampe frontale, batterie externe (20 000 mAh) et câbles USB-C\n- Trousse de secours, pansements anti-ampoules et sachets d'électrolytes\n\nSi tu peux t'occuper de la glacière, des pains de glace, des encas secs et des chaises pliantes, on aura tout ce qu'il faut. Pense aussi à une polaire chaude : même si l'après-midi est doux, le vent marin rafraîchit vite l'air dès le coucher du soleil.\n\nEnfin, pour le livre dont tu m'avais demandé le titre la semaine dernière : il s'agit de « Le Design des objets du quotidien » de Don Norman, et le livre audio est très agréable pour les trajets. Tu pourras l'associer à l'épisode de podcast sur les transports urbains que je t'ai envoyé le mois dernier.\n\nRéponds-moi quand tu auras reçu toutes les parties — jette un œil aux numéros en haut si ton téléphone les livre dans le désordre !",
+    "items": [
+      {
+        "title": "Horaires du road trip du week-end",
+        "body": "Si on part samedi à 6 h 45, on passe à la boulangerie à 7 h 30 et on arrive au départ du sentier avant que le parking soit plein à 9 h 30. Le brouillard côtier se dissipe vers 10 h 15."
+      },
+      {
+        "title": "Charges et renouvellement du bail",
+        "body": "J'ai fait le total de juillet à novembre : électricité 118 $/mois en moyenne, internet 65 $/mois et eau/ordures 44 $ tous les deux mois. En renouvelant 12 mois avant le 25, on évite les 300 $ de hausse du parking. Tous les PDF sont dans le dossier partagé."
+      },
+      {
+        "title": "Liste de matériel (ce que j'apporte)",
+        "body": "J'apporte la tente deux places, les sardines en plus, le réchaud avec deux cartouches, cafetière + bouilloire + café, lampe frontale, batterie 20 000 mAh et trousse de secours. Tu prends la glacière, les pains de glace, les encas et deux chaises pliantes ? Pense aussi à une polaire pour le soir."
+      },
+      {
+        "title": "Point travaux et lundi",
+        "body": "L'artisan a confirmé la réparation du mur pour lundi entre 13 h et 15 h. J'ai déjà dégagé le couloir et déplacé le bureau loin de la fenêtre. Pas besoin de poser un congé : je leur ouvre depuis la maison et je t'envoie des photos dès que c'est fini."
+      },
+      {
+        "title": "Recommandation livre et podcast",
+        "body": "Le livre dont je te parlais est « Le Design des objets du quotidien » de Don Norman. Le livre audio est super pour les trajets. Dis-moi quand toutes les parties sont bien arrivées pour vérifier qu'il ne manque rien !"
+      }
+    ]
+  }
+}

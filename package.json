@@ -1,7 +1,7 @@
 {
   "name": "partline",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "author": "Scott Boger",
   "description": "A client-side smart message splitter.",
@@ -12,7 +12,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "tsx --test tests/i18n.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

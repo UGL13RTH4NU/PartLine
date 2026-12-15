@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "title": "PartLine — Akıllı Mesaj Bölücü",
+    "subtitle": "Akıllı Mesaj Bölücü",
+    "description": "Uzun metinleri ve çok maddeli notları 2000 karakterin altında sıralı, etiketli parçalara bölün; mesajlar karışık ulaşsa bile alıcılar sırayla okuyabilsin."
+  },
+  "language": {
+    "selectorLabel": "Arayüz dili",
+    "autoDetect": "Otomatik algıla",
+    "autoDetectWithLang": "Otomatik ({language})",
+    "autoShort": "Oto",
+    "menuTitle": "Görüntüleme dili"
+  },
+  "header": {
+    "primaryNavLabel": "Ana gezinme",
+    "navWorkspace": "Çalışma Alanı",
+    "navParts": "Mesaj Parçaları",
+    "navGuide": "Sıralama Rehberi",
+    "navLimits": "Karakter Limitleri",
+    "copyPart": "Bölüm {n} Kopyala",
+    "loadSample": "Örnek Yükle"
+  },
+  "hero": {
+    "heading": "Uzun mesajları {limit} karakterin altında sıralı parçalara bölün",
+    "description": "Uzun bir taslağı yapıştırın veya birden fazla maddeyi düzenli etiketli bölümler hâlinde birleştirin; mesajlar karışık sırayla ulaşsa bile alıcınız her şeyi sırayla okuyabilsin."
+  },
+  "metrics": {
+    "inputLength": "Giriş Uzunluğu",
+    "charsUnit": "krk.",
+    "wordsTotal": {
+      "one": "Toplam {count} kelime",
+      "other": "Toplam {count} kelime"
+    },
+    "generatedParts": "Oluşturulan Parça",
+    "partUnit": {
+      "one": "parça",
+      "other": "parça"
+    },
+    "waitingForText": "Metin bekleniyor",
+    "fitsSingleMessage": "Tek mesaja sığıyor",
+    "labeledInSequence": "Sırayla etiketlendi",
+    "limitPerPart": "Parça Başına Limit",
+    "includesLabelsAndFooters": "Etiketler ve alt notlar dahil",
+    "sentProgress": "Gönderim Durumu",
+    "sentUnit": "gönderildi",
+    "allPartsCopied": "Tüm parçalar kopyalandı",
+    "noPartsGenerated": "Henüz parça yok",
+    "partsRemaining": {
+      "one": "{count} parça kaldı",
+      "other": "{count} parça kaldı"
+    }
+  },
+  "composer": {
+    "heading": "Mesaj Oluşturucu",
+    "subheading": "Tek bir mesaj yazın veya parçalara ayırmak için birden fazla madde düzenleyin",
+    "paste": "Yapıştır",
+    "pastedNotice": "Panodan yapıştırıldı",
+    "pasteFallbackNotice": "Metin kutusunun içinde Ctrl+V / Cmd+V tuşlarına basın",
+    "sample": "Örnek",
+    "clear": "Temizle",
+    "inputModeLabel": "Giriş modu",
+    "singleTextTab": "Tek Metin",
+    "multipleItemsTab": "Çoklu Madde ({count})",
+    "convertParagraphs": "Paragrafları ayrı maddelere çevir",
+    "yourFullMessage": "Tam mesajınız",
+    "charWordCount": "{chars} krk. · {words}",
+    "wordsCount": {
+      "one": "{count} kelime",
+      "other": "{count} kelime"
+    },
+    "singlePlaceholder": "Uzun mesajınızı buraya yapıştırın veya yazın. Otomatik olarak {limit} karakterin altında etiketli parçalara bölünecektir...",
+    "autosaveNote": "Taslak bu tarayıcıda otomatik olarak kaydedilir",
+    "cleanSplitNote": "Paragraf, cümle ve kelime sınırlarından temiz şekilde böler",
+    "itemsHeading": "Birleştirilip bölünecek maddeler",
+    "mergeToSingle": "Tek metinde birleştir",
+    "addItem": "Madde Ekle",
+    "noItemsTitle": "Henüz madde eklenmedi",
+    "noItemsDescription": "Karakter limitiniz içinde düzenli paketlemek için ayrı notlar, güncellemeler veya liste maddeleri ekleyin.",
+    "addFirstItem": "İlk Maddeyi Ekle",
+    "itemTitlePlaceholder": "Madde {n} başlığı (isteğe bağlı)",
+    "itemTitleAria": "Madde {n} başlığı",
+    "excludeItemAria": "Madde {n} çıktıda hariç tut",
+    "includeItemAria": "Madde {n} çıktıya dahil et",
+    "includedTitle": "Çıktıya dahil (hariç tutmak için tıklayın)",
+    "excludedTitle": "Çıktıdan hariç (dahil etmek için tıklayın)",
+    "moveUpAria": "Madde {n} yukarı taşı",
+    "moveDownAria": "Madde {n} aşağı taşı",
+    "deleteItemAria": "Madde {n} sil",
+    "itemBodyAria": "Madde {n} içeriği",
+    "itemBodyPlaceholder": "Bu maddenin içeriğini yazın veya yapıştırın...",
+    "charsCount": "{count} krk.",
+    "excludedFromOutput": "Çıktıdan hariç tutuldu",
+    "addAnotherItem": "Başka Madde Ekle"
+  },
+  "settings": {
+    "heading": "Bölme ve Etiketleme Ayarları",
+    "subheading": "Etiketler ve devam işaretleri karakter limitine dahil edilir; böylece hiçbir parça limiti aşmaz.",
+    "limitUpdated": "Limit {limit} karakter olarak güncellendi ({source}).",
+    "maxCharsLabel": "Parça başına maks. karakter",
+    "viewLimitsLink": "Mesajlaşma ve sosyal medya karakter limitlerini gör",
+    "labelFormatLabel": "Parça etiketi biçimi",
+    "labelFormatPartOf": "{example} (açık tam etiket)",
+    "labelFormatBracket": "{example} (kompakt köşeli parantez)",
+    "labelFormatParen": "{example} (sade önek)",
+    "labelFormatCustom": "Özel şablon",
+    "customTemplateLabel": "Özel başlık şablonu ({n} ve {total} kullanın)",
+    "customTemplatePlaceholder": "Mesaj {n} / {total}:",
+    "generatedLabelLanguageLabel": "Oluşturulan Etiket Dili",
+    "generatedLabelLanguageDescription": "Oluşturulan parça başlıkları ve devam alt notları için dil. Mesaj metniniz asla çevrilmez.",
+    "matchInterfaceLanguage": "Arayüz diliyle aynı ({language})",
+    "threadLabelLabel": "Konu veya seri etiketi (isteğe bağlı)",
+    "threadLabelPlaceholder": "örn. Gezi Notları veya Kira Güncellemesi",
+    "splitBoundaryLabel": "Metni şuradan böl",
+    "splitBoundarySmart": "Önce paragraf ve cümleler",
+    "splitBoundarySentence": "Cümle sonları",
+    "splitBoundaryWord": "Kelime boşlukları (maksimum doluluk)",
+    "splitBoundaryStrict": "Tam karakter sayısı",
+    "itemSeparatorLabel": "Madde biçimlendirme",
+    "itemSeparatorNumbered": "Numaralı maddeler (1. 2. 3.)",
+    "itemSeparatorDivider": "--- çizgisiyle ayrılmış",
+    "itemSeparatorBlankLine": "Maddeler arasında boş satır",
+    "keepItemsTogether": "Mümkün olduğunda maddeleri bütün tut",
+    "includeFooterTitle": "Sıra koruyucu devam alt notu ekle",
+    "includeFooterDescription": "Ara parçalara “{continuedExample}”, son mesaja ise “{endExample}” ekler."
+  },
+  "output": {
+    "heading": "Gönderime Hazır Parçalar",
+    "summary": "{partsCount} · {sent} / {total} gönderildi · Maks. {maxChars} krk./parça",
+    "partsCount": {
+      "one": "{count} parça",
+      "other": "{count} parça"
+    },
+    "emptySubheading": "Yazdıkça veya madde ekledikçe parçalar otomatik olarak görünür",
+    "showInOrder": "Sıralı Göster",
+    "testScrambled": "Karışık Test Et",
+    "copiedAll": "Tümü Kopyalandı",
+    "copyAll": "Tümünü Kopyala",
+    "exportTxt": ".txt İndir",
+    "resetSent": "Gönderilenleri Sıfırla",
+    "warningPrefix": "Karakter limiti uyarısı:",
+    "warningLimitTooSmall": "Seçilen etiket ve alt not için karakter limiti çok küçük.",
+    "warningUnableToSplit": "Metin belirtilen karakter limiti içinde bölünemedi.",
+    "allPartsSentBanner": "{total} parçanın tamamı kopyalandı ve gönderildi olarak işaretlendi.",
+    "scrambledBanner": "Karışık teslimat önizlemesi — başlık ve alt notların sırayı nasıl net tuttuğunu kontrol edin.",
+    "nextToSendPrefix": "Sıradaki:",
+    "partTitle": "Bölüm {n} / {total}",
+    "copyPart": "Bölüm {n} Kopyala",
+    "copyPartAgain": "Bölüm {n} Tekrar Kopyala",
+    "copied": "Kopyalandı",
+    "emptyTitle": "Henüz bölünecek metin yok",
+    "emptyDescriptionBefore": "Mesaj Oluşturucu'ya uzun bir mesaj yapıştırın veya birden fazla madde ekleyin. Her bölüm açık etiketlerle kesinlikle",
+    "emptyDescriptionAfter": "karakterin altında kalır.",
+    "loadSingleSample": "Uzun Metin Örneği Yükle",
+    "loadItemsSample": "Çoklu Madde Örneği Yükle",
+    "statusSent": "Kopyalandı / Gönderildi",
+    "statusNearLimit": "Limite yakın",
+    "statusReady": "Gönderime hazır",
+    "partStatsChars": "{used} / {max} krk.",
+    "partStatsLeft": "{remaining} kaldı (%{pct})",
+    "markUnsent": "Gönderilmedi İşaretle",
+    "markSent": "Gönderildi İşaretle",
+    "progressAria": "Bölüm {n} karakter kullanımı: %{pct}"
+  },
+  "guide": {
+    "heading": "Karışık sırayla ulaşan mesajlar nasıl ayırt edilir?",
+    "intro": "Mesajlaşma ağları bazen ardışık uzun mesajları sıra dışı iletebilir. Oluşturulan her bölüm, alıcınızın doğru sırayı zahmetsizce takip etmesi için karakter bütçesine dahil açık işaretler taşır.",
+    "step1Title": "01. Net Bölüm ve Toplam Başlıkları",
+    "step1Before": "Her mesaj",
+    "step1After": "ile başlar; böylece alıcınız yanıt vermeden önce önceki veya ara bir parçanın hâlâ yolda olup olmadığını hemen anlar.",
+    "step2Title": "02. Devam ve Bitiş Alt Notları",
+    "step2Before": "Ara bölümler",
+    "step2Middle": "ile biter; son mesaj ise",
+    "step2After": "ile kapanır.",
+    "step3Title": "03. İsteğe Bağlı Konu Etiketleri",
+    "step3Before": "Art arda iki farklı çok parçalı mesaj mı gönderiyorsunuz? Farklı konuların karışmaması için",
+    "step3Example": "Gezi Notları",
+    "step3After": "gibi kısa bir konu etiketi ekleyin."
+  },
+  "reference": {
+    "heading": "Mesaj ve Karakter Limiti Referansı",
+    "description": "Aşağıdaki herhangi bir karakter limitine tıklayarak doğrudan Bölme ve Etiketleme Ayarları'na uygulayın ve mesaj parçalarınızı otomatik olarak yeniden oluşturun.",
+    "lastReviewed": "Son inceleme: {date}.",
+    "platformColumn": "Platform",
+    "limitColumn": "Karakter limiti",
+    "setLimitAria": "{platform} ({type}) için parça başına maksimum karakteri {limit} yap",
+    "notesHeading": "Doğruluk ve sayım notları",
+    "sourcesHeading": "Kaynak belgeler",
+    "sourcesDescription": "Yukarıdaki limitler için kullanılan resmi belgeler ve yayınlanmış kaynaklar:",
+    "returnToSettings": "Bölme ve Etiketleme Ayarları'na dön",
+    "categories": {
+      "messaging": {
+        "title": "Mesajlaşma ve canlı sohbet",
+        "typeColumn": "Mesaj türü"
+      },
+      "social": {
+        "title": "Sosyal medya gönderileri",
+        "typeColumn": "Gönderi türü"
+      }
+    },
+    "types": {
+      "discordStandard": "Standart / Nitro Basic",
+      "discordNitro": "Nitro",
+      "telegramBotApi": "Metin mesajı — Bot API",
+      "facebookMessenger": "Bildirilen mesajlaşma limiti",
+      "instagramDm": "Bildirilen direkt mesaj limiti",
+      "slackApi": "Önerilen API mesaj uzunluğu",
+      "twitchChat": "Sohbet mesajı",
+      "youtubeLiveChat": "Canlı sohbet",
+      "standardPost": "Standart gönderi",
+      "defaultPostLimit": "Varsayılan gönderi limiti"
+    },
+    "sources": {
+      "messengerAndInstagram": "Messenger ve Instagram"
+    },
+    "notes": {
+      "subjectToChange": "Platform limitleri değişebilir.",
+      "mayVary": "Limitler abonelik, sunucu, hesap türü ve mesaj türüne göre değişiklik gösterebilir.",
+      "reportedLimits": "Messenger ve Instagram limitleri bağımsız olarak doğrulanmış resmi uygulama teknik özellikleri değil, bildirilen değerlerdir.",
+      "slackTruncation": "Slack, API mesaj metni için 4.000 karakter önerir ancak 40.000 karakterin üzerindeki mesajları keser.",
+      "countingDifferences": "Farklı platformlar Unicode karakterlerini, emojileri, URL'leri, baytları ve biçimlendirmeyi farklı sayabilir.",
+      "utf16Note": "PartLine karakterleri JavaScript UTF-16 kod birimleriyle sayar; bu nedenle sayısal ayarlar her platformun özel sayım kurallarına tam uyum garantisi vermez."
+    }
+  },
+  "footer": {
+    "tagline": "Ücretsiz · Açık kaynak · Yerel işleme",
+    "privacyHeading": "Tasarım gereği gizlilik",
+    "privacySummary": "Mesaj bölme işlemi tarayıcınızda yerel olarak çalışır. Taslaklar, ayarlar ve dil tercihleri tarayıcı depolamasında saklanır. Hesap veya API anahtarı gerekmez.",
+    "copyright": "Copyright © 2026 Scott Boger.",
+    "attribution": "Scott Boger tarafından geliştirildi ve sürdürülüyor.",
+    "navLabel": "Alt bilgi gezinmesi",
+    "sourceCode": "Kaynak Kodu",
+    "mitLicense": "MIT Lisansı",
+    "privacyNotice": "Gizlilik Bildirimi",
+    "feedback": "Geri Bildirim",
+    "developerWebsite": "Geliştirici Web Sitesi"
+  },
+  "generatedLabels": {
+    "partOf": "Bölüm {n} / {total}",
+    "partOfWithTag": "Bölüm {n} / {total} — {tag}",
+    "bracketSlash": "[Bölüm {n}/{total}]",
+    "bracketSlashWithTag": "[Bölüm {n}/{total} · {tag}]",
+    "parenSlash": "({n}/{total})",
+    "parenSlashWithTag": "({n}/{total} · {tag})",
+    "customFallback": "Bölüm {n} / {total}:",
+    "continuedFooter": "— Bölüm {next} ile devam ediyor —",
+    "endFooter": "— Son (Bölüm {n} / {total}) —"
+  },
+  "samples": {
+    "singleText": "Selam! Uzun mesaj için kusura bakma — bu uygulama mesajları 2.000 karakterde kestiği için, parçalar karışık gelse bile sırayla okuyabil diye mesaj bölücü kullandım.\n\nÖncelikle gelecek hafta sonu sahil gezimizle ilgili: Rotayı çıkardım ve cumartesi sabahı için uğramaya değer üç durak buldum. Fırın 07:30'da açılıyor, yani 06:45'te yola çıkarsak trafik yoğunlaşmadan kahve ve çörek alabiliriz. Oradan yürüyüş parkurunun başına yaklaşık 55 dakika sürüyor ve kuzey seyir noktasındaki otopark 09:30'dan sonra çabuk doluyor. Kamera tripodunu getirmek istersen haber ver, çünkü kıyı sisi genelde 10:15 civarında dağılıyor ve tepe manzarası harika oluyor.\n\nİkinci olarak, salı günü konuştuğumuz kira yenileme ve fatura paylaşımı hakkında: Temmuzdan kasıma kadarki faturaları tek tek topladım. Elektrik aylık ortalama 118 $, internet sabit 65 $, su ve çöp ise iki ayda bir 44 $ tutmuş. Boş bir vaktinde kontrol edebilmen için tüm makbuzları ortak klasöre yükledim. Ayın 25'inden önce 12 ay daha yenilersek yönetim yıllık otopark zammını uygulamayacak, bu da yılda 300 $ tasarruf demek.\n\nÜçüncü olarak, aynı şeyleri iki kez getirmeyelim diye benim yanıma aldığım ekipman listesi:\n- İki kişilik çadır, zemin örtüsü ve yedek kazıklar\n- Kamp ocağı ve iki küçük gaz kartuşu\n- French press, su ısıtıcı ve çekirdek kahve\n- Kafa lambası, taşınabilir şarj cihazı (20.000 mAh) ve USB-C kabloları\n- İlk yardım çantası, su toplaması bandı ve elektrolit paketleri\n\nSoğutucu çanta, buz aküleri, kuru atıştırmalıklar ve katlanır sandalyeleri sen üstlenebilirsen eksiksiz oluruz. Ayrıca sıcak tutan bir polar ceket almayı unutma — öğleden sonra ılık olsa bile gün batımından hemen sonra deniz rüzgârı havayı ciddi şekilde serinletiyor.\n\nSon olarak geçen hafta sorduğun kitap önerisi: Don Norman'ın \"Gündelik Şeylerin Tasarımı\" kitabı; yolculukta dinlemek istersen sesli kitap anlatımı da oldukça keyifli. Fırsat bulduğunda geçen ay gönderdiğim şehir içi ulaşım podcast bölümüne de göz at.\n\nTüm parçalar ulaşınca haber ver — telefonun sırasız iletirse üstteki bölüm numaralarına bakman yeterli!",
+    "items": [
+      {
+        "title": "Hafta Sonu Yolculuk Planı",
+        "body": "Cumartesi 06:45'te çıkarsak 07:30'da fırına uğrayıp 09:30'da otopark dolmadan kuzey parkuruna ulaşabiliriz. Kıyı sisi genelde 10:15 civarı açılıyor."
+      },
+      {
+        "title": "Fatura ve Kira Yenileme Özeti",
+        "body": "Temmuz–Kasım faturalarını çıkardım: elektrik ortalama 118 $/ay, internet 65 $/ay, su/çöp iki ayda bir 44 $. Ayın 25'inden önce 12 aylık yenileme yaparsak yıllık 300 $ otopark zammı iptal ediliyor. Tüm PDF'ler ortak klasörde."
+      },
+      {
+        "title": "Ortak Kamp Listesi (Benim Aldıklarım)",
+        "body": "İki kişilik çadır, yedek kazık, iki kartuşlu kamp ocağı, French press + su ısıtıcı + kahve, kafa lambası, 20.000 mAh powerbank ve ilk yardım çantası bende. Soğutucu, buz aküleri, atıştırmalık ve iki katlanır sandalyeyi sen getirebilir misin? Akşam için kalın bir polar da al."
+      },
+      {
+        "title": "Tadilat ve Pazartesi Programı",
+        "body": "Usta duvar onarımı için pazartesi 13:00–15:00 arasını onayladı. Koridoru boşalttım, masayı da pencereden uzaklaştırdım. İşten izin almana gerek yok — evden ben karşılarım, bitince fotoğraf atarım."
+      },
+      {
+        "title": "Kitap ve Podcast Önerisi",
+        "body": "Bahsettiğim kitap Don Norman'dan \"Gündelik Şeylerin Tasarımı\". Sesli kitap yolda dinlemek için çok iyi. Tüm parçalar eksiksiz ulaşınca bana haber ver!"
+      }
+    ]
+  }
+}
